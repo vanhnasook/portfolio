@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+Lao:wght@400;500;600&amp;family=Noto+Serif+Lao:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet"/>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/><link rel="alternate icon" href="favicon.ico"/>
-<link href="styles.css?v=13" rel="stylesheet"/></head><body>
+<link href="styles.css?v=14" rel="stylesheet"/></head><body>
 <canvas aria-hidden="true" id="bg"></canvas>
 <div aria-hidden="true" class="lm" data-i18n-skip="" id="lmPatuxay"><div><b>Patuxay</b><span lang="lo">ປະຕູໄຊ</span></div></div>
 <div aria-hidden="true" class="lm" data-i18n-skip="" id="lmThatLuang"><div><b>Pha That Luang</b><span lang="lo">ພະທາດຫຼວງ</span></div></div>
@@ -18,7 +18,7 @@
 <main id="top">
 <section class="hero wrap"><div class="row tiny"><span>Portfolio · 2014 — 2026</span><span>Vientiane, Laos · UTC+7</span></div>
 <div class="hero-grid"><h1 id="heroTitle"><span class="l1">Designer</span><em class="l2">&amp; video editor</em></h1>
-<div aria-label="Interactive 3D gallery of selected work. Drag or use arrow keys to rotate; press Enter or click a panel to open it." class="stage" id="stage" role="region" tabindex="0"><canvas aria-hidden="true"></canvas><p class="hint"><span aria-hidden="true" class="hand">↔</span> Drag to spin · Click to open</p></div></div>
+<div aria-label="Interactive 3D gallery of selected work. Drag or use arrow keys to rotate; press Enter or click a panel to open it." class="stage" data-state="loading" id="stage" role="region" tabindex="0"><canvas aria-hidden="true"></canvas><p class="hint"><span aria-hidden="true" class="hand">↔</span> Drag to spin · Click to open</p></div></div>
 <div class="hero-foot"><p class="lead">I'm <b>Vanhnasook Chanthamith</b> — video editor &amp; graphic designer. 10+ years cutting broadcast video and designing brand identities, packaging, and short films for Lao businesses and tech platforms.</p>
 <div class="ctas"><a class="btn dark" href="#work">View selected work ↗</a><a class="btn" href="#contact">Start a project</a></div>
 <dl class="stats"><div><dt>10+</dt><dd>years editing &amp; designing</dd></div><div><dt>55+</dt><dd>projects delivered</dd></div><div><dt>3</dt><dd>languages: Lao · Thai · English</dd></div></dl></div></section>
@@ -92,6 +92,30 @@
 <ul class="clist"><li><span class="tiny">Email</span><a href="mailto:vanhnasook@gmail.com">vanhnasook@gmail.com</a></li><li><span class="tiny">Phone</span><a href="tel:+8562077707052">+856 20 7770 7052</a></li><li><span class="tiny">Drive</span><a href="https://drive.google.com/drive/folders/17YR-wXOFI4YC_FpSqBNZ6PFxViMzUyYe" rel="noopener" target="_blank">Google Drive portfolio ↗</a></li><li><span class="tiny">Based in</span>Xaythany, Vientiane Capital, Laos</li></ul></div>
 <form class="form" id="cform"><label>Your name<input autocomplete="name" name="name" required=""/></label><label>Email<input autocomplete="email" name="email" required="" type="email"/></label><label>Project type<select name="type" required=""><option disabled="" selected="" value="">Select one…</option><option value="Video editing">Video editing</option><option value="Graphic design">Graphic design</option><option value="Brand identity">Brand identity</option><option value="AI / workflow">AI / workflow</option><option value="Something else">Something else</option></select></label><label>Tell me about the work<textarea name="message" required="" rows="5"></textarea></label><button class="btn dark full" type="submit">Send message ↗</button><p class="tiny">Opens your email app with the message ready to send. I usually reply within two working days.</p></form></section></main>
 <footer class="foot"><div class="wrap"><p class="big">Video Editor &amp; <em>Graphic Designer.</em></p><div class="fr"><p>© 2026 Vanhnasook Chanthamith. Built with care in Vientiane.</p><a href="#top">Back to top ↑</a></div></div></footer>
-<div aria-label="Image preview" aria-modal="true" class="lb" hidden="" id="lb" role="dialog"><button aria-label="Close" class="x">×</button><button aria-label="Previous image" class="lb-prev" type="button">←</button><img alt="" data-i18n-skip=""/><button aria-label="Next image" class="lb-next" type="button">→</button><div class="lb-caption"><p data-i18n-skip=""></p><span aria-live="polite" data-i18n-skip="" id="lbCount"></span></div></div><div aria-label="Video player" aria-modal="true" class="vm" hidden="" id="vm" role="dialog"><button aria-label="Close" class="x vm-x" type="button">×</button><button aria-label="Previous video" class="vm-prev" type="button">←</button><button aria-label="Next video" class="vm-next" type="button">→</button><div class="vm-box"><div class="vm-frame"><p class="vm-loading">Loading video…</p><iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" hidden="" referrerpolicy="no-referrer" title=""></iframe><video controls="" hidden="" playsinline="" preload="metadata"></video></div><p class="vm-cap" data-i18n-skip=""></p></div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
-<script src="main.js?v=12"></script><script src="i18n.js?v=13"></script><script onerror="document.getElementById('stage').classList.add('nogl')" src="gl.js?v=8" type="module"></script><script src="bg.js" type="module"></script></body></html>
+<div aria-label="Image preview" aria-modal="true" class="lb" hidden="" id="lb" role="dialog"><button aria-label="Close" class="x">×</button><button aria-label="Previous image" class="lb-prev" type="button">←</button><img alt="" data-i18n-skip=""/><button aria-label="Next image" class="lb-next" type="button">→</button><div class="lb-caption"><p data-i18n-skip=""></p><span aria-live="polite" data-i18n-skip="" id="lbCount"></span></div></div><div aria-label="Video player" aria-modal="true" class="vm" hidden="" id="vm" role="dialog"><button aria-label="Close" class="x vm-x" type="button">×</button><button aria-label="Previous video" class="vm-prev" type="button">←</button><button aria-label="Next video" class="vm-next" type="button">→</button><div class="vm-box"><div class="vm-frame"><p class="vm-loading">Loading video…</p><iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" hidden="" referrerpolicy="strict-origin-when-cross-origin" title=""></iframe><video controls="" hidden="" playsinline="" preload="metadata"></video></div><p class="vm-cap" data-i18n-skip=""></p></div></div>
+<script type="importmap">{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/index.js",
+    "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/ScrollTrigger.js",
+    "app/core/flags.js": "./js/core/flags.js?v=14",
+    "app/core/bus.js": "./js/core/bus.js?v=14",
+    "app/core/tier.js": "./js/core/tier.js?v=14",
+    "app/core/loader.js": "./js/core/loader.js?v=14",
+    "app/core/clock.js": "./js/core/clock.js?v=14",
+    "app/core/scroll.js": "./js/core/scroll.js?v=14",
+    "app/core/gpu.js": "./js/core/gpu.js?v=14",
+    "app/motion.js": "./js/motion.js?v=14",
+    "app/gl.js": "./js/gl.js?v=14",
+    "app/bg.js": "./js/bg.js?v=14"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28",
+    "https://cdn.jsdelivr.net/npm/gsap@3.12.7/index.js": "sha384-CXonANN5Q5Pae0kOCXGnbY2891Skh1oEA3KdyFrgl5A+9HbgTfL39dJzkIbDN/y8",
+    "https://cdn.jsdelivr.net/npm/gsap@3.12.7/gsap-core.js": "sha384-uK0BcM9WurU4u/bxMLNDwpTd9u74407LwnxcVKDrkX0UluJ5bNleTyRr1bw3rdLY",
+    "https://cdn.jsdelivr.net/npm/gsap@3.12.7/CSSPlugin.js": "sha384-V+nwaY6kfzL36L0yy7JyvbcKEF/gOzipYrbLzlXYF+B96rGsRv5sUda94FmjKz6b",
+    "https://cdn.jsdelivr.net/npm/gsap@3.12.7/ScrollTrigger.js": "sha384-CJBQph2xQkrHAo/niray1OK9wxN+0l8hHz6CVx+WYbrjI++Le0/gyqOHAGJ5cU2Q",
+    "https://cdn.jsdelivr.net/npm/gsap@3.12.7/Observer.js": "sha384-Oc96fWRY5rdZWErgsQwrVkAGYc+8nxnAUQ5I10T21AWIpV2GtuUIdnZUKDCtC5FM"
+  }
+}</script>
+<script defer="" src="main.js?v=14"></script><script defer="" src="i18n.js?v=14"></script><script src="js/boot.js?v=14" type="module"></script></body></html>
