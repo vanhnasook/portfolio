@@ -135,8 +135,8 @@ html[lang=lo] .lm span{font-size:15px}
 
 /* inline video player */
 .vm{position:fixed;inset:0;z-index:110;background:rgba(14,12,10,.94);display:grid;place-items:center;padding:64px 72px 32px}.vm[hidden]{display:none}
-.vm-box{width:min(1180px,100%);display:grid;gap:14px}.vm-frame{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 150px);background:#000;border-radius:6px;overflow:hidden}
-.vm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vm-loading{position:absolute;inset:0;display:grid;place-items:center;color:#b8afa5;font-size:14px}
+.vm-box{width:min(1180px,100%);display:grid;gap:14px}.vm-frame{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 150px);background:#000;border-radius:6px;overflow:hidden}.vm-frame.is-vertical{width:min(100%,calc(min(78dvh,calc(100dvh - 170px)) * 9 / 16));height:auto;aspect-ratio:9/16;max-height:min(78dvh,calc(100dvh - 170px));margin:0 auto}
+.vm-frame iframe,.vm-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}.vm-frame video{object-fit:contain;background:#000}.vm-frame iframe[hidden],.vm-frame video[hidden],.vm-loading[hidden]{display:none}.vm-loading{position:absolute;inset:0;display:grid;place-items:center;color:#b8afa5;font-size:14px;pointer-events:none;z-index:1}
 .vm-cap{color:#e7e5e4;text-align:center;font-size:14px}.vm-x{position:absolute;top:14px;right:22px;color:#fff;font-size:40px;line-height:1}.vm button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .vcard{cursor:pointer}
 @media(max-width:700px){.vm{padding:64px 10px 24px}.vm-cap{font-size:13px}}
@@ -144,4 +144,4 @@ html[lang=lo] .lm span{font-size:15px}
 button.vcard{text-align:left;width:100%;display:block}
 .vm-prev,.vm-next{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid #746b62;border-radius:50%;color:#fff;background:#26211d;font-size:24px;z-index:2}
 .vm-prev{left:18px}.vm-next{right:18px}
-@media(max-width:700px){.vm{padding:60px 10px 84px}.vm-prev,.vm-next{top:auto;bottom:16px;transform:none}.vm-prev{left:calc(50% - 62px)}.vm-next{right:calc(50% - 62px)}}
+@media(max-width:700px){.vm{padding:60px 10px 84px}.vm-frame.is-vertical{width:min(100%,calc(min(78dvh,calc(100dvh - 210px)) * 9 / 16));max-height:min(78dvh,calc(100dvh - 210px))}.vm-prev,.vm-next{top:auto;bottom:16px;transform:none}.vm-prev{left:calc(50% - 62px)}.vm-next{right:calc(50% - 62px)}}
