@@ -106,6 +106,7 @@ var D={
   "MSIG App Promo": "ວິດີໂອແນະນຳແອັບ MSIG",
   "MSIG Insurance": "ປະກັນໄພ MSIG",
   "THE MOVE Event": "ງານ THE MOVE",
+  "Reel Cut": "Reel Cut — ຄລິບລວມຜົນງານຕັດຕໍ່",
   "Personal": "ສ່ວນຕົວ",
   "AVATR 12 — Launch Film": "AVATR 12 — ວິດີໂອເປີດຕົວ",
   "AVATR — Test Drive": "AVATR — ທົດລອງຂັບ",
@@ -263,8 +264,9 @@ var D={
   "Language": "ພາສາ"
 };
 var META={lo:{title:"Vanhnasook Chanthamith — ນັກຕັດຕໍ່ວິດີໂອ ແລະ ນັກອອກແບບກຣາຟິກ",desc:"ຜົນງານຂອງ Vanhnasook Chanthamith ນັກຕັດຕໍ່ວິດີໂອ ແລະ ນັກອອກແບບກຣາຟິກ ຢູ່ນະຄອນຫຼວງວຽງຈັນ. ມີປະສົບການຫຼາຍກວ່າ 10 ປີ ດ້ານວິດີໂອ, ອອກແບບແບຣນ, ບັນຈຸພັນ ແລະ ສື່ໂຄສະນາ."},en:{title:document.title,desc:(document.querySelector('meta[name=description]')||{}).content||""}};
+var E={"THE MOVE":"THE MOVE — ວິດີໂອສະຫຼຸບງານ"};
 var lang="lo";
-function tr(s){if(lang==="en")return s;var k=s.replace(/\s+/g," ").trim();if(D[k])return D[k];
+function tr(s){if(lang==="en")return s;var k=s.replace(/\s+/g," ").trim();if(E[k])return E[k];if(D[k])return D[k];
   var parts=k.split(" · ");if(parts.length>1){var any=false,out=parts.map(function(p){var r=tr1(p);if(r!==p)any=true;return r;});if(any)return out.join(" · ");}
   var r=tr1(k);return r;}
 function tr1(p){if(D[p])return D[p];var d=p.split(" — ");if(d.length>1){var any=false,o=d.map(function(x){if(D[x]){any=true;return D[x];}return x;});if(any)return o.join(" — ");}return p;}
