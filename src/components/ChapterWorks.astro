@@ -1,0 +1,537 @@
+---
+import { FILTER_DIRECTOR_QUIPS } from '../data/site';
+import { withBase } from '../lib/base-url';
+import { countArtworkCategories } from '../lib/portfolio-filter';
+import PortraitPicture from './PortraitPicture.astro';
+
+interface ArtworkItem {
+  id: string;
+  category: 'insurance' | 'corporate' | 'product' | 'spatial';
+  categoryLabel: { lo: string; en: string };
+  title: { lo: string; en: string };
+  client: { lo: string; en: string };
+  featured: boolean;
+  thumbSrc: string;
+  fullSrc: string;
+  width: number;
+  height: number;
+  year: number;
+  sourceUrl?: string;
+}
+
+interface VideoItem {
+  id: string;
+  kind: 'local-mp4' | 'drive-embed';
+  eyebrow: { lo: string; en: string };
+  title: { lo: string; en: string };
+  client: { lo: string; en: string };
+  description: { lo: string; en: string };
+  duration: string;
+  year: number;
+  aspect: 'vertical' | 'landscape';
+  featured: boolean;
+  videoSrc?: string;
+  driveId?: string;
+  posterSrc: string;
+}
+
+interface Props {
+  chapter: {
+    code: string;
+    eyebrow: { lo: string; en: string };
+    heading: { lo: string; en: string };
+    body: { lo: string; en: string };
+  };
+  artworks: ArtworkItem[];
+  videos: VideoItem[];
+}
+
+const { chapter, artworks, videos } = Astro.props;
+const counts = countArtworkCategories(artworks);
+const localReels = videos.filter((v) => v.kind === 'local-mp4');
+const agencyFilms = videos.filter((v) => v.kind === 'drive-embed');
+
+const filterButtons = [
+  { key: 'featured', lo: 'ຜົນງານເດັ່ນ', en: 'Highlights', count: counts.featured },
+  { key: 'insurance', lo: 'ປະກັນໄພ', en: 'Insurance', count: counts.insurance },
+  { key: 'corporate', lo: 'ແບຣນ & ອົງກອນ', en: 'Brand', count: counts.corporate },
+  { key: 'product', lo: 'ສິນຄ້າ', en: 'Product', count: counts.product },
+  { key: 'spatial', lo: '3D & ບູດ', en: '3D & Booth', count: counts.spatial },
+  { key: 'all', lo: 'ທັງໝົດ', en: 'All Works', count: counts.all },
+] as const;
+
+const defaultQuip = FILTER_DIRECTOR_QUIPS.featured;
+const firstReel = localReels[0];
+---
+
+<section
+  id="works"
+  data-chapter-section
+  data-slide-section="works"
+  data-slide-number="04"
+  class="relative hairline-b scroll-mt-16"
+  aria-labelledby="works-heading"
+>
+  <!-- SLIDE 04 Bar -->
+  <div class="hairline-b px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 bg-cream-soft/60">
+    <span class="font-mono text-xs font-bold uppercase tracking-wider text-vermilion-ink flex items-center gap-2">
+      <span class="px-2 py-0.5 rounded bg-vermilion text-cream">{chapter.code} · SLIDE 04/07</span>
+      <span data-lo={chapter.eyebrow.lo} data-en={chapter.eyebrow.en}>{chapter.eyebrow.lo}</span>
+    </span>
+    <span class="font-mono text-xs font-bold text-espresso">
+      {artworks.length} ARTWORKS · CURATED EXHIBITION
+    </span>
+  </div>
+
+  <!-- Header + Art Director Curator Portrait Stamp & Live Filter Commentary -->
+  <div class="p-6 sm:p-10 lg:p-12 hairline-b space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <h2 id="works-heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-espresso">
+          <span data-lo={chapter.heading.lo} data-en={chapter.heading.en}>{chapter.heading.lo}</span>
+        </h2>
+        <p class="text-sm sm:text-base text-espresso-muted m-0" data-lo={chapter.body.lo} data-en={chapter.body.en}>
+          {chapter.body.lo}
+        </p>
+      </div>
+
+      <!-- SLIDE 04 FACE CENTERPIECE: Pop-Out Curator Wax-Seal Portrait + Dynamic Speech Bubble -->
+      <div class="lg:col-span-5 flex items-center gap-4 rounded-2xl border-2 border-espresso bg-marigold/25 p-4 shadow-[4px_4px_0_#FF6300]">
+        <figure
+          id="works-curator-portrait"
+          class="relative shrink-0 m-0 w-24 sm:w-28 aspect-[676/782] rounded-2xl border-2 border-espresso bg-marigold overflow-visible flex items-end justify-center pt-1"
+        >
+          <PortraitPicture
+            variant="halftone"
+            loading="lazy"
+            imgClass="portrait-cutout-img w-full h-auto -mt-4 scale-105"
+          />
+          <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-espresso bg-vermilion px-2 py-0.5 font-mono text-[9px] font-bold text-cream">
+            CURATOR
+          </span>
+        </figure>
+
+        <div class="min-w-0 space-y-1.5">
+          <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-vermilion-ink m-0" data-lo="ຄຳເຫັນຈາກ Vanhnasook:" data-en="DIRECTOR'S NOTE:">
+            ຄຳເຫັນຈາກ Vanhnasook:
+          </p>
+          <p
+            id="works-director-quip"
+            aria-live="polite"
+            class="text-xs sm:text-sm font-semibold text-espresso leading-relaxed m-0"
+            data-lo={defaultQuip.lo}
+            data-en={defaultQuip.en}
+          >
+            {defaultQuip.lo}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Controls + Live Range Counter -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div
+        role="group"
+        aria-label="Filter artwork gallery"
+        data-aria-lo="ກັ່ນຕອງຜົນງານຕາມໝວດ"
+        data-aria-en="Filter artwork gallery"
+        class="flex flex-wrap items-center gap-2"
+      >
+        {filterButtons.map((btn) => (
+          <button
+            type="button"
+            data-work-filter={btn.key}
+            aria-controls="artwork-grid"
+            aria-pressed={btn.key === 'featured' ? 'true' : 'false'}
+            class="filter-pill px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+          >
+            <span data-lo={btn.lo} data-en={btn.en}>{btn.lo}</span>
+            <span class="font-mono text-[11px] opacity-75">({btn.count})</span>
+          </button>
+        ))}
+
+        <a
+          href="#video-reels"
+          class="filter-pill px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 border-dashed"
+        >
+          <span class="text-vermilion" aria-hidden="true">▶</span>
+          <span data-lo="ໄປສະໄລ 05: ວິດີໂອ" data-en="Slide 05: Video Reels">ໄປສະໄລ 05: ວິດີໂອ</span>
+          <span class="font-mono text-[11px] opacity-75">({videos.length})</span>
+        </a>
+      </div>
+
+      <p
+        id="artwork-count-status"
+        aria-live="polite"
+        class="font-mono text-xs font-bold text-vermilion-ink m-0"
+      >
+        1–10 / {counts.featured}
+      </p>
+    </div>
+  </div>
+
+  <!-- Editorial Artworks Grid (All 44 Real Pieces in DOM) -->
+  <div class="p-4 sm:p-6 lg:p-8">
+    <div
+      id="artwork-grid"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
+    >
+      {artworks.map((item) => (
+        <button
+          type="button"
+          data-artwork-card
+          data-id={item.id}
+          data-category={item.category}
+          data-featured={item.featured ? 'true' : 'false'}
+          data-full-src={withBase(item.fullSrc)}
+          data-title-lo={item.title.lo}
+          data-title-en={item.title.en}
+          data-sub-lo={`${item.categoryLabel.lo} · ${item.year}`}
+          data-sub-en={`${item.categoryLabel.en} · ${item.year}`}
+          data-source-url={item.sourceUrl ?? ''}
+          hidden={!item.featured}
+          class="group text-left rounded-xl border border-vermilion/60 bg-cream overflow-hidden hover:border-vermilion hover:shadow-[4px_4px_0_#FF6300] hover:-translate-y-1 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-vermilion"
+        >
+          <div class="relative aspect-[4/3] bg-cream-soft overflow-hidden border-b border-vermilion/40">
+            <img
+              src={withBase(item.thumbSrc)}
+              alt={item.title.lo}
+              width={item.width}
+              height={item.height}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-300"
+            />
+            {item.featured && (
+              <span
+                class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full border border-espresso bg-marigold/95 pl-0.5 pr-2.5 py-0.5 text-[10px] font-mono font-bold text-espresso shadow-[0_2px_0_#2A1F1A]"
+                aria-hidden="true"
+              >
+                <span class="h-5 w-5 rounded-full overflow-hidden border border-espresso bg-cream shrink-0">
+                  <PortraitPicture
+                    variant="badge"
+                    loading="lazy"
+                    decorative={true}
+                    imgClass="h-full w-full object-cover"
+                  />
+                </span>
+                <span>PICK</span>
+              </span>
+            )}
+            <span
+              class="absolute top-2.5 right-2.5 inline-flex items-center justify-center rounded-full bg-cream/95 border border-vermilion px-2.5 py-0.5 text-[11px] font-mono font-bold text-espresso opacity-95 group-hover:bg-marigold group-hover:border-espresso transition-colors"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+          </div>
+          <div class="p-4 space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wider text-vermilion-ink">
+              <span data-lo={item.categoryLabel.lo} data-en={item.categoryLabel.en}>
+                {item.categoryLabel.lo}
+              </span>
+              <span class="text-espresso-muted">{item.year}</span>
+            </div>
+            <h3
+              class="text-sm sm:text-base font-bold text-espresso line-clamp-2"
+              data-lo={item.title.lo}
+              data-en={item.title.en}
+            >
+              {item.title.lo}
+            </h3>
+          </div>
+        </button>
+      ))}
+    </div>
+
+    <!-- Pagination Controls -->
+    <div
+      id="artwork-pager"
+      hidden
+      class="mt-6 pt-5 border-t border-vermilion/40 flex flex-wrap items-center justify-between gap-3"
+    >
+      <button
+        id="artwork-prev-btn"
+        type="button"
+        class="pill-outline px-4 py-2 text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+        data-lo="← ໜ້າກ່ອນ"
+        data-en="← Previous"
+      >
+        ← ໜ້າກ່ອນ
+      </button>
+      <span id="artwork-page-label" class="font-mono text-xs font-bold text-espresso" aria-live="polite">
+        1 / 1
+      </span>
+      <button
+        id="artwork-next-btn"
+        type="button"
+        class="pill-outline px-4 py-2 text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+        data-lo="ໜ້າຖັດໄປ →"
+        data-en="Next →"
+      >
+        ໜ້າຖັດໄປ →
+      </button>
+    </div>
+  </div>
+
+  <!-- SLIDE 05/07: BROADCAST CAM-A VIEWFINDER STAGE (4 Local MP4 Reels + 8 Commercial Films) -->
+  <div
+    id="video-reels"
+    data-chapter-section
+    data-slide-section="video-reels"
+    data-slide-number="05"
+    class="hairline-t bg-espresso text-cream scroll-mt-16"
+    aria-labelledby="video-reels-heading"
+  >
+    <!-- Broadcast Slide Header + SMPTE Editorial Calibration Bars -->
+    <div class="border-b border-vermilion/60 px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 bg-[#201713]">
+      <span class="font-mono text-xs font-bold uppercase tracking-wider text-marigold flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-vermilion text-cream">SLIDE 05/07</span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-vermilion rec-dot" aria-hidden="true"></span>
+          <span>ON-AIR · BROADCAST ROOM</span>
+        </span>
+      </span>
+
+      <!-- Editorial SMPTE Color Calibration Strip -->
+      <div class="flex items-center gap-1" aria-hidden="true">
+        <span class="h-3 w-5 rounded-xs bg-cream"></span>
+        <span class="h-3 w-5 rounded-xs bg-marigold"></span>
+        <span class="h-3 w-5 rounded-xs bg-vermilion"></span>
+        <span class="h-3 w-5 rounded-xs bg-vermilion-ink"></span>
+        <span class="h-3 w-5 rounded-xs bg-espresso-muted"></span>
+        <span class="ml-2 font-mono text-[11px] text-cream/75">{videos.length} VIDEOS</span>
+      </div>
+    </div>
+
+    <!-- Broadcast Stage Hero: Headline Left + Vanhnasook 35mm Noir Camera Viewfinder Monitor Right -->
+    <div class="p-6 sm:p-10 lg:p-12 border-b border-vermilion/60 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-marigold m-0 leading-relaxed">
+          <span data-lo="ຫ້ອງຕັດຕໍ່ວິດີໂອ & ໂມຊັນ · 6 ປີ BROADCAST TV" data-en="EDIT SUITE & MOTION REELS · 6 YRS BROADCAST TV">
+            ຫ້ອງຕັດຕໍ່ວິດີໂອ & ໂມຊັນ · 6 ປີ BROADCAST TV
+          </span>
+        </p>
+        <h3 id="video-reels-heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-cream leading-[1.45] m-0">
+          <span data-lo="ວິດີໂອຣີລ MP4 ພ້ອມຫຼິ້ນທັນທີ & ຜົນງານໂຄສະນາ." data-en="Instant MP4 motion reels & client launch films.">
+            ວິດີໂອຣີລ MP4 ພ້ອມຫຼິ້ນທັນທີ & ຜົນງານໂຄສະນາ.
+          </span>
+        </h3>
+        <p
+          class="text-sm sm:text-base text-cream/80 m-0 max-w-2xl"
+          data-lo="ຊີ້ເມົ້າໃສ່ຄລິບໃດກໍໄດ້ເພື່ອກວດຂໍ້ມູນເທິງຈໍ CAM-A ຫຼື ຄລິກເພື່ອຫຼິ້ນວິດີໂອເຕັມຈໍ ໂດຍບໍ່ເສຍຕຳແໜ່ງ Scroll."
+          data-en="Hover any clip to preview telemetry on the CAM-A monitor, or click to play instantly without losing your scroll position."
+        >
+          ຊີ້ເມົ້າໃສ່ຄລິບໃດກໍໄດ້ເພື່ອກວດຂໍ້ມູນເທິງຈໍ CAM-A ຫຼື ຄລິກເພື່ອຫຼິ້ນວິດີໂອເຕັມຈໍ ໂດຍບໍ່ເສຍຕຳແໜ່ງ Scroll.
+        </p>
+      </div>
+
+      <!-- SLIDE 05 FACE CENTERPIECE: Interactive CRT Broadcast Camera Viewfinder starring Vanhnasook Noir -->
+      <div class="lg:col-span-5">
+        <div class="crt-monitor rounded-2xl overflow-hidden p-4">
+          <div class="pointer-events-none absolute inset-0 crt-scanlines z-20" aria-hidden="true"></div>
+
+          <!-- Top Viewfinder HUD -->
+          <div class="relative z-10 flex items-center justify-between text-[10px] font-mono text-marigold mb-2">
+            <span class="flex items-center gap-1.5 font-bold">
+              <span class="h-2 w-2 rounded-full bg-vermilion rec-dot" aria-hidden="true"></span>
+              <span>REC · CAM-A</span>
+            </span>
+            <span class="text-cream/80">DIRECTOR: VANHNASOOK</span>
+            <span>24FPS · 4K</span>
+          </div>
+
+          <!-- Portrait Inside Broadcast Safe-Area Frame -->
+          <div class="relative z-10 flex items-center gap-4 py-2 px-3 border border-cream/25 rounded-xl bg-black/30">
+            <!-- Corner Brackets -->
+            <span class="pointer-events-none absolute top-1.5 left-1.5 h-3 w-3 border-t-2 border-l-2 border-marigold" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute top-1.5 right-1.5 h-3 w-3 border-t-2 border-r-2 border-marigold" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b-2 border-l-2 border-marigold" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b-2 border-r-2 border-marigold" aria-hidden="true"></span>
+
+            <figure id="broadcast-portrait-figure" class="shrink-0 w-28 sm:w-32 m-0 will-change-transform">
+              <PortraitPicture
+                variant="noir"
+                loading="lazy"
+                imgClass="w-full h-auto drop-shadow-[0_8px_16px_rgba(0,0,0,0.65)]"
+              />
+            </figure>
+
+            <div class="min-w-0 space-y-1.5">
+              <span class="inline-block px-2 py-0.5 rounded bg-marigold text-espresso font-mono text-[10px] font-bold">
+                PLAYBACK MONITOR
+              </span>
+              <p
+                id="broadcast-monitor-title"
+                class="text-sm sm:text-base font-extrabold text-cream leading-snug m-0 truncate"
+                data-lo={firstReel?.title.lo ?? 'ວິດີໂອຣີລ 2026'}
+                data-en={firstReel?.title.en ?? 'Motion Reel 2026'}
+              >
+                {firstReel?.title.lo ?? 'ວິດີໂອຣີລ 2026'}
+              </p>
+              <p
+                id="broadcast-monitor-meta"
+                class="font-mono text-[11px] text-marigold m-0 truncate"
+                data-lo={`${firstReel?.client.lo ?? 'Personal'} · ${firstReel?.duration ?? '0:30'}`}
+                data-en={`${firstReel?.client.en ?? 'Personal'} · ${firstReel?.duration ?? '0:30'}`}
+              >
+                {firstReel?.client.lo ?? 'Personal'} · {firstReel?.duration ?? '0:30'}
+              </p>
+              <p
+                class="text-[11px] text-cream/70 m-0"
+                data-lo="“ກ້ອງພ້ອມ, ສຽງພ້ອມ — ຄລິກກາດດ້ານລຸ່ມເພື່ອຫຼິ້ນ!”"
+                data-en="“Camera rolling — click any reel below to play!”"
+              >
+                “ກ້ອງພ້ອມ, ສຽງພ້ອມ — ຄລິກກາດດ້ານລຸ່ມເພື່ອຫຼິ້ນ!”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Local MP4 Reels (Featured Row) -->
+    <div class="p-4 sm:p-6 lg:p-8 space-y-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        {localReels.map((video) => (
+          <button
+            type="button"
+            data-video-card
+            data-id={video.id}
+            data-kind={video.kind}
+            data-video-src={video.videoSrc ? withBase(video.videoSrc) : ''}
+            data-drive-id=""
+            data-poster-src={withBase(video.posterSrc)}
+            data-aspect={video.aspect}
+            data-title-lo={video.title.lo}
+            data-title-en={video.title.en}
+            data-sub-lo={`${video.eyebrow.lo} · ${video.client.lo}`}
+            data-sub-en={`${video.eyebrow.en} · ${video.client.en}`}
+            data-meta-lo={`${video.client.lo} · ${video.duration}`}
+            data-meta-en={`${video.client.en} · ${video.duration}`}
+            data-desc-lo={video.description.lo}
+            data-desc-en={video.description.en}
+            aria-haspopup="dialog"
+            class="group text-left rounded-2xl border border-vermilion/70 bg-[#362822] overflow-hidden hover:border-marigold hover:-translate-y-1 hover:shadow-[4px_4px_0_#FFC700] transition-all cursor-pointer flex flex-col"
+          >
+            <div class="relative aspect-[16/10] bg-black/50 overflow-hidden border-b border-vermilion/40">
+              <img
+                src={withBase(video.posterSrc)}
+                alt={video.title.lo}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <span
+                class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-center justify-center"
+                aria-hidden="true"
+              >
+                <span class="h-12 w-12 rounded-full bg-marigold text-espresso border-2 border-espresso flex items-center justify-center font-bold text-base shadow-[0_3px_0_#2A1F1A] group-hover:scale-110 transition-transform">
+                  ▶
+                </span>
+              </span>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-vermilion text-cream text-[10px] font-mono font-bold uppercase">
+                MP4 · {video.duration}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <p
+                  class="text-[11px] font-mono uppercase tracking-wider text-marigold m-0"
+                  data-lo={video.eyebrow.lo}
+                  data-en={video.eyebrow.en}
+                >
+                  {video.eyebrow.lo}
+                </p>
+                <h4
+                  class="text-base font-bold text-cream leading-snug"
+                  data-lo={video.title.lo}
+                  data-en={video.title.en}
+                >
+                  {video.title.lo}
+                </h4>
+              </div>
+              <p
+                class="text-xs text-cream/75 line-clamp-3 m-0"
+                data-lo={video.description.lo}
+                data-en={video.description.en}
+              >
+                {video.description.lo}
+              </p>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <!-- 8 Agency & Commercial Films -->
+      <div class="pt-4 border-t border-cream/15 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4
+            class="font-mono text-xs font-bold uppercase tracking-widest text-marigold m-0"
+            data-lo="ຜົນງານໂຄສະນາ & ແອັບ (AVATR · MSIG · LAP · THE MOVE)"
+            data-en="COMMERCIAL & APP LAUNCH FILMS (AVATR · MSIG · LAP · THE MOVE)"
+          >
+            ຜົນງານໂຄສະນາ & ແອັບ (AVATR · MSIG · LAP · THE MOVE)
+          </h4>
+          <span class="font-mono text-xs text-cream/65">{agencyFilms.length} FILMS</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {agencyFilms.map((film) => (
+            <button
+              type="button"
+              data-video-card
+              data-id={film.id}
+              data-kind={film.kind}
+              data-video-src=""
+              data-drive-id={film.driveId ?? ''}
+              data-poster-src={withBase(film.posterSrc)}
+              data-aspect={film.aspect}
+              data-title-lo={film.title.lo}
+              data-title-en={film.title.en}
+              data-sub-lo={`${film.eyebrow.lo} · ${film.client.lo}`}
+              data-sub-en={`${film.eyebrow.en} · ${film.client.en}`}
+              data-meta-lo={`${film.client.lo} · ${film.duration}`}
+              data-meta-en={`${film.client.en} · ${film.duration}`}
+              data-desc-lo={film.description.lo}
+              data-desc-en={film.description.en}
+              aria-haspopup="dialog"
+              class="group text-left rounded-xl border border-cream/20 bg-cream/5 hover:bg-cream/10 hover:border-marigold p-3.5 transition-all cursor-pointer flex items-start gap-3"
+            >
+              <span
+                class="mt-0.5 shrink-0 h-9 w-9 rounded-full bg-vermilion/90 text-cream flex items-center justify-center text-xs font-bold group-hover:bg-marigold group-hover:text-espresso transition-colors"
+                aria-hidden="true"
+              >
+                ▶
+              </span>
+              <div class="min-w-0 space-y-0.5">
+                <p
+                  class="text-[11px] font-mono text-marigold truncate m-0"
+                  data-lo={film.client.lo}
+                  data-en={film.client.en}
+                >
+                  {film.client.lo}
+                </p>
+                <p
+                  class="text-sm font-bold text-cream truncate m-0"
+                  data-lo={film.title.lo}
+                  data-en={film.title.en}
+                >
+                  {film.title.lo}
+                </p>
+                <p
+                  class="text-[11px] text-cream/70 m-0"
+                  data-lo={film.eyebrow.lo}
+                  data-en={film.eyebrow.en}
+                >
+                  {film.eyebrow.lo}
+                </p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

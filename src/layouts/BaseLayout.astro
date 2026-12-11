@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+import { withBase } from '../lib/base-url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  showSwissBackdrop?: boolean;
+  preloadImages?: string[];
+}
+
+const {
+  title = SITE.title.lo,
+  description = SITE.description.lo,
+  ogTitle = SITE.title.en,
+  ogDescription = SITE.description.en,
+  showSwissBackdrop = true,
+  preloadImages = [],
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="lo" data-lang="lo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFDF3" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    {preloadImages.map((href) => (
+      <link rel="preload" as="image" href={withBase(href)} fetchpriority="high" />
+    ))}
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="bg-cream text-espresso selection:bg-marigold selection:text-espresso">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] pill-cta px-4 py-2 text-sm"
+      data-lo="ຂ້າມໄປເນື້ອຫາຫຼັກ"
+      data-en="Skip to main content"
+    >
+      ຂ້າມໄປເນື້ອຫາຫຼັກ
+    </a>
+
+    {showSwissBackdrop && <div class="swiss-backdrop" aria-hidden="true"></div>}
+
+    <slot />
+  </body>
+</html>

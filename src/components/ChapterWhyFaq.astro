@@ -1,0 +1,310 @@
+---
+import PortraitPicture from './PortraitPicture.astro';
+
+interface FaqItem {
+  id: string;
+  order: number;
+  tag: { lo: string; en: string };
+  question: { lo: string; en: string };
+  answer: { lo: string; en: string };
+}
+
+interface TestimonialItem {
+  id: string;
+  period: { lo: string; en: string };
+  organization: { lo: string; en: string };
+  title: { lo: string; en: string };
+  description: { lo: string; en: string };
+}
+
+interface Props {
+  chapter: {
+    code: string;
+    eyebrow: { lo: string; en: string };
+    heading: { lo: string; en: string };
+    body: { lo: string; en: string };
+    claims: { lo: string; en: string }[];
+  };
+  faqs: FaqItem[];
+  testimonials: TestimonialItem[];
+}
+
+const { chapter, faqs, testimonials } = Astro.props;
+const firstFaq = faqs[0];
+---
+
+<section
+  id="why"
+  data-chapter-section
+  data-slide-section="why"
+  data-slide-number="06"
+  class="relative hairline-b scroll-mt-16 overflow-hidden"
+  aria-labelledby="why-heading"
+>
+  <!-- Chapter Bar -->
+  <div class="hairline-b px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 bg-cream-soft/60">
+    <span class="font-mono text-xs font-bold uppercase tracking-wider text-vermilion-ink flex items-center gap-2">
+      <span class="px-2 py-0.5 rounded bg-vermilion text-cream">{chapter.code} · SLIDE 06/07</span>
+      <span data-lo={chapter.eyebrow.lo} data-en={chapter.eyebrow.en}>{chapter.eyebrow.lo}</span>
+    </span>
+    <span class="font-mono text-xs text-espresso-muted">KINETIC FACE SANDWICH · FAQ HOST</span>
+  </div>
+
+  <!-- SLIDE 06 FACE CENTERPIECE #1: 3D Kinetic Statement Sandwich (Track A Behind -> Vanhnasook Center -> Track B Front) -->
+  <div
+    class="relative hairline-b bg-vermilion text-cream pt-10 sm:pt-14 pb-6 overflow-hidden select-none min-h-[340px] sm:min-h-[410px] flex flex-col justify-between"
+    aria-label="Core working principles"
+  >
+    <!-- BACK LAYER (z-10): Giant Kinetic Claims scrolling behind Vanhnasook's head & shoulders -->
+    <div id="kinetic-track-a" class="relative z-10 flex items-center gap-6 sm:gap-10 whitespace-nowrap px-4 will-change-transform">
+      {[...chapter.claims, ...chapter.claims].map((claim, idx) => (
+        <span class="inline-flex items-center gap-6 sm:gap-10 font-wordmark text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
+          <span
+            class={idx % 2 === 1 ? 'text-marigold' : 'text-cream'}
+            data-lo={claim.lo}
+            data-en={claim.en}
+          >
+            {claim.lo}
+          </span>
+          <span class="text-cream/60 text-3xl sm:text-5xl" aria-hidden="true">✦</span>
+        </span>
+      ))}
+    </div>
+
+    <!-- MIDDLE LAYER (z-20): Vanhnasook Cutout Portrait Emerging Boldly in the Dead Center -->
+    <div class="relative z-20 -mt-12 sm:-mt-16 -mb-10 sm:-mb-12 flex items-center justify-center pointer-events-none">
+      <div class="relative flex items-center justify-center">
+        <!-- Flanking Editorial Stickers.
+             The `.sticker-badge` component class is unlayered CSS and would override a Tailwind `hidden`
+             utility on the same element, so visibility is controlled by a `display: contents` wrapper. -->
+        <span class="hidden sm:contents">
+          <span
+            class="sticker-badge sticker-yellow absolute -left-32 top-12 -rotate-6 z-30 text-xs"
+            data-parallax-speed="-0.45"
+            data-base-tilt="-6"
+            data-lo="★ 10+ ປີ ບໍ່ມີກ໊ອບ"
+            data-en="★ 10+ YRS ORIGINAL"
+          >
+            ★ 10+ ປີ ບໍ່ມີກ໊ອບ
+          </span>
+        </span>
+        <span class="hidden sm:contents">
+          <span
+            class="sticker-badge sticker-espresso absolute -right-32 bottom-16 rotate-6 z-30 text-xs"
+            data-parallax-speed="0.45"
+            data-base-tilt="6"
+            data-lo="ສົ່ງງານຕົງເວລາ ✓"
+            data-en="ALWAYS ON TIME ✓"
+          >
+            ສົ່ງງານຕົງເວລາ ✓
+          </span>
+        </span>
+
+        <figure id="why-manifesto-portrait" class="m-0 w-48 sm:w-64 lg:w-72 will-change-transform">
+          <PortraitPicture
+            variant="studio"
+            loading="lazy"
+            imgClass="portrait-on-vermilion w-full h-auto"
+          />
+        </figure>
+      </div>
+    </div>
+
+    <!-- FRONT LAYER (z-30): Pill Marquee crossing right in front of his lower shoulders for real 3D Depth -->
+    <div id="kinetic-track-b" class="relative z-30 flex items-center gap-5 sm:gap-8 whitespace-nowrap px-4 will-change-transform">
+      {[...chapter.claims].reverse().concat([...chapter.claims].reverse()).map((claim, idx) => (
+        <span class="inline-flex items-center gap-5 sm:gap-8 font-display text-lg sm:text-2xl font-extrabold tracking-wide uppercase">
+          <span
+            class={`px-4 py-1.5 rounded-full border-2 ${
+              idx % 2 === 0
+                ? 'border-cream bg-espresso/90 text-cream'
+                : 'border-espresso bg-marigold text-espresso shadow-[0_3px_0_#2A1F1A]'
+            }`}
+            data-lo={claim.lo}
+            data-en={claim.en}
+          >
+            {claim.lo}
+          </span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Client Kind Words (3-Column Editorial Row) -->
+  <div class="hairline-b">
+    <div class="px-6 sm:px-10 py-6 hairline-b flex flex-wrap items-end justify-between gap-4 bg-cream-soft/35">
+      <div>
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion-ink m-0" data-lo="ສຽງຈາກລູກຄ້າຈິງ" data-en="KIND WORDS">
+          ສຽງຈາກລູກຄ້າຈິງ
+        </p>
+        <h2 id="why-heading" class="mt-1 text-2xl sm:text-3xl font-extrabold text-espresso">
+          <span data-lo={chapter.heading.lo} data-en={chapter.heading.en}>{chapter.heading.lo}</span>
+        </h2>
+      </div>
+      <p class="text-sm text-espresso-muted max-w-md m-0" data-lo={chapter.body.lo} data-en={chapter.body.en}>
+        {chapter.body.lo}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3">
+      {testimonials.map((quote, idx) => (
+        <blockquote
+          data-editorial-reveal
+          class={`m-0 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-cream ${
+            idx < 2 ? 'border-b lg:border-b-0 lg:border-r border-vermilion' : ''
+          }`}
+        >
+          <div class="space-y-3">
+            <span class="font-wordmark text-3xl text-vermilion leading-none" aria-hidden="true">“</span>
+            <p
+              class="text-sm sm:text-base text-espresso m-0"
+              data-lo={quote.description.lo}
+              data-en={quote.description.en}
+            >
+              {quote.description.lo}
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-vermilion/30">
+            <p class="text-sm font-bold text-espresso m-0" data-lo={quote.organization.lo} data-en={quote.organization.en}>
+              {quote.organization.lo}
+            </p>
+            <p class="text-xs font-mono text-espresso-muted m-0" data-lo={quote.period.lo} data-en={quote.period.en}>
+              {quote.period.lo}
+            </p>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+
+  <!-- Humo-Style FAQ Accordion + SLIDE 06 FACE CENTERPIECE #2: Personal Polaroid Q&A Host -->
+  <div id="faq" class="grid grid-cols-1 lg:grid-cols-12">
+    <div class="lg:col-span-4 p-6 sm:p-8 lg:p-10 lg:border-r lg:border-vermilion bg-cream-soft/45">
+      <div class="lg:sticky lg:top-24 space-y-5">
+        <!-- Tilted Polaroid Q&A Host Card -->
+        <div class="relative rounded-2xl border-2 border-espresso bg-cream p-4 shadow-[5px_5px_0_#FF6300] -rotate-1 hover:rotate-0 transition-transform">
+          <!-- Yellow Washi Tape Accent -->
+          <span
+            class="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 h-5 w-20 bg-marigold/90 border border-espresso/50 rotate-2"
+            aria-hidden="true"
+          ></span>
+
+          <div class="flex items-center gap-3.5 pt-2">
+            <figure class="m-0 shrink-0 w-20 sm:w-24 rounded-xl border border-vermilion bg-cream-soft p-1.5 overflow-hidden">
+              <PortraitPicture
+                variant="studio"
+                loading="lazy"
+                imgClass="w-full h-auto"
+              />
+            </figure>
+            <div class="min-w-0 space-y-1">
+              <span class="sticker-badge sticker-yellow text-[10px] py-0.5 px-2.5">ASK ME DIRECTLY</span>
+              <p class="font-display text-sm font-extrabold text-espresso m-0">Vanhnasook</p>
+              <p
+                id="faq-host-tag"
+                class="font-mono text-[10px] font-bold uppercase text-vermilion-ink m-0"
+                data-lo={`ກຳລັງຕອບ: ${firstFaq?.tag.lo ?? 'FAQ'}`}
+                data-en={`ANSWERING: ${firstFaq?.tag.en ?? 'FAQ'}`}
+              >
+                ກຳລັງຕອບ: {firstFaq?.tag.lo ?? 'FAQ'}
+              </p>
+            </div>
+          </div>
+
+          <p
+            id="faq-host-bubble"
+            aria-live="polite"
+            class="mt-3 pt-3 border-t border-vermilion/30 text-xs text-espresso-muted leading-relaxed m-0"
+            data-lo={`“${firstFaq?.question.lo ?? 'ມີຄຳຖາມຫຍັງ? ຄລິກເປີດອ່ານໄດ້ເລີຍ!'}”`}
+            data-en={`“${firstFaq?.question.en ?? 'Click any question to see my direct answer!'}”`}
+          >
+            “{firstFaq?.question.lo ?? 'ມີຄຳຖາມຫຍັງ? ຄລິກເປີດອ່ານໄດ້ເລີຍ!'}”
+          </p>
+        </div>
+
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-espresso">
+          <span data-lo="ຄຳຖາມທີ່ລູກຄ້າມັກຖາມ." data-en="Questions clients ask first.">
+            ຄຳຖາມທີ່ລູກຄ້າມັກຖາມ.
+          </span>
+        </h3>
+        <p
+          class="text-sm text-espresso-muted m-0"
+          data-lo="ຄຳຕອບແບບກົງໄປກົງມາເລື່ອງຂອບເຂດງານ, ໄລຍະເວລາ, ໄຟລ໌ພ້ອມພິມ CMYK ແລະ ວິທີເລີ່ມຮ່ວມງານ."
+          data-en="Straightforward answers on scope, turnaround, press-ready CMYK files, Lao typography, and how we start."
+        >
+          ຄຳຕອບແບບກົງໄປກົງມາເລື່ອງຂອບເຂດງານ, ໄລຍະເວລາ, ໄຟລ໌ພ້ອມພິມ CMYK ແລະ ວິທີເລີ່ມຮ່ວມງານ.
+        </p>
+        <a href="#contact" class="pill-cta px-5 py-2.5 text-sm">
+          <span data-lo="ມີຄຳຖາມອື່ນ? ທັກມາລົມໄດ້ →" data-en="Ask something else →">
+            ມີຄຳຖາມອື່ນ? ທັກມາລົມໄດ້ →
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-8 divide-y divide-vermilion">
+      {faqs.map((item, idx) => {
+        const panelId = `faq-panel-${item.id}`;
+        const triggerId = `faq-trigger-${item.id}`;
+        const defaultOpen = idx === 0;
+        return (
+          <div class="bg-cream" data-faq-item>
+            <h4 class="m-0">
+              <button
+                id={triggerId}
+                type="button"
+                data-faq-trigger
+                data-tag-lo={item.tag.lo}
+                data-tag-en={item.tag.en}
+                data-q-lo={item.question.lo}
+                data-q-en={item.question.en}
+                aria-expanded={defaultOpen ? 'true' : 'false'}
+                aria-controls={panelId}
+                class="w-full text-left px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 hover:bg-cream-soft/60 transition-colors cursor-pointer"
+              >
+                <span class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 min-w-0">
+                  <span
+                    class="self-start shrink-0 px-2.5 py-0.5 rounded-full border border-vermilion bg-cream-soft font-mono text-[11px] font-bold text-vermilion-ink"
+                    data-lo={item.tag.lo}
+                    data-en={item.tag.en}
+                  >
+                    {item.tag.lo}
+                  </span>
+                  <span
+                    class="text-base sm:text-lg font-bold text-espresso"
+                    data-lo={item.question.lo}
+                    data-en={item.question.en}
+                  >
+                    {item.question.lo}
+                  </span>
+                </span>
+                <span
+                  data-faq-icon
+                  aria-hidden="true"
+                  class="shrink-0 h-8 w-8 rounded-full border border-vermilion bg-cream flex items-center justify-center font-mono text-lg font-bold text-vermilion transition-transform"
+                >
+                  {defaultOpen ? '−' : '+'}
+                </span>
+              </button>
+            </h4>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              hidden={!defaultOpen}
+              class="faq-panel px-6 sm:px-8 pb-6 pt-1 bg-cream-soft/35"
+            >
+              <p
+                class="text-sm sm:text-base text-espresso-muted max-w-2xl m-0"
+                data-lo={item.answer.lo}
+                data-en={item.answer.en}
+              >
+                {item.answer.lo}
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

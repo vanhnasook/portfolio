@@ -1,0 +1,111 @@
+---
+import { STORY_SLIDE_META } from '../data/site';
+import PortraitPicture from './PortraitPicture.astro';
+---
+
+<!-- Fixed Right-Edge 7-Slide Story Rail (Desktop xl+) -->
+<aside
+  aria-label="Story slide navigator"
+  data-aria-lo="ຕົວນຳທາງ 7 ສະໄລ"
+  data-aria-en="Story slide navigator"
+  class="hidden xl:flex fixed right-3.5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2 rounded-full border border-vermilion bg-cream/95 px-2 py-3 shadow-[3px_3px_0_#FF6300] backdrop-blur-md"
+>
+  <!-- Live Mini Face Playhead -->
+  <a
+    href="#hero"
+    id="slide-rail-avatar"
+    title="Vanhnasook — Back to Slide 01"
+    class="relative h-9 w-9 rounded-full border-2 border-espresso bg-marigold overflow-hidden shadow-[0_2px_0_#2A1F1A] hover:scale-110 transition-transform"
+  >
+    <PortraitPicture
+      variant="badge"
+      loading="eager"
+      decorative={true}
+      imgClass="h-full w-full object-cover"
+    />
+  </a>
+
+  <div class="w-4 h-px bg-vermilion/40" aria-hidden="true"></div>
+
+  <nav class="flex flex-col items-center gap-1.5">
+    {STORY_SLIDE_META.map((slide, idx) => (
+      <a
+        href={`#${slide.id}`}
+        data-slide-rail-link={slide.id}
+        data-slide-index={idx}
+        data-active={idx === 0 ? 'true' : 'false'}
+        title={`${slide.code} — ${slide.label.en}`}
+        class="slide-rail-btn group relative h-7 w-7 rounded-full border border-vermilion/70 bg-cream flex items-center justify-center font-mono text-[10px] font-bold text-espresso hover:bg-marigold hover:border-espresso transition-all"
+      >
+        <span>{slide.number}</span>
+        <span
+          class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity absolute right-10 whitespace-nowrap rounded-full border border-espresso bg-cream px-3 py-1 text-[11px] font-sans font-bold text-espresso shadow-[2px_2px_0_#FF6300]"
+          data-lo={`${slide.number} · ${slide.label.lo}`}
+          data-en={`${slide.number} · ${slide.label.en}`}
+        >
+          {slide.number} · {slide.label.lo}
+        </span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="w-4 h-px bg-vermilion/40" aria-hidden="true"></div>
+
+  <button
+    id="slide-rail-next-btn"
+    type="button"
+    aria-label="Next slide"
+    data-aria-lo="ໄປສະໄລຖັດໄປ"
+    data-aria-en="Go to next slide"
+    class="h-7 w-7 rounded-full border border-espresso bg-vermilion text-cream flex items-center justify-center text-xs font-bold hover:bg-marigold hover:text-espresso transition-colors cursor-pointer"
+  >
+    ↓
+  </button>
+</aside>
+
+<!-- Floating Bottom-Left Compact Director's Live Companion Pill (wide 2xl screens so editorial content stays 100% unobstructed) -->
+<div
+  id="director-companion"
+  class="hidden 2xl:flex fixed bottom-4 left-4 z-40 items-center gap-3 max-w-xs rounded-full border-2 border-espresso bg-cream/95 pl-1.5 pr-4 py-1.5 shadow-[4px_4px_0_#FF6300] backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none translate-y-3"
+  role="region"
+  aria-label="Director live slide commentary"
+>
+  <div class="relative shrink-0 h-11 w-11 rounded-full border-2 border-espresso bg-marigold overflow-hidden">
+    <PortraitPicture
+      variant="badge"
+      loading="eager"
+      decorative={true}
+      imgClass="h-full w-full object-cover"
+    />
+    <span
+      class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-vermilion border border-cream"
+      aria-hidden="true"
+    ></span>
+  </div>
+  <div class="min-w-0 leading-tight">
+    <div class="flex items-center gap-1.5">
+      <span
+        id="companion-slide-code"
+        class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-vermilion text-cream"
+      >
+        01 / 07
+      </span>
+      <span
+        id="companion-slide-title"
+        class="font-display text-xs font-extrabold text-espresso truncate"
+        data-lo={STORY_SLIDE_META[0].label.lo}
+        data-en={STORY_SLIDE_META[0].label.en}
+      >
+        {STORY_SLIDE_META[0].label.lo}
+      </span>
+    </div>
+    <p
+      id="companion-quip"
+      class="text-[11px] text-espresso-muted truncate mt-0.5 m-0"
+      data-lo={STORY_SLIDE_META[0].quip.lo}
+      data-en={STORY_SLIDE_META[0].quip.en}
+    >
+      {STORY_SLIDE_META[0].quip.lo}
+    </p>
+  </div>
+</div>

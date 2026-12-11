@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StickyNav from '../components/StickyNav.astro';
+import ChapterHero from '../components/ChapterHero.astro';
+import ChapterStory from '../components/ChapterStory.astro';
+import ChapterRecipe from '../components/ChapterRecipe.astro';
+import ChapterWorks from '../components/ChapterWorks.astro';
+import ChapterWhyFaq from '../components/ChapterWhyFaq.astro';
+import ChapterContactFooter from '../components/ChapterContactFooter.astro';
+import MediaModal from '../components/MediaModal.astro';
+import SlideRail from '../components/SlideRail.astro';
+
+const [
+  chaptersRaw,
+  recipesRaw,
+  artworksRaw,
+  videosRaw,
+  faqsRaw,
+  experienceRaw,
+  clientsRaw,
+  certificatesRaw,
+] = await Promise.all([
+  getCollection('chapters'),
+  getCollection('recipes'),
+  getCollection('artworks'),
+  getCollection('videos'),
+  getCollection('faqs'),
+  getCollection('experience'),
+  getCollection('clients'),
+  getCollection('certificates'),
+]);
+
+const chaptersById = new Map(chaptersRaw.map((entry) => [entry.data.id, entry.data]));
+
+const heroChapter = chaptersById.get('hero');
+const storyChapter = chaptersById.get('story');
+const recipeChapter = chaptersById.get('recipe');
+const worksChapter = chaptersById.get('works');
+const whyChapter = chaptersById.get('why');
+const contactChapter = chaptersById.get('contact');
+
+if (
+  !heroChapter ||
+  !storyChapter ||
+  !recipeChapter ||
+  !worksChapter ||
+  !whyChapter ||
+  !contactChapter
+) {
+  throw new Error('Missing one or more required story chapters in src/content/chapters/story.json.');
+}
+
+const experienceItems = experienceRaw.map((entry) => entry.data);
+const career = experienceItems
+  .filter((item) => item.kind === 'career')
+  .sort((a, b) => a.order - b.order);
+const education = experienceItems
+  .filter((item) => item.kind === 'education')
+  .sort((a, b) => a.order - b.order);
+const principles = experienceItems
+  .filter((item) => item.kind === 'principle')
+  .sort((a, b) => a.order - b.order);
+const testimonials = experienceItems
+  .filter((item) => item.kind === 'testimonial')
+  .sort((a, b) => a.order - b.order);
+
+const recipes = recipesRaw.map((entry) => entry.data);
+const artworks = artworksRaw.map((entry) => entry.data);
+const videos = videosRaw.map((entry) => entry.data);
+const faqs = faqsRaw.map((entry) => entry.data).sort((a, b) => a.order - b.order);
+const clients = clientsRaw.map((entry) => entry.data);
+const certificates = certificatesRaw.map((entry) => entry.data);
+---
+
+<BaseLayout>
+  <StickyNav />
+
+  <main id="main-content" class="editorial-frame">
+    <ChapterHero chapter={heroChapter} />
+
+    <ChapterStory chapter={storyChapter} career={career} principles={principles} />
+
+    <ChapterRecipe chapter={recipeChapter} recipes={recipes} education={education} />
+
+    <ChapterWorks chapter={worksChapter} artworks={artworks} videos={videos} />
+
+    <ChapterWhyFaq chapter={whyChapter} faqs={faqs} testimonials={testimonials} />
+
+    <ChapterContactFooter
+      chapter={contactChapter}
+      clients={clients}
+      certificates={certificates}
+    />
+  </main>
+
+  <SlideRail />
+
+  <MediaModal />
+
+  <script>
+    import { bootStoryPortfolio } from '../lib/app-bootstrap';
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootStoryPortfolio, { once: true });
+    } else {
+      bootStoryPortfolio();
+    }
+  </script>
+</BaseLayout>

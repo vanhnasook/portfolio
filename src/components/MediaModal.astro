@@ -1,0 +1,140 @@
+---
+---
+
+<div
+  id="media-modal"
+  hidden
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="media-modal-title"
+  class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+>
+  <!-- Backdrop -->
+  <div
+    id="media-modal-backdrop"
+    class="absolute inset-0 bg-espresso/85 backdrop-blur-sm"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Dialog Container -->
+  <div class="relative z-10 w-full max-w-5xl max-h-[92vh] rounded-2xl border-2 border-vermilion bg-cream text-espresso shadow-2xl flex flex-col overflow-hidden">
+    <!-- Top Control Bar -->
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-vermilion bg-cream-soft">
+      <div class="min-w-0">
+        <p id="media-modal-eyebrow" class="font-mono text-[11px] font-bold uppercase tracking-wider text-vermilion-ink truncate m-0"></p>
+        <h3 id="media-modal-title" class="text-sm sm:text-base font-extrabold text-espresso truncate m-0"></h3>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="media-modal-counter" class="font-mono text-xs font-bold text-espresso-muted px-2"></span>
+        <button
+          id="media-modal-close"
+          type="button"
+          class="h-9 w-9 rounded-full border border-espresso bg-marigold text-espresso font-bold text-lg flex items-center justify-center hover:bg-vermilion hover:text-cream hover:border-vermilion transition-colors cursor-pointer"
+          aria-label="ປິດໜ້າຕ່າງ"
+          data-aria-lo="ປິດໜ້າຕ່າງ"
+          data-aria-en="Close preview"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+
+    <!-- Media Viewport -->
+    <div class="relative flex-1 overflow-auto bg-[#1b1411] flex items-center justify-center p-3 sm:p-6 min-h-[280px]">
+      <!-- Previous Button -->
+      <button
+        id="media-modal-prev"
+        type="button"
+        class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-cream/95 border border-vermilion text-espresso font-bold text-lg flex items-center justify-center hover:bg-marigold transition-colors cursor-pointer"
+        aria-label="ລາຍການກ່ອນໜ້າ"
+        data-aria-lo="ລາຍການກ່ອນໜ້າ"
+        data-aria-en="Previous item"
+      >
+        ←
+      </button>
+
+      <!-- Image Lightbox Stage -->
+      <div id="media-modal-image-stage" hidden class="flex items-center justify-center w-full">
+        <img
+          id="media-modal-img"
+          src=""
+          alt=""
+          class="max-h-[68vh] max-w-full w-auto h-auto rounded-lg object-contain shadow-lg"
+        />
+      </div>
+
+      <!-- Video Player Stage -->
+      <div
+        id="media-modal-video-stage"
+        hidden
+        data-aspect="vertical"
+        class="w-full mx-auto rounded-xl overflow-hidden bg-black shadow-xl flex items-center justify-center"
+      >
+        <video
+          id="media-modal-video"
+          hidden
+          controls
+          playsinline
+          preload="metadata"
+          class="w-full h-full max-h-[68vh] object-contain bg-black"
+        ></video>
+
+        <iframe
+          id="media-modal-iframe"
+          hidden
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="Video preview"
+          class="w-full h-full min-h-[300px] sm:min-h-[420px] border-0 bg-black"
+        ></iframe>
+      </div>
+
+      <!-- Media Error Fallback -->
+      <div
+        id="media-modal-error"
+        hidden
+        role="alert"
+        class="max-w-md rounded-xl border border-marigold bg-espresso text-cream p-5 text-center space-y-2"
+      >
+        <p class="font-bold text-marigold m-0" data-lo="ບໍ່ສາມາດໂຫຼດໄຟລ໌ສື່ນີ້ໄດ້ຊົ່ວຄາວ" data-en="Unable to load this media right now">
+          ບໍ່ສາມາດໂຫຼດໄຟລ໌ສື່ນີ້ໄດ້ຊົ່ວຄາວ
+        </p>
+        <p class="text-xs text-cream/80 m-0" data-lo="ກະລຸນາລອງກົດປຸ່ມເປີດລິ້ງຕົ້ນສະບັບດ້ານລຸ່ມ." data-en="Please try opening the original source link below.">
+          ກະລຸນາລອງກົດປຸ່ມເປີດລິ້ງຕົ້ນສະບັບດ້ານລຸ່ມ.
+        </p>
+      </div>
+
+      <!-- Next Button -->
+      <button
+        id="media-modal-next"
+        type="button"
+        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-cream/95 border border-vermilion text-espresso font-bold text-lg flex items-center justify-center hover:bg-marigold transition-colors cursor-pointer"
+        aria-label="ລາຍການຖັດໄປ"
+        data-aria-lo="ລາຍການຖັດໄປ"
+        data-aria-en="Next item"
+      >
+        →
+      </button>
+    </div>
+
+    <!-- Bottom Caption & Source Bar -->
+    <div class="px-4 sm:px-6 py-3.5 border-t border-vermilion bg-cream flex flex-wrap items-center justify-between gap-3">
+      <p id="media-modal-desc" hidden class="text-xs sm:text-sm text-espresso-muted m-0 max-w-2xl"></p>
+      <a
+        id="media-modal-external"
+        hidden
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ml-auto pill-outline px-3.5 py-1.5 text-xs"
+        data-lo="ເປີດໄຟລ໌ຕົ້ນສະບັບ ↗"
+        data-en="Open source file ↗"
+      >
+        ເປີດໄຟລ໌ຕົ້ນສະບັບ ↗
+      </a>
+    </div>
+  </div>
+</div>

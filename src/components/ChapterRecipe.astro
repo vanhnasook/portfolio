@@ -1,0 +1,322 @@
+---
+import { RECIPE_BRAIN_NOTES } from '../data/site';
+import PortraitPicture from './PortraitPicture.astro';
+
+interface RecipeItem {
+  id: string;
+  number: string;
+  title: { lo: string; en: string };
+  tagline: { lo: string; en: string };
+  description: { lo: string; en: string };
+  level: number;
+  maxLevel: number;
+  inquiryType: string;
+  deliverables: { lo: string; en: string }[];
+  tools: { name: string; score: number }[];
+}
+
+interface EducationItem {
+  id: string;
+  period: { lo: string; en: string };
+  organization: { lo: string; en: string };
+  title: { lo: string; en: string };
+  description: { lo: string; en: string };
+}
+
+interface Props {
+  chapter: {
+    code: string;
+    eyebrow: { lo: string; en: string };
+    heading: { lo: string; en: string };
+    body: { lo: string; en: string };
+  };
+  recipes: RecipeItem[];
+  education: EducationItem[];
+}
+
+const { chapter, recipes, education } = Astro.props;
+const defaultBrainNote = RECIPE_BRAIN_NOTES[recipes[0]?.id ?? 'broadcast-video'] ?? {
+  lo: '4 ທັກສະຫຼັກ · ໜຶ່ງສະຕູດິໂອ',
+  en: '4 CORE DISCIPLINES · ONE STUDIO',
+};
+---
+
+<section
+  id="recipe"
+  data-chapter-section
+  data-slide-section="recipe"
+  data-slide-number="03"
+  class="relative hairline-b scroll-mt-16"
+  aria-labelledby="recipe-heading"
+>
+  <!-- Chapter Bar -->
+  <div class="hairline-b px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 bg-cream-soft/60">
+    <span class="font-mono text-xs font-bold uppercase tracking-wider text-vermilion-ink flex items-center gap-2">
+      <span class="px-2 py-0.5 rounded bg-vermilion text-cream">{chapter.code} · SLIDE 03/07</span>
+      <span data-lo={chapter.eyebrow.lo} data-en={chapter.eyebrow.en}>{chapter.eyebrow.lo}</span>
+    </span>
+    <span class="font-mono text-xs text-espresso-muted" data-lo="INSIDE MY HEAD · 4 ສ່ວນປະສົມຫຼັກ" data-en="INSIDE MY HEAD · 4 CORE INGREDIENTS">
+      INSIDE MY HEAD · 4 ສ່ວນປະສົມຫຼັກ
+    </span>
+  </div>
+
+  <!-- CREATIVE CENTERPIECE: "Inside Vanhnasook's Creative Brain" Interactive Portrait Blueprint -->
+  <div class="relative hairline-b halftone-paper px-6 sm:px-10 lg:px-12 py-8 sm:py-10 overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Intro Copy + Interactive Brain Nodes (Left 4 cols on lg) -->
+      <div class="lg:col-span-4 space-y-4">
+        <span class="sticker-badge sticker-yellow text-xs">
+          <span data-lo="★ ສະໝອງ CREATIVE 4-IN-1" data-en="★ 4-IN-1 CREATIVE BRAIN">★ ສະໝອງ CREATIVE 4-IN-1</span>
+        </span>
+        <h2 id="recipe-heading" class="text-2xl sm:text-3xl font-extrabold text-espresso">
+          <span data-lo={chapter.heading.lo} data-en={chapter.heading.en}>{chapter.heading.lo}</span>
+        </h2>
+        <p class="text-sm sm:text-base text-espresso-muted m-0" data-lo={chapter.body.lo} data-en={chapter.body.en}>
+          {chapter.body.lo}
+        </p>
+      </div>
+
+      <!-- Centerpiece: Vanhnasook CMYK Halftone Portrait Inside Blueprint Reticle (4 cols) -->
+      <div class="lg:col-span-4 flex flex-col items-center justify-center relative py-2">
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+          <!-- Rotating Blueprint Reticle Ring -->
+          <svg
+            viewBox="0 0 280 280"
+            class="pointer-events-none absolute inset-0 w-full h-full spin-slow-reverse"
+            aria-hidden="true"
+          >
+            <circle cx="140" cy="140" r="130" fill="#FFC700" fill-opacity="0.22" stroke="#FF6300" stroke-width="2" stroke-dasharray="8 6" />
+            <circle cx="140" cy="140" r="110" fill="#FFFDF3" stroke="#2A1F1A" stroke-width="1.5" />
+            <line x1="140" y1="0" x2="140" y2="24" stroke="#FF6300" stroke-width="2" />
+            <line x1="140" y1="256" x2="140" y2="280" stroke="#FF6300" stroke-width="2" />
+            <line x1="0" y1="140" x2="24" y2="140" stroke="#FF6300" stroke-width="2" />
+            <line x1="256" y1="140" x2="280" y2="140" stroke="#FF6300" stroke-width="2" />
+          </svg>
+
+          <!-- Vanhnasook Halftone Pop-Art Bust Centerpiece -->
+          <figure id="recipe-brain-portrait" class="relative z-10 m-0 w-44 sm:w-52 will-change-transform">
+            <PortraitPicture
+              variant="halftone"
+              loading="lazy"
+              imgClass="portrait-graphic-pop w-full h-auto"
+            />
+          </figure>
+        </div>
+
+        <!-- Live Active Discipline Signal Pill directly beneath his face -->
+        <div class="director-bubble mt-3 rounded-full px-4 py-1.5 text-center max-w-xs">
+          <span
+            id="recipe-brain-signal"
+            class="font-mono text-xs font-bold text-vermilion-ink"
+            data-lo={defaultBrainNote.lo}
+            data-en={defaultBrainNote.en}
+          >
+            {defaultBrainNote.lo}
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive 4-Discipline Circuit Switcher Nodes (Right 4 cols on lg) -->
+      <div class="lg:col-span-4 space-y-2.5">
+        <p
+          class="font-mono text-[11px] font-bold uppercase tracking-widest text-vermilion-ink m-0"
+          data-lo="ກົດ ຫຼື ຊີ້ເມົ້າ ເພື່ອກວດວົງຈອນທັກສະ:"
+          data-en="HOVER OR CLICK A CIRCUIT NODE:"
+        >
+          ກົດ ຫຼື ຊີ້ເມົ້າ ເພື່ອກວດວົງຈອນທັກສະ:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+          {recipes.map((recipe, idx) => {
+            const note = RECIPE_BRAIN_NOTES[recipe.id] ?? {
+              lo: recipe.tagline.lo,
+              en: recipe.tagline.en,
+            };
+            return (
+              <button
+                type="button"
+                data-brain-node={recipe.id}
+                data-note-lo={note.lo}
+                data-note-en={note.en}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class="group w-full text-left rounded-xl border border-vermilion bg-cream px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-marigold/35 aria-pressed:bg-marigold aria-pressed:border-espresso aria-pressed:shadow-[3px_3px_0_#2A1F1A] transition-all cursor-pointer"
+              >
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <span class="font-wordmark text-lg font-bold text-vermilion group-aria-pressed:text-espresso shrink-0">
+                    {recipe.number}
+                  </span>
+                  <span
+                    class="text-xs sm:text-sm font-bold text-espresso truncate"
+                    data-lo={recipe.title.lo}
+                    data-en={recipe.title.en}
+                  >
+                    {recipe.title.lo}
+                  </span>
+                </span>
+                <span class="font-mono text-[11px] font-bold text-vermilion-ink group-aria-pressed:text-espresso shrink-0">
+                  {recipe.level}/{recipe.maxLevel}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2x2 Swiss Grid of Creative Recipe Cards (Humo Ingredients Style) -->
+  <div class="grid grid-cols-1 md:grid-cols-2">
+    {recipes.map((recipe, idx) => {
+      const pips = Array.from({ length: recipe.maxLevel }, (_, i) => i < recipe.level);
+      const borderClasses = [
+        idx % 2 === 0 ? 'md:border-r md:border-vermilion' : '',
+        idx < 2 ? 'border-b border-vermilion' : idx === 2 ? 'border-b md:border-b-0 border-vermilion' : '',
+      ].join(' ');
+      const note = RECIPE_BRAIN_NOTES[recipe.id] ?? {
+        lo: recipe.tagline.lo,
+        en: recipe.tagline.en,
+      };
+
+      return (
+        <article
+          data-recipe-card={recipe.id}
+          data-brain-active={idx === 0 ? 'true' : 'false'}
+          data-note-lo={note.lo}
+          data-note-en={note.en}
+          class={`p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 bg-cream hover:bg-cream-soft/50 transition-colors ${borderClasses}`}
+        >
+          <div class="space-y-5">
+            <!-- Top row: Index + Humo Visual Meter Pips -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="font-wordmark text-3xl font-bold text-vermilion leading-none">
+                {recipe.number}
+              </span>
+
+              <div
+                class="inline-flex items-center gap-2 rounded-full border border-vermilion bg-cream px-3 py-1.5"
+                role="img"
+                aria-label={`${recipe.level} out of ${recipe.maxLevel}`}
+              >
+                <div class="flex items-center gap-1.5">
+                  {pips.map((filled) => (
+                    <span
+                      data-meter-pip={filled ? 'filled' : 'empty'}
+                      class={`h-3.5 w-3.5 rounded-full border border-espresso transition-transform ${
+                        filled ? 'bg-vermilion' : 'bg-cream-soft'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span class="font-mono text-xs font-bold text-espresso ml-1">
+                  {recipe.level}/{recipe.maxLevel}
+                </span>
+              </div>
+            </div>
+
+            <!-- Title & Description -->
+            <div class="space-y-1.5">
+              <p
+                class="text-xs font-mono font-bold uppercase tracking-wider text-vermilion-ink m-0"
+                data-lo={recipe.tagline.lo}
+                data-en={recipe.tagline.en}
+              >
+                {recipe.tagline.lo}
+              </p>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-espresso">
+                <span data-lo={recipe.title.lo} data-en={recipe.title.en}>{recipe.title.lo}</span>
+              </h3>
+              <p
+                class="text-sm sm:text-base text-espresso-muted pt-1"
+                data-lo={recipe.description.lo}
+                data-en={recipe.description.en}
+              >
+                {recipe.description.lo}
+              </p>
+            </div>
+
+            <!-- Deliverables Chips -->
+            <ul class="flex flex-wrap gap-2 p-0 m-0 list-none">
+              {recipe.deliverables.map((item) => (
+                <li
+                  class="px-3 py-1 rounded-full text-xs font-semibold border border-vermilion/60 bg-cream-soft/70 text-espresso"
+                  data-lo={item.lo}
+                  data-en={item.en}
+                >
+                  {item.lo}
+                </li>
+              ))}
+            </ul>
+
+            <!-- Toolset Meter Bars -->
+            <div class="space-y-2.5 pt-2 border-t border-vermilion/30">
+              {recipe.tools.map((tool) => (
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-xs font-semibold text-espresso">
+                    <span>{tool.name}</span>
+                    <span class="font-mono text-vermilion-ink">{tool.score}%</span>
+                  </div>
+                  <div class="h-2 w-full rounded-full bg-cream-soft border border-vermilion/30 overflow-hidden">
+                    <div
+                      data-tool-bar
+                      class="h-full rounded-full bg-vermilion"
+                      style={`width: ${tool.score}%`}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="button"
+              data-enquire-type={recipe.inquiryType}
+              class="pill-outline px-4 py-2 text-xs sm:text-sm"
+            >
+              <span data-lo="ສອບຖາມບໍລິການນີ້ →" data-en="Enquire about this craft →">
+                ສອບຖາມບໍລິການນີ້ →
+              </span>
+            </button>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <!-- Education Foundation Strip -->
+  <div class="hairline-t bg-cream-soft/50 p-6 sm:p-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-3">
+      <p
+        class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion-ink m-0"
+        data-lo="ພື້ນຖານການສຶກສາ"
+        data-en="EDUCATION FOUNDATION"
+      >
+        ພື້ນຖານການສຶກສາ
+      </p>
+      <p
+        class="mt-1 text-sm text-espresso-muted"
+        data-lo="ພື້ນຖານ IT ທີ່ຊ່ວຍໃຫ້ງານອອກແບບເຂົ້າໃຈລະບົບດິຈິຕອນແທ້."
+        data-en="An IT background bridging visual craft with digital platforms."
+      >
+        ພື້ນຖານ IT ທີ່ຊ່ວຍໃຫ້ງານອອກແບບເຂົ້າໃຈລະບົບດິຈິຕອນແທ້.
+      </p>
+    </div>
+    <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {education.map((edu) => (
+        <div class="rounded-xl border border-vermilion/60 bg-cream p-5 space-y-1.5">
+          <p class="font-mono text-xs font-bold text-vermilion-ink m-0" data-lo={edu.period.lo} data-en={edu.period.en}>
+            {edu.period.lo}
+          </p>
+          <h3 class="text-base font-bold text-espresso" data-lo={edu.title.lo} data-en={edu.title.en}>
+            {edu.title.lo}
+          </h3>
+          <p class="text-xs font-semibold text-espresso-muted m-0" data-lo={edu.organization.lo} data-en={edu.organization.en}>
+            {edu.organization.lo}
+          </p>
+          <p class="text-xs text-espresso-muted pt-1 m-0" data-lo={edu.description.lo} data-en={edu.description.en}>
+            {edu.description.lo}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

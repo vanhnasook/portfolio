@@ -1,0 +1,586 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaModal from '../components/MediaModal.astro';
+import { SITE } from '../data/site';
+import { withBase } from '../lib/base-url';
+import { PROJECT_TYPES, PROJECT_TYPE_LABELS, type ProjectType } from '../lib/contact-schema';
+import { HERO_VIDEO_POSTER } from '../lib/landing-3d-math';
+import '../styles/landing-3d.css';
+
+const [artworksRaw, videosRaw, clientsRaw] = await Promise.all([
+  getCollection('artworks'),
+  getCollection('videos'),
+  getCollection('clients'),
+]);
+
+const allArtworks = artworksRaw.map((entry) => entry.data);
+const allVideos = videosRaw.map((entry) => entry.data);
+const clients = clientsRaw.map((entry) => entry.data);
+
+const FEATURED_WORK_IDS = [
+  'lanexang-ecoplus-2026',
+  'drive-booth',
+  'qdiamond-1',
+  'themove-2',
+  'khaopiak-logo-1',
+  'drive-ev',
+] as const;
+
+const artworksById = new Map(allArtworks.map((item) => [item.id, item]));
+const selectedWorks = FEATURED_WORK_IDS
+  .map((id) => artworksById.get(id))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const SERVICES: ReadonlyArray<{
+  icon: string;
+  projectType: ProjectType;
+  title: { lo: string; en: string };
+  description: { lo: string; en: string };
+}> = [
+  {
+    icon: '🎬',
+    projectType: 'video-editing',
+    title: { lo: 'ຕັດຕໍ່ວິດີໂອ', en: 'Video Editing & Reels' },
+    description: {
+      lo: 'Broadcast, Reels ແລະ ໂຄສະນາ ຈັງຫວະຄົມ 24/60fps.',
+      en: 'Broadcast, social reels, and commercials cut at sharp 24/60fps rhythm.',
+    },
+  },
+  {
+    icon: '✦',
+    projectType: 'brand-identity',
+    title: { lo: 'ອອກແບບແບຣນ', en: 'Brand Identity' },
+    description: {
+      lo: 'Logo ແລະ ລະບົບແບຣນຄົບຊຸດ ພ້ອມຄູ່ມືນຳໃຊ້.',
+      en: 'Logos, visual systems, and cohesive brand guidelines built to scale.',
+    },
+  },
+  {
+    icon: '🖨️',
+    projectType: 'graphic-design',
+    title: { lo: 'ງານພິມ & ບູດ 3D', en: 'Print & 3D Exhibition Booths' },
+    description: {
+      lo: 'CMYK 300DPI ພ້ອມສົ່ງໂຮງພິມ ແລະ ບູດງານວາງສະແດງ.',
+      en: 'Press-ready CMYK 300DPI collateral, packaging, and 3D exhibition booths.',
+    },
+  },
+];
+---
+
+<BaseLayout
+  title={SITE.landing.title.lo}
+  description={SITE.landing.description.lo}
+  ogTitle={SITE.landing.title.en}
+  ogDescription={SITE.landing.description.en}
+  showSwissBackdrop={false}
+  preloadImages={[HERO_VIDEO_POSTER]}
+>
+  <div class="l3d-page">
+    <header class="l3d-nav" role="banner">
+      <div class="l3d-nav-bar">
+        <a
+          class="l3d-wordmark"
+          href="#hero"
+          aria-label="VANHNASOOK — ກັບຂຶ້ນດ້ານເທິງ"
+          data-aria-lo="VANHNASOOK — ກັບຂຶ້ນດ້ານເທິງ"
+          data-aria-en="VANHNASOOK — Back to top"
+        >
+          {SITE.wordmark}<span>.</span>
+        </a>
+
+        <nav
+          aria-label="ເມນູນຳທາງຫຼັກ"
+          data-aria-lo="ເມນູນຳທາງຫຼັກ"
+          data-aria-en="Primary navigation"
+        >
+          <ul class="l3d-nav-links">
+            <li>
+              <a href="#services" data-l3d-nav-link data-lo="ບໍລິການ" data-en="Services">ບໍລິການ</a>
+            </li>
+            <li>
+              <a href="#works" data-l3d-nav-link data-lo="ຜົນງານ" data-en="Works">ຜົນງານ</a>
+            </li>
+            <li>
+              <a href="#contact" data-l3d-nav-link data-lo="ຕິດຕໍ່" data-en="Contact">ຕິດຕໍ່</a>
+            </li>
+            <li>
+              <a href={withBase('/')} data-lo="ເລື່ອງລາວ 7 ສະໄລ" data-en="7-Slide Story">ເລື່ອງລາວ 7 ສະໄລ</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="l3d-nav-actions">
+          <div
+            role="group"
+            aria-label="ປ່ຽນພາສາ"
+            data-aria-lo="ປ່ຽນພາສາ"
+            data-aria-en="Switch language"
+            class="l3d-lang-switch"
+          >
+            <button
+              type="button"
+              data-lang-btn="lo"
+              data-active="true"
+              aria-pressed="true"
+              class="l3d-lang-btn"
+              lang="lo"
+            >
+              ລາວ
+            </button>
+            <button
+              type="button"
+              data-lang-btn="en"
+              data-active="false"
+              aria-pressed="false"
+              class="l3d-lang-btn"
+              lang="en"
+            >
+              EN
+            </button>
+          </div>
+
+          <a
+            class="l3d-btn l3d-btn-primary l3d-nav-whatsapp"
+            href={SITE.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+
+          <button
+            id="l3d-menu-toggle"
+            type="button"
+            class="l3d-menu-toggle"
+            aria-controls="l3d-mobile-drawer"
+            aria-expanded="false"
+            aria-label="ເປີດເມນູ"
+            data-aria-lo="ເປີດເມນູ"
+            data-aria-en="Open navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" d="M4 8h16" />
+              <path stroke-linecap="round" d="M4 16h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="l3d-mobile-drawer" class="l3d-mobile-drawer" hidden>
+        <div class="l3d-mobile-grid">
+          <a href="#services" data-l3d-mobile-link data-lo="02 · ບໍລິການ" data-en="02 · Services">02 · ບໍລິການ</a>
+          <a href="#works" data-l3d-mobile-link data-lo="03 · ຜົນງານ" data-en="03 · Works">03 · ຜົນງານ</a>
+          <a href="#contact" data-l3d-mobile-link data-lo="04 · ຕິດຕໍ່" data-en="04 · Contact">04 · ຕິດຕໍ່</a>
+          <a href={withBase('/')} data-l3d-mobile-link data-lo="ເລື່ອງລາວ 7 ສະໄລ ↗" data-en="7-Slide Story ↗">ເລື່ອງລາວ 7 ສະໄລ ↗</a>
+        </div>
+        <a
+          class="l3d-btn l3d-btn-primary l3d-mobile-wa"
+          href={SITE.contact.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 WhatsApp {SITE.contact.phoneDisplay}
+        </a>
+      </div>
+    </header>
+
+    <!-- Fixed 3D video rig that travels across every section; reduced-motion keeps the crisp still with no autoplay. -->
+    <div class="l3d-rig" id="l3d-rig" data-motion="full" data-active-section="hero" data-form-focused="false" aria-hidden="true">
+      <div class="l3d-shadow" id="l3d-shadow"></div>
+      <div class="l3d-phone" id="l3d-phone">
+        <div class="l3d-edge l3d-edge-l"></div>
+        <div class="l3d-edge l3d-edge-r"></div>
+        <div class="l3d-face l3d-front">
+          <div class="l3d-screen">
+            <img
+              class="l3d-poster-still"
+              src={withBase(HERO_VIDEO_POSTER)}
+              alt=""
+              width="720"
+              height="1280"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <video
+              id="l3d-video"
+              class="l3d-video"
+              poster={withBase(HERO_VIDEO_POSTER)}
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-playing="false"
+            ></video>
+          </div>
+        </div>
+        <div class="l3d-face l3d-back">
+          <div>
+            <b>{SITE.shortMark}</b>
+            <small>VANHNASOOK · 2026</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- 01 · Hero -->
+      <section
+        class="l3d-sec l3d-hero l3d-right-slot"
+        id="hero"
+        data-pose="0.25,0.04,1,4,-16"
+        data-pose-m="0,-0.18,1,4,-10"
+      >
+        <div class="l3d-col">
+          <span class="l3d-kicker" data-lo={SITE.availability.lo} data-en={SITE.availability.en}>
+            {SITE.availability.lo}
+          </span>
+          <h1>
+            <span data-lo="ວິດີໂອ ແລະ ແບຣນ" data-en="Video &amp; Brand">ວິດີໂອ ແລະ ແບຣນ</span>
+            <br />
+            <span data-lo="ທີ່ເຮັດໃຫ້ຄົນ" data-en="That Makes People ">ທີ່ເຮັດໃຫ້ຄົນ</span><em data-lo="ຢຸດເບິ່ງ" data-en="Stop Scrolling">ຢຸດເບິ່ງ</em>
+          </h1>
+          <p
+            class="l3d-lead"
+            data-lo="Vanhnasook Chanthamith, ນັກຕັດຕໍ່ວິດີໂອ & ນັກອອກແບບກຣາຟິກ ປະສົບການ 10+ ປີ ໃນນະຄອນຫຼວງວຽງຈັນ."
+            data-en="Vanhnasook Chanthamith, Video Editor & Graphic Designer with 10+ years of experience in Vientiane, Laos."
+          >
+            Vanhnasook Chanthamith, ນັກຕັດຕໍ່ວິດີໂອ &amp; ນັກອອກແບບກຣາຟິກ ປະສົບການ 10+ ປີ ໃນນະຄອນຫຼວງວຽງຈັນ.
+          </p>
+          <div class="l3d-actions">
+            <a
+              class="l3d-btn l3d-btn-primary"
+              href="#contact"
+              data-lo="ເລີ່ມໂປຣເຈັກ →"
+              data-en="Start a project →"
+            >
+              ເລີ່ມໂປຣເຈັກ →
+            </a>
+            <a
+              class="l3d-btn l3d-btn-ghost"
+              href="#works"
+              data-lo="ເບິ່ງຜົນງານ"
+              data-en="View works"
+            >
+              ເບິ່ງຜົນງານ
+            </a>
+          </div>
+        </div>
+        <span class="l3d-scroll-cue" aria-hidden="true">SCROLL ↓</span>
+      </section>
+
+      <!-- 02 · Services -->
+      <section
+        class="l3d-sec l3d-left-slot"
+        id="services"
+        data-pose="-0.26,0.02,0.9,-4,18"
+        data-pose-m="0.36,-0.35,0.23,0,-14"
+      >
+        <div class="l3d-col">
+          <div class="l3d-sec-head">
+            <span class="l3d-num" data-lo="02 · ບໍລິການ" data-en="02 · SERVICES">02 · ບໍລິການ</span>
+            <h2>
+              <span data-lo="ໜຶ່ງຄົນ, " data-en="One person, ">ໜຶ່ງຄົນ, </span><em data-lo="3 ທັກສະ" data-en="3 disciplines">3 ທັກສະ</em>
+            </h2>
+          </div>
+          <div class="l3d-stats">
+            <div class="l3d-stat">
+              <b>10+</b>
+              <span data-lo="ປີ ປະສົບການ" data-en="Years experience">ປີ ປະສົບການ</span>
+            </div>
+            <div class="l3d-stat">
+              <b>{allArtworks.length}</b>
+              <span data-lo="ຜົນງານຈິງ" data-en="Real artworks">ຜົນງານຈິງ</span>
+            </div>
+            <div class="l3d-stat">
+              <b>{clients.length}</b>
+              <span data-lo="ແບຣນລູກຄ້າ" data-en="Client brands">ແບຣນລູກຄ້າ</span>
+            </div>
+            <div class="l3d-stat">
+              <b>{allVideos.length}</b>
+              <span data-lo="ວິດີໂອ & Reels" data-en="Videos & Reels">ວິດີໂອ &amp; Reels</span>
+            </div>
+          </div>
+          <div class="l3d-svc-list">
+            {SERVICES.map((service) => (
+              <button
+                type="button"
+                class="l3d-svc"
+                data-landing-enquire={service.projectType}
+              >
+                <div class="l3d-svc-ico" aria-hidden="true">{service.icon}</div>
+                <div>
+                  <h3 data-lo={service.title.lo} data-en={service.title.en}>{service.title.lo}</h3>
+                  <p data-lo={service.description.lo} data-en={service.description.en}>
+                    {service.description.lo}
+                  </p>
+                </div>
+                <span class="l3d-svc-cta" data-lo="ສອບຖາມ →" data-en="Inquire →">ສອບຖາມ →</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Clients Marquee -->
+      <div
+        class="l3d-marquee"
+        aria-label="ລູກຄ້າທີ່ເຄີຍຮ່ວມງານ"
+        data-aria-lo="ລູກຄ້າທີ່ເຄີຍຮ່ວມງານ"
+        data-aria-en="Selected clients"
+      >
+        <div class="l3d-marquee-track">
+          {[...clients, ...clients].map((client, idx) => (
+            <span
+              aria-hidden={idx >= clients.length ? 'true' : undefined}
+              data-lo={client.name.lo}
+              data-en={client.name.en}
+            >
+              {client.name.lo}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- 03 · Selected Works -->
+      <section
+        class="l3d-sec l3d-works-sec l3d-right-slot"
+        id="works"
+        data-pose="0.3,0.02,0.82,6,-20"
+        data-pose-m="0.36,-0.35,0.23,0,14"
+      >
+        <div class="l3d-col">
+          <div class="l3d-sec-head">
+            <span class="l3d-num" data-lo="03 · ຜົນງານ" data-en="03 · SELECTED WORKS">03 · ຜົນງານ</span>
+            <h2>
+              <span data-lo="ຜົນງານ" data-en="Selected ">ຜົນງານ</span><em data-lo="ເດັ່ນ" data-en="Works">ເດັ່ນ</em>
+            </h2>
+          </div>
+          <div class="l3d-works">
+            {selectedWorks.map((work) => (
+              <button
+                type="button"
+                class="l3d-work"
+                data-landing-work
+                data-id={work.id}
+                data-full-src={withBase(work.fullSrc)}
+                data-title-lo={work.title.lo}
+                data-title-en={work.title.en}
+                data-sub-lo={`${work.categoryLabel.lo} · ${work.year}`}
+                data-sub-en={`${work.categoryLabel.en} · ${work.year}`}
+                data-source-url={work.sourceUrl ?? ''}
+              >
+                <img
+                  src={withBase(work.thumbSrc)}
+                  alt={work.title.lo}
+                  data-alt-lo={work.title.lo}
+                  data-alt-en={work.title.en}
+                  width={work.width}
+                  height={work.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="l3d-work-meta">
+                  <small data-lo={work.categoryLabel.lo} data-en={work.categoryLabel.en}>
+                    {work.categoryLabel.lo}
+                  </small>
+                  <span data-lo={work.title.lo} data-en={work.title.en}>{work.title.lo}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+          <div class="l3d-works-links">
+            <a
+              class="l3d-link-arrow"
+              href={withBase('/#works')}
+              data-lo={`ເບິ່ງທັງໝົດ ${allArtworks.length} ຊິ້ນ →`}
+              data-en={`View all ${allArtworks.length} artworks →`}
+            >
+              ເບິ່ງທັງໝົດ {allArtworks.length} ຊິ້ນ →
+            </a>
+            <a
+              class="l3d-link-arrow"
+              href={withBase('/#video-reels')}
+              data-lo={`ເບິ່ງວິດີໂອ ${allVideos.length} ຣີລ →`}
+              data-en={`Watch ${allVideos.length} video reels →`}
+            >
+              ເບິ່ງວິດີໂອ {allVideos.length} ຣີລ →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · Contact (WhatsApp + Astro Contact Action Form) -->
+      <section
+        class="l3d-sec l3d-contact-sec l3d-left-slot"
+        id="contact"
+        data-pose="-0.25,0.02,0.95,0,14"
+        data-pose-m="0.36,-0.35,0.23,0,-14"
+      >
+        <div class="l3d-col">
+          <div class="l3d-sec-head">
+            <span class="l3d-num" data-lo="04 · ຕິດຕໍ່" data-en="04 · CONTACT">04 · ຕິດຕໍ່</span>
+            <h2>
+              <span data-lo="ມີໂປຣເຈັກໃນໃຈແລ້ວບໍ? " data-en="Have a project in mind? ">ມີໂປຣເຈັກໃນໃຈແລ້ວບໍ? </span><em data-lo="ມາລົມກັນ" data-en="Let's talk">ມາລົມກັນ</em>
+            </h2>
+          </div>
+          <p
+            class="l3d-lead"
+            data-lo={SITE.contact.responseTime.lo}
+            data-en={SITE.contact.responseTime.en}
+          >
+            {SITE.contact.responseTime.lo}
+          </p>
+
+          <div class="l3d-actions">
+            <a
+              class="l3d-btn l3d-btn-primary"
+              href={SITE.contact.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              💬 WhatsApp {SITE.contact.phoneDisplay}
+            </a>
+            <a class="l3d-btn l3d-btn-ghost" href={`mailto:${SITE.contact.email}`}>
+              {SITE.contact.email}
+            </a>
+          </div>
+
+          <div class="l3d-form-card">
+            <form id="landing-contact-form" method="POST" action="/_actions/contact" novalidate>
+              <div class="hidden" aria-hidden="true">
+                <label for="landing-contact-website">Website</label>
+                <input
+                  id="landing-contact-website"
+                  name="website"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="l3d-form-grid">
+                <div class="l3d-field">
+                  <label for="landing-contact-name" data-lo="ຊື່ຂອງທ່ານ *" data-en="YOUR NAME *">
+                    ຊື່ຂອງທ່ານ *
+                  </label>
+                  <input
+                    id="landing-contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="ຊື່-ນາມສະກຸນ ຫຼື ຊື່ບໍລິສັດ"
+                    data-placeholder-lo="ຊື່-ນາມສະກຸນ ຫຼື ຊື່ບໍລິສັດ"
+                    data-placeholder-en="Your name or company"
+                  />
+                </div>
+
+                <div class="l3d-field">
+                  <label for="landing-contact-email" data-lo="ອີເມວຕິດຕໍ່ກັບ *" data-en="EMAIL ADDRESS *">
+                    ອີເມວຕິດຕໍ່ກັບ *
+                  </label>
+                  <input
+                    id="landing-contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    maxlength="200"
+                    autocomplete="email"
+                    placeholder="you@company.com"
+                  />
+                </div>
+              </div>
+
+              <div class="l3d-field">
+                <label for="landing-contact-type" data-lo="ປະເພດໂປຣເຈັກ" data-en="PROJECT TYPE">
+                  ປະເພດໂປຣເຈັກ
+                </label>
+                <select id="landing-contact-type" name="projectType">
+                  {PROJECT_TYPES.map((typeKey) => (
+                    <option
+                      value={typeKey}
+                      data-lo={PROJECT_TYPE_LABELS[typeKey].lo}
+                      data-en={PROJECT_TYPE_LABELS[typeKey].en}
+                    >
+                      {PROJECT_TYPE_LABELS[typeKey].lo}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div class="l3d-field">
+                <label
+                  for="landing-contact-message"
+                  data-lo="ລາຍລະອຽດໂປຣເຈັກ *" 
+                  data-en="PROJECT DETAILS *"
+                >
+                  ລາຍລະອຽດໂປຣເຈັກ *
+                </label>
+                <textarea
+                  id="landing-contact-message"
+                  name="message"
+                  rows="4"
+                  required
+                  minlength="10"
+                  maxlength="5000"
+                  placeholder="ຕົວຢ່າງ: ຕ້ອງການວິດີໂອໂຄສະນາ 60 ວິນາທີ + ຊຸດໂປສເຕີ..."
+                  data-placeholder-lo="ຕົວຢ່າງ: ຕ້ອງການວິດີໂອໂຄສະນາ 60 ວິນາທີ + ຊຸດໂປສເຕີ..."
+                  data-placeholder-en="Example: Need a 60s launch video + brand poster pack..."
+                ></textarea>
+              </div>
+
+              <div
+                id="landing-contact-status"
+                role="status"
+                aria-live="polite"
+                hidden
+                class="l3d-status"
+              ></div>
+
+              <button
+                id="landing-contact-submit-btn"
+                type="submit"
+                class="l3d-btn l3d-form-submit"
+              >
+                <span
+                  id="landing-contact-submit-label"
+                  data-lo="ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ ↗"
+                  data-en="Send message ↗"
+                >
+                  ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ ↗
+                </span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="l3d-footer" role="contentinfo">
+      <span
+        data-lo="© 2026 Vanhnasook Chanthamith · ເມືອງໄຊທານີ, ນະຄອນຫຼວງວຽງຈັນ · "
+        data-en="© 2026 Vanhnasook Chanthamith · Xaythany, Vientiane Capital · "
+      >
+        © 2026 Vanhnasook Chanthamith · ເມືອງໄຊທານີ, ນະຄອນຫຼວງວຽງຈັນ · 
+      </span>
+      <a href={withBase('/')} data-lo="ເບິ່ງເລື່ອງລາວ 7 ສະໄລ" data-en="Open 7-Slide Story">
+        ເບິ່ງເລື່ອງລາວ 7 ສະໄລ
+      </a>
+    </footer>
+  </div>
+
+  <MediaModal />
+
+  <script>
+    import { bootLanding3D } from '../lib/landing-bootstrap';
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootLanding3D, { once: true });
+    } else {
+      bootLanding3D();
+    }
+  </script>
+</BaseLayout>

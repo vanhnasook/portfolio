@@ -1,0 +1,147 @@
+[
+  {
+    "id": "hero",
+    "index": 1,
+    "code": "CH.01",
+    "label": { "lo": "ເປີດເລື່ອງ", "en": "Hero Hook" },
+    "eyebrow": {
+      "lo": "PORTFOLIO STORY · 2014 — 2026 · ວຽງຈັນ",
+      "en": "PORTFOLIO STORY · 2014 — 2026 · VIENTIANE"
+    },
+    "heading": {
+      "lo": "Portfolio ທົ່ວໄປມັກມີແຕ່ຕາຕະລາງຮູບ.",
+      "en": "Most portfolios are just grids of files."
+    },
+    "subheading": {
+      "lo": "ຂອງຂ້ອຍບໍ່ແມ່ນ — ມັນເລົ່າເລື່ອງ.",
+      "en": "Mine tells a story."
+    },
+    "body": {
+      "lo": "ຂ້ອຍແມ່ນ Vanhnasook Chanthamith — ນັກຕັດຕໍ່ວິດີໂອ ແລະ ນັກອອກແບບກຣາຟິກ ທີ່ປັ້ນເລື່ອງລາວໃຫ້ແບຣນລາວ ທັງໜ້າຈໍໂທລະທັດ, ໂຊຊຽວມີເດຍ ແລະ ງານສິ່ງພິມ ມາຫຼາຍກວ່າ 10 ປີ.",
+      "en": "I'm Vanhnasook Chanthamith — a video editor & graphic designer crafting visual stories for Lao brands across broadcast television, social reels, packaging, and print for over 10 years."
+    },
+    "ctaLabel": {
+      "lo": "ເລີ່ມເລື່ອງລາວ ↓",
+      "en": "Explore the story ↓"
+    },
+    "stickers": [
+      { "text": { "lo": "★ 10+ ປີ", "en": "★ 10+ YRS" }, "tone": "yellow", "tilt": -6 },
+      { "text": { "lo": "55+ ຜົນງານ", "en": "55+ WORKS" }, "tone": "orange", "tilt": 5 },
+      { "text": { "lo": "VIDEO · BRAND", "en": "VIDEO · BRAND" }, "tone": "cream", "tilt": -3 },
+      { "text": { "lo": "ວຽງຈັນ, ລາວ", "en": "LAOS · UTC+7" }, "tone": "espresso", "tilt": 4 }
+    ],
+    "highlights": [
+      { "value": "10+", "label": { "lo": "ປີປະສົບການ", "en": "Years crafting" } },
+      { "value": "6", "label": { "lo": "ປີ Broadcast TV", "en": "Years Broadcast" } },
+      { "value": "55+", "label": { "lo": "ໂປຣເຈັກສົ່ງມອບ", "en": "Projects shipped" } }
+    ],
+    "claims": []
+  },
+  {
+    "id": "story",
+    "index": 2,
+    "code": "CH.02",
+    "label": { "lo": "ຕົວຕົນ & ເສັ້ນທາງ", "en": "The Story" },
+    "eyebrow": { "lo": "ບົດທີ 02 · ຂ້ອຍແມ່ນໃຜ", "en": "CHAPTER 02 · WHO I AM" },
+    "heading": {
+      "lo": "10+ ປີ ແຫ່ງການຕັດຕໍ່ວິດີໂອ ແລະ ອອກແບບແບຣນ ໃນວຽງຈັນ.",
+      "en": "10+ years cutting broadcast video & designing Lao brands in Vientiane."
+    },
+    "body": {
+      "lo": "ຕະຫຼອດໄລຍະຫຼາຍກວ່າທົດສະວັດ ຂ້ອຍເລີ່ມຕົ້ນຈາກຫ້ອງສອນໄອທີ, ຜ່ານຫ້ອງຕັດຕໍ່ລາຍການໂທລະທັດ 6 ປີເຕັມ ຢູ່ສະຫະພັນນັກຮົບເກົ່າແຫ່ງຊາດລາວ ຈົນມາຮັບຜິດຊອບລະບົບພາບແບຣນທີ່ Wayha Sokxay Technology.",
+      "en": "Across more than a decade, my craft grew from teaching IT & graphic labs, through six years cutting daily broadcast television at the Lao National Veterans' Federation, to leading visual systems at Wayha Sokxay Technology."
+    },
+    "secondaryBody": {
+      "lo": "ງານຂອງຂ້ອຍຢູ່ຈຸດຕັດລະຫວ່າງພາບເຄື່ອນໄຫວ ແລະ ໂຄງສ້າງ Layout — ທັງວິດີໂອເປີດຕົວແອັບ, ໂມຊັນຣີລ, ໂລໂກ້ ແລະ ບັນຈຸພັນ ທີ່ຕ້ອງຄົມຊັດຄືກັນທັງເທິງໜ້າຈໍມືຖື ແລະ ເທິງກະດາດພິມຈິງ.",
+      "en": "My work lives where motion meets layout: app launch films, kinetic reels, brand marks, and print packaging built to feel equally sharp on a smartphone screen and straight off the press."
+    },
+    "stickers": [
+      { "text": { "lo": "6 ປີ Broadcast", "en": "6 YRS BROADCAST" }, "tone": "yellow", "tilt": -4 },
+      { "text": { "lo": "44 Artworks", "en": "44 ARTWORKS" }, "tone": "orange", "tilt": 3 },
+      { "text": { "lo": "ລາວ · ໄທ · ອັງກິດ", "en": "LAO · THAI · EN" }, "tone": "cream", "tilt": -2 }
+    ],
+    "highlights": [
+      { "value": "6 ປີ", "label": { "lo": "ໂທລະທັດອອກອາກາດ", "en": "Broadcast TV cutting" } },
+      { "value": "3", "label": { "lo": "ພາສາເຮັດວຽກ (ລາວ/ໄທ/EN)", "en": "Working languages" } },
+      { "value": "2x", "label": { "lo": "ໃບຢັ້ງຢືນ Google Gemini", "en": "Google Gemini Certs" } }
+    ],
+    "claims": []
+  },
+  {
+    "id": "recipe",
+    "index": 3,
+    "code": "CH.03",
+    "label": { "lo": "ສ່ວນປະສົມຂອງງານ", "en": "Creative Recipe" },
+    "eyebrow": { "lo": "ບົດທີ 03 · CREATIVE RECIPE", "en": "CHAPTER 03 · CREATIVE RECIPE" },
+    "heading": {
+      "lo": "ສ່ວນປະສົມຂອງງານທີ່ດີ: 4 ທັກສະຫຼັກ ໃນໜຶ່ງສະຕູດິໂອ.",
+      "en": "The creative recipe: four disciplines, one cohesive studio."
+    },
+    "body": {
+      "lo": "ລູກຄ້າສ່ວນຫຼາຍບໍ່ໄດ້ຕ້ອງການແຄ່ໄຟລ໌ດຽວ — ແຕ່ຕ້ອງການແບຣນທີ່ມີທັງໂລໂກ້, ໂປສເຕີ ແລະ ວິດີໂອເປີດຕົວ ທີ່ເວົ້າພາສາພາບດຽວກັນຕັ້ງແຕ່ຕົ້ນຈົນຈົບ.",
+      "en": "Great launches rarely need just one isolated file — they blend brand identity, print-safe layouts, and platform-paced motion reels speaking one unmistakable visual language."
+    },
+    "stickers": [],
+    "highlights": [],
+    "claims": []
+  },
+  {
+    "id": "works",
+    "index": 4,
+    "code": "CH.04",
+    "label": { "lo": "ຜົນງານຈິງ", "en": "Selected Works" },
+    "eyebrow": { "lo": "ບົດທີ 04 · SELECTED WORKS & REELS", "en": "CHAPTER 04 · SELECTED WORKS & REELS" },
+    "heading": {
+      "lo": "44 ຜົນງານ Artwork ແລະ 12 ວິດີໂອຈິງ — ຄລິກຊົມໄດ້ທັນທີ.",
+      "en": "44 real artworks & 12 films — click any piece to inspect or play."
+    },
+    "body": {
+      "lo": "ເລືອກກັ່ນຕອງຕາມໝວດງານ ຕັ້ງແຕ່ສື່ໂຄສະນາປະກັນໄພ, ແບຣນອົງກອນ, ສື່ສິນຄ້າ, ບູດ 3D ໄປຈົນເຖິງວິດີໂອໂມຊັນຣີລ MP4 ທີ່ຫຼິ້ນໄດ້ໃນໜ້ານີ້ເລີຍ ໂດຍບໍ່ເສຍຕຳແໜ່ງການເລື່ອນ.",
+      "en": "Filter across insurance campaigns, brand & corporate identities, product advertising, 3D exhibition booths, and playable MP4 motion reels — every lightbox and video player preserves your exact scroll position."
+    },
+    "stickers": [],
+    "highlights": [],
+    "claims": []
+  },
+  {
+    "id": "why",
+    "index": 5,
+    "code": "CH.05",
+    "label": { "lo": "ຈຸດແຂງ & FAQ", "en": "Why Me & FAQ" },
+    "eyebrow": { "lo": "ບົດທີ 05 · WHY WORK WITH ME", "en": "CHAPTER 05 · WHY WORK WITH ME" },
+    "heading": {
+      "lo": "ເປັນຫຍັງແບຣນລາວຈຶ່ງໄວ້ໃຈຮ່ວມງານຕໍ່ເນື່ອງ.",
+      "en": "Why Lao brands keep coming back for the next launch."
+    },
+    "body": {
+      "lo": "ຫຼັກການເຮັດວຽກທີ່ຊັດເຈນ, ສຽງຕອບຮັບຈາກລູກຄ້າຈິງ ແລະ ຄຳຕອບສຳລັບທຸກຄຳຖາມກ່ອນເລີ່ມໂປຣເຈັກ.",
+      "en": "Clear craft standards, words from real partners, and honest answers to the questions clients ask before kicking off."
+    },
+    "stickers": [],
+    "highlights": [],
+    "claims": [
+      { "lo": "ຄິດໃຫ້ຄົບ", "en": "THINK COMPLETE" },
+      { "lo": "ຕັດໃຫ້ຄົມ", "en": "CUT RAZOR-SHARP" },
+      { "lo": "ອອກແບບໃຫ້ຈຳ", "en": "DESIGN TO STICK" },
+      { "lo": "ສົ່ງງານຕົງເວລາ", "en": "SHIP ON TIME" }
+    ]
+  },
+  {
+    "id": "contact",
+    "index": 6,
+    "code": "CH.06",
+    "label": { "lo": "ລູກຄ້າ & ຕິດຕໍ່", "en": "Clients & Contact" },
+    "eyebrow": { "lo": "ບົດທີ 06 · CLIENTS, CERTS & CONTACT", "en": "CHAPTER 06 · CLIENTS, CERTS & CONTACT" },
+    "heading": {
+      "lo": "ພ້ອມເລົ່າເລື່ອງໃໝ່ໃຫ້ແບຣນຂອງທ່ານແລ້ວບໍ?",
+      "en": "Ready to tell your brand's next story?"
+    },
+    "body": {
+      "lo": "ບໍ່ວ່າຈະເປັນໂລໂກ້, ບັນຈຸພັນ, ແຄມເປນໂປສເຕີ ຫຼື ວິດີໂອໂມຊັນ — ສົ່ງໂຈດສັ້ນໆ, ກຸ່ມເປົ້າໝາຍ ແລະ ກຳນົດເວລາມາລົມກັນໄດ້ເລີຍ.",
+      "en": "Brand identity, packaging, campaign posters, or a launch film — tell me what you're building, who it's for, and when you'd like to ship."
+    },
+    "stickers": [],
+    "highlights": [],
+    "claims": []
+  }
+]

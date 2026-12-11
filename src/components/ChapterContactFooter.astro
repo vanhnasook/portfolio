@@ -1,0 +1,450 @@
+---
+import { SITE } from '../data/site';
+import { withBase } from '../lib/base-url';
+import { PROJECT_TYPES, PROJECT_TYPE_LABELS } from '../lib/contact-schema';
+import PortraitPicture from './PortraitPicture.astro';
+
+interface ClientItem {
+  id: string;
+  name: { lo: string; en: string };
+  sector: { lo: string; en: string };
+}
+
+interface CertificateItem {
+  id: string;
+  issuer: { lo: string; en: string };
+  title: { lo: string; en: string };
+  description: { lo: string; en: string };
+  issued: { lo: string; en: string };
+  validThrough: { lo: string; en: string };
+  imageSrc: string;
+}
+
+interface Props {
+  chapter: {
+    code: string;
+    eyebrow: { lo: string; en: string };
+    heading: { lo: string; en: string };
+    body: { lo: string; en: string };
+  };
+  clients: ClientItem[];
+  certificates: CertificateItem[];
+}
+
+const { chapter, clients, certificates } = Astro.props;
+---
+
+<section
+  id="contact"
+  data-chapter-section
+  data-slide-section="contact"
+  data-slide-number="07"
+  class="relative scroll-mt-16"
+  aria-labelledby="contact-heading"
+>
+  <!-- Chapter Bar -->
+  <div class="hairline-b px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 bg-cream-soft/60">
+    <span class="font-mono text-xs font-bold uppercase tracking-wider text-vermilion-ink flex items-center gap-2">
+      <span class="px-2 py-0.5 rounded bg-vermilion text-cream">{chapter.code} · SLIDE 07/07</span>
+      <span data-lo={chapter.eyebrow.lo} data-en={chapter.eyebrow.en}>{chapter.eyebrow.lo}</span>
+    </span>
+    <span class="font-mono text-xs text-espresso-muted" data-lo="12 ອົງກອນ · 2 GOOGLE CERTS · POSTCARD" data-en="12 CLIENTS · 2 GOOGLE CERTS · POSTCARD">
+      12 ອົງກອນ · 2 GOOGLE CERTS · POSTCARD
+    </span>
+  </div>
+
+  <!-- Clients Marquee Band -->
+  <div class="hairline-b py-6 bg-cream overflow-hidden clients-marquee" aria-label="Selected clients">
+    <p
+      class="px-4 sm:px-6 lg:px-8 mb-4 font-mono text-xs font-bold uppercase tracking-widest text-vermilion-ink"
+      data-lo="ລູກຄ້າ & ອົງກອນທີ່ເຄີຍຮ່ວມງານ · 2014 — 2026"
+      data-en="SELECTED CLIENTS & PARTNERS · 2014 — 2026"
+    >
+      ລູກຄ້າ & ອົງກອນທີ່ເຄີຍຮ່ວມງານ · 2014 — 2026
+    </p>
+
+    <div class="clients-marquee-track gap-3 px-4">
+      {[...clients, ...clients].map((client, idx) => (
+        <div
+          aria-hidden={idx >= clients.length ? 'true' : undefined}
+          class="shrink-0 inline-flex items-center gap-2.5 rounded-full border border-vermilion/70 bg-cream-soft/70 px-4 py-2 text-sm font-bold text-espresso"
+        >
+          <span class="h-2 w-2 rounded-full bg-vermilion" aria-hidden="true"></span>
+          <span data-lo={client.name.lo} data-en={client.name.en}>{client.name.lo}</span>
+          <span
+            class="text-xs font-normal text-espresso-muted"
+            data-lo={client.sector.lo}
+            data-en={client.sector.en}
+          >
+            {client.sector.lo}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Google Gemini Certificates Strip -->
+  <div id="certificates" class="hairline-b p-6 sm:p-10 lg:px-12 bg-cream-soft/40 space-y-5">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p
+          class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion-ink m-0"
+          data-lo="ໃບຢັ້ງຢືນຄວາມສາມາດ · GOOGLE FOR EDUCATION"
+          data-en="VERIFIED CREDENTIALS · GOOGLE FOR EDUCATION"
+        >
+          ໃບຢັ້ງຢືນຄວາມສາມາດ · GOOGLE FOR EDUCATION
+        </p>
+        <h3 class="mt-1 text-xl sm:text-2xl font-extrabold text-espresso">
+          <span data-lo="ໄດ້ຮັບການຮັບຮອງ Gemini AI ທັງລະດັບນັກຮຽນ ແລະ ຄູສອນ." data-en="Certified in Google Gemini AI — Student & Educator.">
+            ໄດ້ຮັບການຮັບຮອງ Gemini AI ທັງລະດັບນັກຮຽນ ແລະ ຄູສອນ.
+          </span>
+        </h3>
+      </div>
+      <span class="sticker-badge sticker-cream text-xs" data-lo="ຄລິກເພື່ອຂະຫຍາຍໃບຢັ້ງຢືນ" data-en="Click to inspect">
+        ຄລິກເພື່ອຂະຫຍາຍໃບຢັ້ງຢືນ
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      {certificates.map((cert) => (
+        <button
+          type="button"
+          data-cert-card
+          data-id={cert.id}
+          data-full-src={withBase(cert.imageSrc)}
+          data-title-lo={cert.title.lo}
+          data-title-en={cert.title.en}
+          data-sub-lo={`${cert.issuer.lo} · ${cert.issued.lo}`}
+          data-sub-en={`${cert.issuer.en} · ${cert.issued.en}`}
+          class="group text-left rounded-2xl border border-vermilion bg-cream p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-4 hover:shadow-[4px_4px_0_#FF6300] hover:-translate-y-0.5 transition-all cursor-pointer"
+        >
+          <div class="w-full sm:w-40 shrink-0 rounded-xl overflow-hidden border border-vermilion/40 bg-cream-soft">
+            <img
+              src={withBase(cert.imageSrc)}
+              alt={cert.title.en}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-300"
+            />
+          </div>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[11px] font-bold uppercase text-vermilion-ink m-0" data-lo={cert.issuer.lo} data-en={cert.issuer.en}>
+              {cert.issuer.lo}
+            </p>
+            <h4 class="text-base sm:text-lg font-extrabold text-espresso m-0" data-lo={cert.title.lo} data-en={cert.title.en}>
+              {cert.title.lo}
+            </h4>
+            <p class="text-xs sm:text-sm text-espresso-muted m-0" data-lo={cert.description.lo} data-en={cert.description.en}>
+              {cert.description.lo}
+            </p>
+            <p class="font-mono text-[11px] text-espresso pt-1 m-0">
+              <span data-lo={cert.issued.lo} data-en={cert.issued.en}>{cert.issued.lo}</span>
+              {' · '}
+              <span data-lo={cert.validThrough.lo} data-en={cert.validThrough.en}>{cert.validThrough.lo}</span>
+            </p>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Contact Two-Column Studio Postcard Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 hairline-b">
+    <!-- Left Column: SLIDE 07 FACE CENTERPIECE (Perforated Postage Stamp Portrait) + Direct Details -->
+    <div class="lg:col-span-5 p-6 sm:p-10 lg:p-12 lg:border-r lg:border-vermilion bg-cream space-y-6">
+      <!-- Perforated Studio Postage Stamp with Hover Riso -> Full Color Crossfade + Rotating Postmark -->
+      <div class="flex flex-col sm:flex-row items-center gap-5">
+        <div
+          id="contact-stamp-card"
+          class="group postage-stamp relative shrink-0 w-36 sm:w-40 rounded-lg rotate-[-2deg] hover:rotate-0 transition-transform"
+        >
+          <div class="relative aspect-[676/782] rounded bg-cream-soft border border-vermilion/50 overflow-hidden p-2 flex items-end justify-center">
+            <!-- Base: Riso Orange Duotone Stamp -->
+            <div class="absolute inset-1.5 flex items-end justify-center transition-opacity duration-300 group-hover:opacity-0" data-stamp-duotone>
+              <PortraitPicture
+                variant="duotone"
+                loading="lazy"
+                imgClass="w-full h-auto object-contain"
+              />
+            </div>
+            <!-- Hover / Submitted Reveal: Full-Color Warm Studio -->
+            <div class="absolute inset-1.5 flex items-end justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-stamp-color>
+              <PortraitPicture
+                variant="studio"
+                loading="lazy"
+                decorative={true}
+                imgClass="w-full h-auto object-contain"
+              />
+            </div>
+            <span class="relative z-10 w-full text-center font-mono text-[9px] font-bold tracking-widest bg-cream/90 border-t border-vermilion/40 text-vermilion-ink py-0.5">
+              VIENTIANE · 2026
+            </span>
+          </div>
+
+          <!-- Rotating Circular Postmark Seal overlapping Top-Right Corner -->
+          <svg
+            viewBox="0 0 110 110"
+            class="pointer-events-none absolute -top-5 -right-5 w-16 h-16 spin-slow"
+            aria-hidden="true"
+          >
+            <defs>
+              <path id="postmark-path" d="M 55, 55 m -39, 0 a 39,39 0 1,1 78,0 a 39,39 0 1,1 -78,0" />
+            </defs>
+            <circle cx="55" cy="55" r="48" fill="#FFC700" fill-opacity="0.92" stroke="#2A1F1A" stroke-width="2" />
+            <circle cx="55" cy="55" r="28" fill="none" stroke="#FF6300" stroke-width="1.5" stroke-dasharray="3 3" />
+            <text font-size="8.5" font-weight="800" fill="#2A1F1A" letter-spacing="1.6" font-family="ui-monospace, monospace">
+              <textPath href="#postmark-path" startOffset="0%">
+                ★ AIRMAIL STUDIO ★ OPEN 2026 ★
+              </textPath>
+            </text>
+          </svg>
+        </div>
+
+        <div class="space-y-2 text-center sm:text-left">
+          <span class="sticker-badge sticker-yellow text-xs" data-lo={SITE.availability.lo} data-en={SITE.availability.en}>
+            {SITE.availability.lo}
+          </span>
+          <p
+            id="contact-portrait-bubble"
+            class="text-xs sm:text-sm font-semibold text-espresso m-0 leading-relaxed"
+            data-lo="“ສົ່ງໄອເດຍ ຫຼື ໂຈດສັ້ນໆມາເລີຍ — ຂ້ອຍອ່ານ ແລະ ຕອບກັບດ້ວຍຕົວເອງທຸກຂໍ້ຄວາມ!”"
+            data-en="“Send me your idea or brief — I personally read and reply to every message!”"
+          >
+            “ສົ່ງໄອເດຍ ຫຼື ໂຈດສັ້ນໆມາເລີຍ — ຂ້ອຍອ່ານ ແລະ ຕອບກັບດ້ວຍຕົວເອງທຸກຂໍ້ຄວາມ!”
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h2 id="contact-heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-espresso">
+          <span data-lo={chapter.heading.lo} data-en={chapter.heading.en}>{chapter.heading.lo}</span>
+        </h2>
+        <p class="text-base text-espresso-muted m-0" data-lo={chapter.body.lo} data-en={chapter.body.en}>
+          {chapter.body.lo}
+        </p>
+      </div>
+
+      <ul class="space-y-3.5 p-0 m-0 list-none border-t border-vermilion/40 pt-5 text-sm">
+        <li class="flex flex-col">
+          <span class="font-mono text-xs uppercase text-vermilion-ink font-bold" data-lo="ອີເມວ" data-en="EMAIL">
+            ອີເມວ
+          </span>
+          <a href={`mailto:${SITE.contact.email}`} class="text-base font-bold text-espresso hover:text-vermilion-ink underline decoration-vermilion/60">
+            {SITE.contact.email}
+          </a>
+        </li>
+        <li class="flex flex-col">
+          <span class="font-mono text-xs uppercase text-vermilion-ink font-bold" data-lo="ໂທລະສັບ / WHATSAPP" data-en="PHONE / WHATSAPP">
+            ໂທລະສັບ / WHATSAPP
+          </span>
+          <a href={SITE.contact.phoneHref} class="text-base font-bold text-espresso hover:text-vermilion-ink">
+            {SITE.contact.phoneDisplay}
+          </a>
+        </li>
+        <li class="flex flex-col">
+          <span class="font-mono text-xs uppercase text-vermilion-ink font-bold" data-lo="ທີ່ຢູ່ສະຕູດິໂອ" data-en="BASED IN">
+            ທີ່ຢູ່ສະຕູດິໂອ
+          </span>
+          <span class="font-medium text-espresso" data-lo={SITE.location.lo} data-en={SITE.location.en}>
+            {SITE.location.lo}
+          </span>
+        </li>
+      </ul>
+
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        <a
+          href={SITE.contact.drivePortfolioUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pill-outline px-4 py-2 text-xs sm:text-sm"
+          data-lo="ຜົນງານໃນ Google Drive ↗"
+          data-en="Google Drive Portfolio ↗"
+        >
+          ຜົນງານໃນ Google Drive ↗
+        </a>
+        <a
+          href={SITE.contact.cvUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pill-outline px-4 py-2 text-xs sm:text-sm"
+          data-lo="ດາວໂຫຼດ CV ↓"
+          data-en="Download CV ↓"
+        >
+          ດາວໂຫຼດ CV ↓
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: Contact Action Form (/_actions/contact) -->
+    <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 bg-cream-soft/35">
+      <form id="story-contact-form" method="POST" action="/_actions/contact" class="space-y-5" novalidate>
+        <!-- Honeypot field for bot filtering (hidden visually & from assistive tech) -->
+        <div class="hidden" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="contact-name" class="block text-xs font-mono font-bold uppercase tracking-wider text-espresso">
+              <span data-lo="ຊື່ຂອງທ່ານ *" data-en="YOUR NAME *">ຊື່ຂອງທ່ານ *</span>
+            </label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              minlength="2"
+              maxlength="100"
+              autocomplete="name"
+              placeholder="ຊື່-ນາມສະກຸນ ຫຼື ຊື່ບໍລິສັດ"
+              data-placeholder-lo="ຊື່-ນາມສະກຸນ ຫຼື ຊື່ບໍລິສັດ"
+              data-placeholder-en="Your name or company"
+              class="w-full rounded-xl border border-vermilion bg-cream px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 focus:border-espresso focus:ring-2 focus:ring-marigold"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="contact-email" class="block text-xs font-mono font-bold uppercase tracking-wider text-espresso">
+              <span data-lo="ອີເມວຕິດຕໍ່ກັບ *" data-en="EMAIL ADDRESS *">ອີເມວຕິດຕໍ່ກັບ *</span>
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              maxlength="200"
+              autocomplete="email"
+              placeholder="you@company.com"
+              class="w-full rounded-xl border border-vermilion bg-cream px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 focus:border-espresso focus:ring-2 focus:ring-marigold"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="contact-type" class="block text-xs font-mono font-bold uppercase tracking-wider text-espresso">
+            <span data-lo="ປະເພດໂປຣເຈັກ" data-en="PROJECT TYPE">ປະເພດໂປຣເຈັກ</span>
+          </label>
+          <select
+            id="contact-type"
+            name="projectType"
+            class="w-full rounded-xl border border-vermilion bg-cream px-4 py-3 text-sm text-espresso focus:border-espresso focus:ring-2 focus:ring-marigold"
+          >
+            {PROJECT_TYPES.map((typeKey) => (
+              <option
+                value={typeKey}
+                data-lo={PROJECT_TYPE_LABELS[typeKey].lo}
+                data-en={PROJECT_TYPE_LABELS[typeKey].en}
+              >
+                {PROJECT_TYPE_LABELS[typeKey].lo}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="contact-message" class="block text-xs font-mono font-bold uppercase tracking-wider text-espresso">
+            <span data-lo="ລາຍລະອຽດງານ, ເປົ້າໝາຍ ແລະ ກຳນົດເວລາ *" data-en="TELL ME ABOUT THE PROJECT *">
+              ລາຍລະອຽດງານ, ເປົ້າໝາຍ ແລະ ກຳນົດເວລາ *
+            </span>
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="5"
+            required
+            minlength="10"
+            maxlength="5000"
+            placeholder="ຕົວຢ່າງ: ຕ້ອງການວິດີໂອເປີດຕົວສິນຄ້າ 60 ວິນາທີ + ຊຸດໂປສເຕີ 5 ແບບ ພາຍໃນທ້າຍເດືອນ..."
+            data-placeholder-lo="ຕົວຢ່າງ: ຕ້ອງການວິດີໂອເປີດຕົວສິນຄ້າ 60 ວິນາທີ + ຊຸດໂປສເຕີ 5 ແບບ ພາຍໃນທ້າຍເດືອນ..."
+            data-placeholder-en="Example: We need a 60s launch film plus 5 campaign posters by the end of the month..."
+            class="w-full rounded-xl border border-vermilion bg-cream px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 focus:border-espresso focus:ring-2 focus:ring-marigold resize-y"
+          ></textarea>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div
+          id="contact-status"
+          role="status"
+          aria-live="polite"
+          hidden
+          class="rounded-xl border px-4 py-3 text-sm font-medium"
+        ></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+          <button
+            id="contact-submit-btn"
+            type="submit"
+            class="pill-cta px-7 py-3.5 text-sm sm:text-base w-full sm:w-auto disabled:opacity-60 disabled:cursor-wait"
+          >
+            <span id="contact-submit-label" data-lo="ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ ↗" data-en="Send message ↗">
+              ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ ↗
+            </span>
+          </button>
+
+          <p
+            class="text-xs text-espresso-muted m-0"
+            data-lo={SITE.contact.responseTime.lo}
+            data-en={SITE.contact.responseTime.en}
+          >
+            {SITE.contact.responseTime.lo}
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GRAND FINALE SEAMLESS LOOP FOOTER: Portrait Emerging Playfully Over Giant Wordmark -->
+  <footer class="relative bg-cream halftone-paper pt-10 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden" role="contentinfo">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-vermilion/40 pb-6">
+      <div>
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion-ink m-0" data-lo="ຈົບສະໄລ 07 / 07 — ຂອບໃຈທີ່ຊົມຈົນຈົບ" data-en="END OF SLIDE 07 / 07 — THANKS FOR SCROLLING">
+          ຈົບສະໄລ 07 / 07 — ຂອບໃຈທີ່ຊົມຈົນຈົບ
+        </p>
+        <p class="font-display text-lg font-extrabold text-espresso m-0 mt-0.5">{SITE.fullName}</p>
+      </div>
+
+      <a href="#hero" class="pill-cta px-6 py-3 text-xs sm:text-sm">
+        <span data-lo="ກັບໄປເລີ່ມສະໄລ 01 ↑" data-en="Replay from Slide 01 ↑">
+          ກັບໄປເລີ່ມສະໄລ 01 ↑
+        </span>
+      </a>
+    </div>
+
+    <!-- Playful Humo-Style Finale Portrait Peeking Over Massive Wordmark -->
+    <div class="relative pt-10 sm:pt-14 pb-2 flex flex-col items-center justify-end">
+      <span
+        class="sticker-badge sticker-yellow text-xs mb-3 -rotate-2 z-20"
+        data-lo="★ ພົບກັນໃນໂປຣເຈັກໜ້າ!"
+        data-en="★ SEE YOU ON THE NEXT LAUNCH!"
+      >
+        ★ ພົບກັນໃນໂປຣເຈັກໜ້າ!
+      </span>
+
+      <figure id="footer-loop-portrait" class="relative z-20 m-0 w-36 sm:w-44 lg:w-52 -mb-8 sm:-mb-12 will-change-transform">
+        <PortraitPicture
+          variant="studio"
+          loading="lazy"
+          imgClass="portrait-cutout-img w-full h-auto"
+        />
+      </figure>
+
+      <p
+        class="relative z-10 wordmark-display text-center text-[clamp(2.4rem,10.5vw,9.4rem)] leading-[0.86] m-0 w-full"
+        aria-hidden="true"
+      >
+        {SITE.wordmark}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-espresso-muted pt-4 mt-2 border-t border-vermilion/30">
+      <p class="m-0" data-lo="© 2026 Vanhnasook Chanthamith · ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ" data-en="© 2026 Vanhnasook Chanthamith · Crafted in Vientiane, Laos">
+        © 2026 Vanhnasook Chanthamith · ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ
+      </p>
+      <a href={withBase('/landing')} class="font-bold text-vermilion-ink underline hover:text-espresso" data-lo="ເປີດໜ້າ 3D Landing ↗" data-en="Open 3D Landing ↗">
+        ເປີດໜ້າ 3D Landing ↗
+      </a>
+      <p class="font-mono m-0">7-SLIDE STORY PORTFOLIO · LO / EN</p>
+    </div>
+  </footer>
+</section>

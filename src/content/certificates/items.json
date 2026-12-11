@@ -1,0 +1,26 @@
+[
+  {
+    "id": "gemini-student",
+    "issuer": { "lo": "Google for Education · ຢັ້ງຢືນແລ້ວ", "en": "Google for Education · Verified" },
+    "title": { "lo": "Gemini Certified Student", "en": "Gemini Certified Student" },
+    "description": {
+      "lo": "ຮັບຮອງຄວາມຮູ້ ແລະ ທັກສະພື້ນຖານໃນການນຳໃຊ້ Google AI ຢ່າງມີປະສິດທິພາບ.",
+      "en": "Awarded for demonstrating the knowledge, skills, and basic competencies needed to use Google AI."
+    },
+    "issued": { "lo": "ອອກວັນທີ 20/10/2025", "en": "Issued 20/10/2025" },
+    "validThrough": { "lo": "ໃຊ້ໄດ້ເຖິງ 19/10/2028", "en": "Valid through 19/10/2028" },
+    "imageSrc": "/media/certificates/gemini-student.png"
+  },
+  {
+    "id": "gemini-educator",
+    "issuer": { "lo": "Google for Education · ຢັ້ງຢືນແລ້ວ", "en": "Google for Education · Verified" },
+    "title": { "lo": "Gemini Certified Educator", "en": "Gemini Certified Educator" },
+    "description": {
+      "lo": "ຮັບຮອງຄວາມຮູ້ ແລະ ທັກສະໃນການນຳ Google AI ມາປະຍຸກໃຊ້ໃນການສອນ ແລະ ຖ່າຍທອດຄວາມຮູ້.",
+      "en": "Awarded for demonstrating the knowledge, skills, and basic competencies needed to use Google AI in education."
+    },
+    "issued": { "lo": "ອອກວັນທີ 20/10/2025", "en": "Issued 20/10/2025" },
+    "validThrough": { "lo": "ໃຊ້ໄດ້ເຖິງ 19/10/2028", "en": "Valid through 19/10/2028" },
+    "imageSrc": "/media/certificates/gemini-educator.png"
+  }
+]

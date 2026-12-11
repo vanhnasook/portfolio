@@ -1,0 +1,53 @@
+---
+import { PORTRAIT_VARIANTS, SITE, type PortraitVariantKey } from '../data/site';
+import { withBase } from '../lib/base-url';
+
+interface Props {
+  variant?: PortraitVariantKey | 'badge';
+  class?: string;
+  imgClass?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  decorative?: boolean;
+  id?: string;
+  dataPortraitImg?: string;
+}
+
+const {
+  variant = 'studio',
+  class: pictureClass = '',
+  imgClass = 'w-full h-auto select-none',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  decorative = false,
+  id,
+  dataPortraitImg,
+} = Astro.props;
+
+const isBadge = variant === 'badge';
+const avifSrc = withBase(isBadge ? SITE.portrait.badgeAvif : PORTRAIT_VARIANTS[variant].avif);
+const webpSrc = withBase(isBadge ? SITE.portrait.badgeWebp : PORTRAIT_VARIANTS[variant].webp);
+const pngSrc = withBase(isBadge ? SITE.portrait.badgePng : PORTRAIT_VARIANTS[variant].png);
+const width = isBadge ? 240 : 676;
+const height = isBadge ? 240 : 782;
+---
+
+<picture class={pictureClass} data-portrait-variant={variant}>
+  <source srcset={avifSrc} type="image/avif" />
+  <source srcset={webpSrc} type="image/webp" />
+  <img
+    id={id}
+    src={pngSrc}
+    alt={decorative ? '' : SITE.portrait.alt.lo}
+    data-alt-lo={decorative ? undefined : SITE.portrait.alt.lo}
+    data-alt-en={decorative ? undefined : SITE.portrait.alt.en}
+    aria-hidden={decorative ? 'true' : undefined}
+    width={width}
+    height={height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding="async"
+    data-portrait-img={dataPortraitImg}
+    class={imgClass}
+  />
+</picture>

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.astro/
+
+# Environment and secrets (SEC-E): keep only the documented template
+.env
+.env.*
+!.env.example
+
+# Python tooling caches (tools/portrait)
+__pycache__/
+*.pyc
+
+# Logs, backups and OS files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+*.bak
+.DS_Store
+Thumbs.db

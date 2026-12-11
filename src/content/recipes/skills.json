@@ -1,0 +1,99 @@
+[
+  {
+    "id": "broadcast-video",
+    "number": "01",
+    "title": { "lo": "Broadcast & Video Editing", "en": "Broadcast & Video Editing" },
+    "tagline": { "lo": "ຕັດຕໍ່ວິດີໂອ & ລາຍການອອກອາກາດ", "en": "Paced for the screen it's watched on" },
+    "description": {
+      "lo": "ວິດີໂອໂຄສະນາ, ວິດີໂອເປີດຕົວແອັບ, ຄລິບສະຫຼຸບງານ ແລະ ລາຍການໂທລະທັດ ພ້ອມປັບສີ ແລະ ສຽງໃຫ້ຄົບຈົບໃນຕອນ.",
+      "en": "Short promos, app launch films, event recaps, and broadcast segments — paced for the platform and color-graded for the brand."
+    },
+    "level": 5,
+    "maxLevel": 5,
+    "inquiryType": "video-editing",
+    "deliverables": [
+      { "lo": "ວິດີໂອໂຄສະນາ & TVC", "en": "Promo & ads" },
+      { "lo": "ວິດີໂອແນະນຳແອັບ & ສິນຄ້າ", "en": "App & product films" },
+      { "lo": "ວິດີໂອສັ້ນອອນລາຍ (9:16)", "en": "Vertical social cuts" },
+      { "lo": "ປັບສີ & ອອກແບບສຽງ", "en": "Color grading & sound" }
+    ],
+    "tools": [
+      { "name": "Video Editing", "score": 94 },
+      { "name": "Adobe Premiere Pro", "score": 92 },
+      { "name": "Color Grading", "score": 80 },
+      { "name": "Sound Design", "score": 75 }
+    ]
+  },
+  {
+    "id": "brand-identity",
+    "number": "02",
+    "title": { "lo": "Brand Identity & Logo", "en": "Brand Identity & Logo" },
+    "tagline": { "lo": "ໂລໂກ້ & ລະບົບອັດຕະລັກແບຣນ", "en": "Built to stay clear across product lines" },
+    "description": {
+      "lo": "ອອກແບບໂລໂກ້, ຄູ່ສີ, ຕົວອັກສອນ ແລະ ຄູ່ມືການໃຊ້ແບຣນ ສຳລັບທຸລະກິດລາວ ເຊັ່ນ Qdiamond, ເຂົ້າປຽກຫຼັງວັດ ແລະ Wayha Sokxay.",
+      "en": "Logos, color systems, typography, and extensible brand guidelines built for Lao businesses like Qdiamond, Khao Piak Lang Wat, and Wayha Sokxay."
+    },
+    "level": 5,
+    "maxLevel": 5,
+    "inquiryType": "brand-identity",
+    "deliverables": [
+      { "lo": "ໂລໂກ້ & ສັນຍາລັກ", "en": "Logo & marks" },
+      { "lo": "ລະບົບສີ & ຕົວອັກສອນລາວ/EN", "en": "Bilingual color & type" },
+      { "lo": "ຄູ່ມືການໃຊ້ແບຣນ", "en": "Brand guidelines" },
+      { "lo": "ຊຸດໄຟລ໌ພ້ອມໃຊ້ຕໍ່", "en": "Ready-to-use asset kits" }
+    ],
+    "tools": [
+      { "name": "Adobe Illustrator", "score": 93 },
+      { "name": "Brand Identity", "score": 88 },
+      { "name": "Typography (Lao/EN)", "score": 92 }
+    ]
+  },
+  {
+    "id": "packaging-posters",
+    "number": "03",
+    "title": { "lo": "Packaging & Campaign Posters", "en": "Packaging & Campaign Posters" },
+    "tagline": { "lo": "ໂປສເຕີ, ບັນຈຸພັນ & ສິ່ງພິມ", "en": "Press-ready CMYK & scroll-stopping social" },
+    "description": {
+      "lo": "ໂປສເຕີແຄມເປນ, ໃບປິວ, ບັນຈຸພັນ ແລະ ສື່ອອນລາຍ ໃນພາສາລາວ, ໄທ ແລະ ອັງກິດ ພ້ອມໄຟລ໌ເຜື່ອຂອບຕັດ CMYK ສຳລັບໂຮງພິມ.",
+      "en": "Campaign posters, flyers, packaging, and in-app banners built in Photoshop, Illustrator, and Canva — print-safe CMYK bleed for Lao, Thai, and English."
+    },
+    "level": 5,
+    "maxLevel": 5,
+    "inquiryType": "graphic-design",
+    "deliverables": [
+      { "lo": "ໂປສເຕີ & ແຄມເປນປະກັນໄພ", "en": "Campaign posters" },
+      { "lo": "ບັນຈຸພັນ & ສະຫຼາກສິນຄ້າ", "en": "Packaging & labels" },
+      { "lo": "ສິ່ງພິມ CMYK ພ້ອມພິມ", "en": "Print collateral" },
+      { "lo": "ກຣາຟິກໃນແອັບ & ໂຊຊຽວ", "en": "In-app & social kits" }
+    ],
+    "tools": [
+      { "name": "Canva", "score": 96 },
+      { "name": "Adobe Photoshop", "score": 95 },
+      { "name": "Print Production", "score": 85 }
+    ]
+  },
+  {
+    "id": "motion-3d-ai",
+    "number": "04",
+    "title": { "lo": "Motion Graphics, 3D & AI Workflow", "en": "Motion Graphics, 3D & AI Workflow" },
+    "tagline": { "lo": "ໂມຊັນຣີລ, ບູດ 3D & ລະບົບ AI", "en": "Kinetic reels, exhibition booths & fast pipelines" },
+    "description": {
+      "lo": "ໂມຊັນກຣາຟິກອະທິບາຍຄວາມຮູ້, ຄຳບັນຍາຍພາສາລາວແບບເຄື່ອນໄຫວ, ມາສຄອດ/ບູດ 3D ແລະ ການນຳໃຊ້ AI ຊ່ວຍເລັ່ງຂະບວນການຜະລິດໃຫ້ທີມງານ.",
+      "en": "Educational 3D motion reels, kinetic Lao captions, mascots & exhibition booths, plus practical AI image workflows certified by Google for Education."
+    },
+    "level": 4,
+    "maxLevel": 5,
+    "inquiryType": "ai-workflow",
+    "deliverables": [
+      { "lo": "ໂມຊັນຣີລ & ຄຳບັນຍາຍລາວ", "en": "Kinetic motion reels" },
+      { "lo": "ອອກແບບບູດ & ມາສຄອດ 3D", "en": "3D booth & mascots" },
+      { "lo": "ວາງລະບົບ AI Image Workflow", "en": "AI creative pipelines" },
+      { "lo": "ຝຶກອົບຮົມ AI ໃຫ້ທີມງານ", "en": "Team AI training" }
+    ],
+    "tools": [
+      { "name": "AI Prompting", "score": 90 },
+      { "name": "AI Image Tools", "score": 88 },
+      { "name": "Microsoft Excel", "score": 92 }
+    ]
+  }
+]

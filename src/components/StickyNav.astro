@@ -1,0 +1,168 @@
+---
+import { SITE } from '../data/site';
+import { withBase } from '../lib/base-url';
+import PortraitPicture from './PortraitPicture.astro';
+---
+
+<header
+  class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md hairline-b"
+  role="banner"
+>
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 border-x-0 sm:border-x sm:border-vermilion">
+    <!-- Brand Wordmark + Real Face Mini Seal -->
+    <a
+      href="#hero"
+      class="flex min-w-0 items-center gap-2 min-[360px]:gap-2.5 group focus-visible:rounded-full"
+      aria-label="Vanhnasook — Back to Slide 01"
+    >
+      <span class="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-espresso bg-marigold overflow-hidden shadow-[0_2px_0_#FF6300] group-hover:rotate-[-6deg] transition-transform">
+        <PortraitPicture
+          variant="badge"
+          loading="eager"
+          decorative={true}
+          imgClass="h-full w-full object-cover"
+        />
+      </span>
+      <span class="flex min-w-0 flex-col leading-none">
+        <span class="font-wordmark truncate text-base min-[360px]:text-lg sm:text-xl font-bold tracking-tight text-vermilion group-hover:opacity-85 transition-opacity">
+          {SITE.wordmark}
+        </span>
+        <span
+          id="nav-slide-indicator"
+          class="font-mono text-[10px] font-bold tracking-wider text-espresso-muted uppercase mt-0.5"
+        >
+          SLIDE 01 / 07
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop Direct Jump Navigation -->
+    <nav
+      class="hidden md:flex items-center gap-1"
+      aria-label="Primary navigation"
+      data-aria-lo="ເມນູນຳທາງຫຼັກ"
+      data-aria-en="Primary navigation"
+    >
+      {SITE.navItems.map((item) => (
+        <a
+          href={item.href}
+          data-nav-target={item.href.slice(1)}
+          class="nav-link px-3.5 py-1.5 rounded-full text-sm font-semibold text-espresso hover:text-vermilion-ink hover:bg-cream-soft transition-colors"
+          data-lo={item.label.lo}
+          data-en={item.label.en}
+        >
+          {item.label.lo}
+        </a>
+      ))}
+      <a
+        href={withBase('/landing')}
+        class="ml-1 px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-extrabold border border-vermilion bg-marigold/35 text-espresso hover:bg-vermilion hover:text-cream transition-colors whitespace-nowrap"
+        data-lo="3D ໜ້າຫຼັກ ✦"
+        data-en="3D Landing ✦"
+      >
+        3D ໜ້າຫຼັກ ✦
+      </a>
+    </nav>
+
+    <!-- Right Controls: Language Switch + Availability CTA + Mobile Menu Button -->
+    <div class="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2 sm:gap-3">
+      <div
+        role="group"
+        aria-label="Language switcher"
+        data-aria-lo="ປ່ຽນພາສາ"
+        data-aria-en="Switch language"
+        class="inline-flex items-center rounded-full border border-vermilion bg-cream p-0.5 text-xs font-bold"
+      >
+        <button
+          type="button"
+          data-lang-btn="lo"
+          aria-pressed="true"
+          class="px-2 min-[360px]:px-2.5 py-1 rounded-full transition-colors cursor-pointer data-[active='true']:bg-vermilion data-[active='true']:text-cream text-espresso"
+          lang="lo"
+        >
+          ລາວ
+        </button>
+        <button
+          type="button"
+          data-lang-btn="en"
+          aria-pressed="false"
+          class="px-2 min-[360px]:px-2.5 py-1 rounded-full transition-colors cursor-pointer data-[active='true']:bg-vermilion data-[active='true']:text-cream text-espresso"
+          lang="en"
+        >
+          EN
+        </button>
+      </div>
+
+      <!-- `.pill-cta` is unlayered CSS with `display: inline-flex`, which beats a Tailwind `hidden` utility on the
+           same element. A `display: contents` wrapper hides the CTA below `sm` without touching the shared class. -->
+      <span class="hidden sm:contents">
+        <a
+          href="#contact"
+          class="pill-cta px-4 py-1.5 text-xs sm:text-sm"
+        >
+          <span class="h-2 w-2 rounded-full bg-vermilion" aria-hidden="true"></span>
+          <span data-lo="ຕິດຕໍ່ຮ່ວມງານ" data-en="Start a project">ຕິດຕໍ່ຮ່ວມງານ</span>
+        </a>
+      </span>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="md:hidden inline-flex shrink-0 items-center justify-center h-11 w-11 rounded-full border border-vermilion bg-cream text-espresso hover:bg-cream-soft cursor-pointer"
+        aria-controls="mobile-nav-drawer"
+        aria-expanded="false"
+        aria-label="ເປີດເມນູ"
+        data-aria-lo="ເປີດເມນູ"
+        data-aria-en="Open navigation menu"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path id="burger-line-top" stroke-linecap="round" d="M4 8h16" />
+          <path id="burger-line-bot" stroke-linecap="round" d="M4 16h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Reading Progress Hairline -->
+  <div class="h-[3px] w-full bg-cream-soft overflow-hidden" aria-hidden="true">
+    <div
+      id="scroll-progress-bar"
+      class="h-full w-full bg-vermilion origin-left"
+      style="transform: scaleX(0);"
+    ></div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="md:hidden bg-cream hairline-t px-4 py-5 space-y-3 shadow-lg"
+  >
+    <div class="grid grid-cols-2 gap-2">
+      {SITE.navItems.map((item) => (
+        <a
+          href={item.href}
+          data-mobile-nav-link
+          class="flex items-center justify-between px-4 py-3 rounded-xl border border-vermilion bg-cream-soft/60 text-sm font-bold text-espresso"
+        >
+          <span data-lo={item.label.lo} data-en={item.label.en}>{item.label.lo}</span>
+          <span class="text-vermilion" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+    <a
+      href={withBase('/landing')}
+      data-mobile-nav-link
+      class="flex items-center justify-between px-4 py-3 rounded-xl border-2 border-espresso bg-marigold/45 text-sm font-extrabold text-espresso"
+    >
+      <span data-lo="✦ ເປີດໜ້າ 3D Landing" data-en="✦ Open 3D Landing">✦ ເປີດໜ້າ 3D Landing</span>
+      <span class="text-vermilion" aria-hidden="true">↗</span>
+    </a>
+    <div class="flex items-center justify-between pt-2 border-t border-vermilion/30 text-xs text-espresso-muted">
+      <span data-lo={SITE.availability.lo} data-en={SITE.availability.en}>{SITE.availability.lo}</span>
+      <a href={SITE.contact.phoneHref} class="font-semibold text-vermilion-ink underline">
+        {SITE.contact.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</header>

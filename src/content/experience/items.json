@@ -1,0 +1,134 @@
+[
+  {
+    "id": "career-wayha",
+    "kind": "career",
+    "order": 1,
+    "period": { "lo": "2023 — ປັດຈຸບັນ", "en": "2023 — Now" },
+    "organization": { "lo": "Wayha Sokxay Technology", "en": "Wayha Sokxay Technology" },
+    "title": { "lo": "ນັກອອກແບບກຣາຟິກ (Lead Designer)", "en": "Graphic Designer" },
+    "description": {
+      "lo": "ຮັບຜິດຊອບຫຼັກດ້ານອອກແບບສື່ອອນລາຍ ແລະ ກຣາຟິກໃນແອັບ. ນຳ AI ມາຊ່ວຍໃນການເຮັດວຽກ ແລະ ວາງລະບົບພາບແບຣນໃຫ້ຮອງຮັບການເປີດຕົວສິນຄ້າໃໝ່ໃນແຕ່ລະໄຕມາດ.",
+      "en": "Lead designer for a Lao tech platform — social campaigns, in-app artboards, AI-assisted creative, and a flexible visual system that absorbs new product launches every quarter."
+    }
+  },
+  {
+    "id": "career-broadcast",
+    "kind": "career",
+    "order": 2,
+    "period": { "lo": "2017 — 2023", "en": "2017 — 2023" },
+    "organization": { "lo": "ສະຫະພັນນັກຮົບເກົ່າແຫ່ງຊາດລາວ", "en": "Lao National Veterans' Federation" },
+    "title": { "lo": "ນັກຕັດຕໍ່ວິດີໂອ · ອອກອາກາດ (Broadcast)", "en": "Video Editor · Broadcast" },
+    "description": {
+      "lo": "ເຮັດວຽກເປັນພະນັກງານລັດດ້ານຕັດຕໍ່ວິດີໂອໃຫ້ວິທະຍຸ ແລະ ໂທລະທັດນັກຮົບເກົ່າເປັນເວລາ 6 ປີ. ຮັບຜິດຊອບຕັດຕໍ່ລາຍການປະຈຳວັນ, ອອກແບບລະບົບອອກອາກາດ ແລະ ກຣາຟິກປະກອບລາຍການ.",
+      "en": "Six years as a government officer cutting broadcast video for Veterans Radio & Television. Edited daily programs, designed broadcasting systems, and built on-air program visuals."
+    }
+  },
+  {
+    "id": "career-teacher",
+    "kind": "career",
+    "order": 3,
+    "period": { "lo": "2014 — 2016", "en": "2014 — 2016" },
+    "organization": { "lo": "ສະຖາບັນພັດທະນາສີມືແຮງງານ ລາວ-ເກົາຫຼີ", "en": "Lao-Korean Vocational Training Institute" },
+    "title": { "lo": "ຄູສອນໄອທີ (ຕາມສັນຍາ)", "en": "IT Teacher (Contract)" },
+    "description": {
+      "lo": "ສອນການສ້ອມແປງຄອມພິວເຕີ, ລະບົບເຄືອຂ່າຍ ແລະ ການອອກແບບກຣາຟິກ. ຈັດກຽມແຜນການສອນ, ນຳພານັກຮຽນຝຶກປະຕິບັດ ແລະ ໃຫ້ຄຳປຶກສາໂຄງການຈົບຊັ້ນ.",
+      "en": "Taught computer repair, networking, and graphic design. Built lesson plans, ran hands-on lab sessions, and mentored students through final projects."
+    }
+  },
+  {
+    "id": "edu-nuol",
+    "kind": "education",
+    "order": 1,
+    "period": { "lo": "2014 — 2017 · GPA 2.97", "en": "2014 — 2017 · GPA 2.97" },
+    "organization": { "lo": "ມະຫາວິທະຍາໄລແຫ່ງຊາດລາວ (NUOL)", "en": "National University of Laos" },
+    "title": { "lo": "ປະລິນຍາຕີ ເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ", "en": "Bachelor of Information Technology" },
+    "description": {
+      "lo": "ການຂຽນໂປຣແກຣມ, ເຄືອຂ່າຍ, ລະບົບຖານຂໍ້ມູນ ແລະ ພື້ນຖານສື່ດິຈິຕອນ.",
+      "en": "Programming, networking, database systems, and digital media foundations."
+    }
+  },
+  {
+    "id": "edu-laokorean",
+    "kind": "education",
+    "order": 2,
+    "period": { "lo": "2012 — 2014 · GPA 3.50 · ກຽດນິຍົມອັນດັບສອງ", "en": "2012 — 2014 · GPA 3.50 · Second Class Honors" },
+    "organization": { "lo": "ສະຖາບັນພັດທະນາສີມືແຮງງານ ລາວ-ເກົາຫຼີ", "en": "Lao-Korean Vocational Training Institute" },
+    "title": { "lo": "ອະນຸປະລິນຍາ ເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ", "en": "Associate Degree, Information Technology" },
+    "description": {
+      "lo": "ພື້ນຖານໄອທີ, ຮາດແວ, ເຄືອຂ່າຍ ແລະ ພື້ນຖານການອອກແບບ.",
+      "en": "IT fundamentals, hardware, networking, and introductory design."
+    }
+  },
+  {
+    "id": "principle-01",
+    "kind": "principle",
+    "order": 1,
+    "period": { "lo": "01", "en": "01" },
+    "organization": { "lo": "ຫຼັກການຕັດຕໍ່", "en": "Editing Craft" },
+    "title": { "lo": "ເໝາະກັບແຕ່ລະຊ່ອງທາງ", "en": "Cut for the platform" },
+    "description": {
+      "lo": "ລາຍການໂທລະທັດ 30 ວິນາທີ, ຣີລແນວຕັ້ງ ແລະ ວິດີໂອເປີດຕົວແອັບ 60 ວິນາທີ ລ້ວນມີຈັງຫວະຫາຍໃຈຕ່າງກັນ. ຂ້ອຍຕັດຕໍ່ໃຫ້ກົງກັບໜ້າຈໍທີ່ຜູ້ຊົມເບິ່ງຈິງ.",
+      "en": "A 30-second TV segment, a vertical reel, and a 60-second app promo all breathe differently. I cut for where it will actually be watched."
+    }
+  },
+  {
+    "id": "principle-02",
+    "kind": "principle",
+    "order": 2,
+    "period": { "lo": "02", "en": "02" },
+    "organization": { "lo": "ຫຼັກການອອກແບບ", "en": "Print Discipline" },
+    "title": { "lo": "ອອກແບບພ້ອມພິມຈິງ", "en": "Design that prints" },
+    "description": {
+      "lo": "ໂປສເຕີ, ໃບປິວ ແລະ ສະຫຼາກທຸກຊິ້ນ ຖືກຈັດກຽມໃຫ້ພ້ອມສົ່ງໂຮງພິມ — ເຜື່ອຂອບຕັດ Bleed, ຄ່າສີ CMYK ທີ່ຖືກຕ້ອງ ແລະ ໄລຍະຂອບທີ່ປອດໄພ.",
+      "en": "Every poster, flyer, and label I ship is built to survive the printer — real bleed, CMYK-safe color, and proper margins."
+    }
+  },
+  {
+    "id": "principle-03",
+    "kind": "principle",
+    "order": 3,
+    "period": { "lo": "03", "en": "03" },
+    "organization": { "lo": "ຫຼັກການ AI", "en": "Taste First" },
+    "title": { "lo": "AI ແມ່ນເຄື່ອງມື, ບໍ່ແມ່ນສະໄຕລ໌", "en": "AI as a tool, not a style" },
+    "description": {
+      "lo": "ຂ້ອຍໃຊ້ AI ຊ່ວຍຄິດແນວທາງ ແລະ ຫຼຸດວຽກຊ້ຳຊ້ອນທຸກມື້ — ແຕ່ການຄັດເລືອກ, ລົດນິຍົມ ແລະ ຄຸນນະພາບສຸດທ້າຍແມ່ນສາຍຕາຂອງຄົນສະເໝີ.",
+      "en": "I use AI daily for ideation, batching, and asset generation — but the final call is always taste. The tool is fast; the eye is mine."
+    }
+  },
+  {
+    "id": "quote-themove",
+    "kind": "testimonial",
+    "order": 1,
+    "period": { "lo": "ງານປະຊາສຳພັນກິດຈະກຳ, 2024", "en": "Event campaign, 2024" },
+    "organization": { "lo": "ທີມຈັດງານ THE MOVE", "en": "THE MOVE Organizing Team" },
+    "title": { "lo": "ວິດີໂອ & ໂປສເຕີ ໃນອາທິດດຽວ", "en": "Recap film & posters in one week" },
+    "description": {
+      "lo": "“Vanhnasook ຈັດວາງງານອອກແບບໄດ້ດີ ແລະ ເຮັດວຽກໄດ້ຢ່າງຮອບຄອບ ເຖິງແມ່ນຈະມີເວລາຈຳກັດ. ລາວຕັດຕໍ່ວິດີໂອບັນຍາກາດງານ ແລະ ອອກແບບໂປສເຕີໃຫ້ພວກເຮົາພາຍໃນອາທິດດຽວ ໂດຍທັງສອງຜົນງານເຂົ້າກັນໄດ້ດີ.”",
+      "en": "“Vanhnasook has a sharp eye for layout and a calm hand under deadline. He cut our event recap and designed the posters in the same week — both felt like they belonged together.”"
+    }
+  },
+  {
+    "id": "quote-wayha",
+    "kind": "testimonial",
+    "order": 2,
+    "period": { "lo": "ຮ່ວມງານອອກແບບ, 2023 — ປັດຈຸບັນ", "en": "In-house design partner, 2023 — Now" },
+    "organization": { "lo": "Wayha Sokxay Technology", "en": "Wayha Sokxay Technology" },
+    "title": { "lo": "12+ ແຄມເປນ & ປະຢັດເວລາດ້ວຍ AI", "en": "12+ launches shipped fast" },
+    "description": {
+      "lo": "“ພວກເຮົາຮ່ວມເຮັດສື່ໂຄສະນາອອນລາຍກັບ Vanhnasook ຢູ່ Wayha Sokxay ມາຫຼາຍກວ່າ 12 ໂຄງການແລ້ວ. ລາວເຮັດວຽກໄວ ແລະ ໄວ້ໃຈໄດ້. ການນຳ AI ມາໃຊ້ຍັງຊ່ວຍໃຫ້ທີມປະຢັດເວລາໄດ້ຫຼາຍມື້ໃນແຕ່ລະງານເປີດຕົວ.”",
+      "en": "“We've shipped over a dozen social campaigns with Vanhnasook at Wayha Sokxay. He's fast, he's reliable, and his AI workflow saves us days per launch.”"
+    }
+  },
+  {
+    "id": "quote-qdiamond",
+    "kind": "testimonial",
+    "order": 3,
+    "period": { "lo": "ລູກຄ້າອອກແບບແບຣນ, 2024", "en": "Brand client, 2024" },
+    "organization": { "lo": "ເຄື່ອງປະດັບ Qdiamond", "en": "Qdiamond Jewelry" },
+    "title": { "lo": "ແບຣນທີ່ຂະຫຍາຍຕໍ່ໄດ້ເອງ", "en": "An identity built to scale" },
+    "description": {
+      "lo": "“ຮູບແບບແບຣນ Qdiamond ທີ່ລາວອອກແບບໃຫ້ ຍັງນຳມາໃຊ້ໄດ້ດີ ເຖິງວ່າພວກເຮົາຈະເພີ່ມສິນຄ້າໃໝ່ອີກສອງກຸ່ມແລ້ວ. ຮູບແບບລຽບງ່າຍ ເບິ່ງມີລະດັບ ແລະ ທີມງານນ້ອຍໆ ຂອງພວກເຮົາກໍນຳໄປໃຊ້ຕໍ່ໄດ້ເອງ.”",
+      "en": "“The Qdiamond identity he built still feels right two product lines later. Clean, premium, and easy for our small team to extend without him.”"
+    }
+  }
+]

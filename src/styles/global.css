@@ -1,0 +1,502 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fffdf3;
+  --color-cream-soft: #faf3dc;
+  --color-vermilion: #ff6300;
+  --color-vermilion-ink: #c74700;
+  --color-marigold: #ffc700;
+  --color-espresso: #2a1f1a;
+  --color-espresso-muted: #5a4a42;
+
+  --font-display: "Bricolage Grotesque", "Fredoka", "Noto Sans Lao", system-ui, sans-serif;
+  --font-wordmark: "Fredoka", "Bricolage Grotesque", "Noto Sans Lao", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Lao", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #fffdf3;
+  --bg-tint: #faf3dc;
+  --brand-orange: #ff6300;
+  --brand-orange-ink: #c74700;
+  --brand-yellow: #ffc700;
+  --ink-body: #2a1f1a;
+  --ink-muted: #5a4a42;
+  --grid-line: rgba(255, 99, 0, 0.34);
+  --grid-line-strong: #ff6300;
+  --nav-height: 4rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-body);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-body);
+    line-height: 1.72;
+    overflow-x: clip;
+  }
+
+  html[lang="lo"] body,
+  html[lang="lo"] p,
+  html[lang="lo"] li,
+  html[lang="lo"] input,
+  html[lang="lo"] textarea,
+  html[lang="lo"] select {
+    line-height: 1.75;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--ink-body);
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+  }
+
+  html[lang="lo"] h1,
+  html[lang="lo"] h2,
+  html[lang="lo"] h3 {
+    letter-spacing: -0.005em;
+    line-height: 1.42;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--brand-orange);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial Swiss Hairline Backdrop Grid */
+.swiss-backdrop {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 99, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 99, 0, 0.08) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.editorial-frame {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin-inline: auto;
+  border-inline: 1px solid var(--grid-line-strong);
+  background-color: rgba(255, 253, 243, 0.88);
+}
+
+@media (max-width: 639px) {
+  .editorial-frame {
+    border-inline: 0;
+  }
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--grid-line-strong);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--grid-line-strong);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--grid-line-strong);
+}
+
+.hairline-all {
+  border: 1px solid var(--grid-line-strong);
+}
+
+/* Massive Humo-inspired Display Wordmark + Front Sandwich Stroke Layer */
+.wordmark-display {
+  font-family: var(--font-wordmark);
+  font-weight: 700;
+  color: var(--brand-orange);
+  letter-spacing: -0.04em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.wordmark-outline {
+  font-family: var(--font-wordmark);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--brand-orange);
+  letter-spacing: -0.04em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.wordmark-outline-cream {
+  font-family: var(--font-wordmark);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.75px rgba(255, 253, 243, 0.92);
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* Tactile Yellow Pill CTA */
+.pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--brand-yellow);
+  color: var(--ink-body);
+  border: 1.5px solid var(--ink-body);
+  font-family: var(--font-display);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--ink-body);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  cursor: pointer;
+}
+
+.pill-cta:hover {
+  background-color: #ffd338;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--ink-body);
+}
+
+.pill-cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink-body);
+}
+
+.pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+  border: 1.5px solid var(--brand-orange);
+  font-family: var(--font-display);
+  font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  cursor: pointer;
+}
+
+.pill-outline:hover {
+  background-color: var(--brand-orange);
+  color: var(--bg-canvas);
+}
+
+/* Floating Editorial Stickers */
+.sticker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  padding: 0.375rem 0.875rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  border: 1.5px solid var(--ink-body);
+  box-shadow: 0 2px 0 var(--ink-body);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.sticker-yellow {
+  background-color: var(--brand-yellow);
+  color: var(--ink-body);
+}
+
+.sticker-orange {
+  background-color: var(--brand-orange);
+  color: var(--bg-canvas);
+  border-color: var(--ink-body);
+}
+
+.sticker-cream {
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+  border-color: var(--brand-orange);
+  box-shadow: 0 2px 0 var(--brand-orange);
+}
+
+.sticker-espresso {
+  background-color: var(--ink-body);
+  color: var(--bg-canvas);
+}
+
+/* Portrait Cutout Shadow, 3D Stage & Print Aura */
+.portrait-cutout-img {
+  filter: drop-shadow(0 20px 26px rgba(42, 31, 26, 0.2))
+    drop-shadow(0 6px 0 rgba(255, 99, 0, 0.28));
+  will-change: transform;
+}
+
+.portrait-graphic-pop {
+  filter: drop-shadow(8px 8px 0 rgba(42, 31, 26, 0.92))
+    drop-shadow(-4px -2px 0 rgba(255, 199, 0, 0.85));
+  will-change: transform;
+}
+
+.portrait-on-vermilion {
+  filter: drop-shadow(0 18px 28px rgba(42, 31, 26, 0.36))
+    drop-shadow(6px 6px 0 rgba(255, 199, 0, 0.9));
+  will-change: transform;
+}
+
+.tilt-stage-3d {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+/* Rotating Sunburst / Studio Postmark Ring */
+@keyframes spin-editorial {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-editorial 24s linear infinite;
+}
+
+.spin-slow-reverse {
+  animation: spin-editorial 32s linear infinite reverse;
+}
+
+/* Studio Lens Switcher Active State */
+.lens-pill {
+  border: 1.5px solid var(--ink-body);
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+}
+
+.lens-pill:hover {
+  background-color: var(--bg-tint);
+}
+
+.lens-pill[aria-pressed="true"] {
+  background-color: var(--brand-orange);
+  color: var(--bg-canvas);
+  box-shadow: 0 2px 0 var(--ink-body);
+}
+
+/* 35mm Cinema Filmstrip Motif (Slide 02) */
+.filmstrip-shell {
+  position: relative;
+  background-color: #1f1714;
+  border: 2px solid var(--ink-body);
+  box-shadow: 6px 6px 0 var(--brand-orange);
+}
+
+.filmstrip-sprockets {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 10px,
+    rgba(255, 253, 243, 0.85) 10px 20px,
+    transparent 20px 30px
+  );
+  background-size: 12px 30px;
+  background-position: center;
+  background-repeat: repeat-y;
+}
+
+.era-tab[aria-pressed="true"] {
+  background-color: var(--brand-yellow);
+  color: var(--ink-body);
+  border-color: var(--ink-body);
+  box-shadow: 0 2px 0 var(--brand-orange);
+}
+
+/* Broadcast Camera Viewfinder & CRT Scanlines (Slide 05) */
+.crt-monitor {
+  position: relative;
+  background: radial-gradient(circle at 50% 42%, #3d2e27 0%, #1d1512 80%);
+  border: 2px solid var(--brand-orange);
+  box-shadow: 0 0 0 1px rgba(255, 199, 0, 0.22), 6px 6px 0 var(--brand-orange);
+}
+
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 253, 243, 0.05) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+@keyframes rec-pulse {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.2;
+  }
+}
+
+.rec-dot {
+  animation: rec-pulse 1.15s steps(2, end) infinite;
+}
+
+/* Editorial Speech Bubble connecting Vanhnasook's Face to Commentary */
+.director-bubble {
+  position: relative;
+  border: 1.5px solid var(--ink-body);
+  background-color: var(--bg-canvas);
+  box-shadow: 4px 4px 0 var(--brand-orange);
+}
+
+/* Perforated Studio Postage Stamp Frame (Slide 07) */
+.postage-stamp {
+  position: relative;
+  padding: 12px;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(circle at 6px 6px, transparent 3.5px, var(--bg-canvas) 3.8px);
+  border: 2px dashed var(--brand-orange);
+  box-shadow: 6px 6px 0 var(--ink-body);
+}
+
+/* Halftone Dot Paper Background Accent */
+.halftone-paper {
+  background-image: radial-gradient(rgba(255, 99, 0, 0.2) 1.25px, transparent 1.25px);
+  background-size: 14px 14px;
+}
+
+/* Right-Edge 7-Slide Navigator Rail */
+.slide-rail-btn[data-active="true"] {
+  background-color: var(--brand-yellow);
+  color: var(--ink-body);
+  border-color: var(--ink-body);
+  box-shadow: 0 2px 0 var(--ink-body);
+  transform: scale(1.08);
+}
+
+/* Filter Pill Active State */
+.filter-pill {
+  border: 1px solid var(--brand-orange);
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+  border-radius: 9999px;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+  cursor: pointer;
+}
+
+.filter-pill:hover {
+  background-color: var(--bg-tint);
+}
+
+.filter-pill[aria-pressed="true"] {
+  background-color: var(--brand-yellow);
+  border-color: var(--ink-body);
+  color: var(--ink-body);
+  box-shadow: 0 2px 0 var(--ink-body);
+  font-weight: 700;
+}
+
+/* Nav link active underline */
+.nav-link[data-active="true"] {
+  color: var(--brand-orange-ink);
+  background-color: var(--bg-tint);
+}
+
+/* Accordion Smooth Disclosure */
+.faq-panel[hidden] {
+  display: none;
+}
+
+/* Client Marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.clients-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.clients-marquee:hover .clients-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Modal Video Aspect Staging */
+#media-modal-video-stage[data-aspect="vertical"] {
+  max-width: 410px;
+  aspect-ratio: 9 / 16;
+}
+
+#media-modal-video-stage[data-aspect="landscape"] {
+  max-width: 920px;
+  aspect-ratio: 16 / 9;
+}
+
+/* Active Recipe Card Highlight when linked with Central Brain Portrait */
+[data-recipe-card][data-brain-active="true"] {
+  background-color: rgba(255, 199, 0, 0.14);
+}
+
+/* Reduced Motion Accessibility Guardrail */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .spin-slow,
+  .spin-slow-reverse,
+  .rec-dot {
+    animation: none !important;
+  }
+
+  .clients-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+
+  .sticker-badge {
+    transform: none !important;
+  }
+}
