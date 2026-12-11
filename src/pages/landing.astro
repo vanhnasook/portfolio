@@ -41,27 +41,27 @@ const SERVICES: ReadonlyArray<{
   {
     icon: '🎬',
     projectType: 'video-editing',
-    title: { lo: 'ຕັດຕໍ່ວິດີໂອ', en: 'Video Editing & Reels' },
+    title: { lo: 'ຕັດຕໍ່ວິດີໂອ ແລະ ໂມຊັນ', en: 'Video Production & Motion' },
     description: {
-      lo: 'Broadcast, Reels ແລະ ໂຄສະນາ ຈັງຫວະຄົມ 24/60fps.',
-      en: 'Broadcast, social reels, and commercials cut at sharp 24/60fps rhythm.',
+      lo: 'ລາຍການໂທລະທັດ, ວິດີໂອໂຄສະນາ ແລະ ສື່ອອນລາຍ ຕັດຕໍ່ຄົມຊັດລະດັບ 24/60fps.',
+      en: 'Broadcast segments, commercials, and digital films edited with precision at 24/60fps.',
     },
   },
   {
     icon: '✦',
     projectType: 'brand-identity',
-    title: { lo: 'ອອກແບບແບຣນ', en: 'Brand Identity' },
+    title: { lo: 'ອອກແບບອັດຕະລັກແບຣນ', en: 'Brand Identity Systems' },
     description: {
-      lo: 'Logo ແລະ ລະບົບແບຣນຄົບຊຸດ ພ້ອມຄູ່ມືນຳໃຊ້.',
-      en: 'Logos, visual systems, and cohesive brand guidelines built to scale.',
+      lo: 'ອອກແບບໂລໂກ້, ລະບົບສີ ແລະ ຄູ່ມືມາດຕະຖານແບຣນ ເພື່ອພາບລັກທີ່ໜ້າເຊື່ອຖື.',
+      en: 'Logos, visual identity systems, and brand guidelines built for lasting credibility.',
     },
   },
   {
     icon: '🖨️',
     projectType: 'graphic-design',
-    title: { lo: 'ງານພິມ & ບູດ 3D', en: 'Print & 3D Exhibition Booths' },
+    title: { lo: 'ສື່ສິ່ງພິມ ແລະ ບູດວາງສະແດງ 3D', en: 'Print & 3D Exhibition Design' },
     description: {
-      lo: 'CMYK 300DPI ພ້ອມສົ່ງໂຮງພິມ ແລະ ບູດງານວາງສະແດງ.',
+      lo: 'ສື່ສິ່ງພິມ ແລະ ບັນຈຸພັນມາດຕະຖານ CMYK 300DPI ພ້ອມສົ່ງໂຮງພິມ ລວມເຖິງບູດວາງສະແດງ.',
       en: 'Press-ready CMYK 300DPI collateral, packaging, and 3D exhibition booths.',
     },
   },
@@ -99,13 +99,13 @@ const SERVICES: ReadonlyArray<{
               <a href="#services" data-l3d-nav-link data-lo="ບໍລິການ" data-en="Services">ບໍລິການ</a>
             </li>
             <li>
-              <a href="#works" data-l3d-nav-link data-lo="ຜົນງານ" data-en="Works">ຜົນງານ</a>
+              <a href="#works" data-l3d-nav-link data-lo="ຜົນງານ" data-en="Portfolio">ຜົນງານ</a>
             </li>
             <li>
               <a href="#contact" data-l3d-nav-link data-lo="ຕິດຕໍ່" data-en="Contact">ຕິດຕໍ່</a>
             </li>
             <li>
-              <a href={withBase('/')} data-lo="ເລື່ອງລາວ 7 ສະໄລ" data-en="7-Slide Story">ເລື່ອງລາວ 7 ສະໄລ</a>
+              <a href={withBase('/')} data-lo="ແຟ້ມຜົນງານເຕັມ" data-en="Full Portfolio">ແຟ້ມຜົນງານເຕັມ</a>
             </li>
           </ul>
         </nav>
@@ -170,9 +170,9 @@ const SERVICES: ReadonlyArray<{
       <div id="l3d-mobile-drawer" class="l3d-mobile-drawer" hidden>
         <div class="l3d-mobile-grid">
           <a href="#services" data-l3d-mobile-link data-lo="02 · ບໍລິການ" data-en="02 · Services">02 · ບໍລິການ</a>
-          <a href="#works" data-l3d-mobile-link data-lo="03 · ຜົນງານ" data-en="03 · Works">03 · ຜົນງານ</a>
+          <a href="#works" data-l3d-mobile-link data-lo="03 · ຜົນງານ" data-en="03 · Portfolio">03 · ຜົນງານ</a>
           <a href="#contact" data-l3d-mobile-link data-lo="04 · ຕິດຕໍ່" data-en="04 · Contact">04 · ຕິດຕໍ່</a>
-          <a href={withBase('/')} data-l3d-mobile-link data-lo="ເລື່ອງລາວ 7 ສະໄລ ↗" data-en="7-Slide Story ↗">ເລື່ອງລາວ 7 ສະໄລ ↗</a>
+          <a href={withBase('/')} data-l3d-mobile-link data-lo="ແຟ້ມຜົນງານເຕັມ ↗" data-en="Full Portfolio ↗">ແຟ້ມຜົນງານເຕັມ ↗</a>
         </div>
         <a
           class="l3d-btn l3d-btn-primary l3d-mobile-wa"
@@ -236,33 +236,33 @@ const SERVICES: ReadonlyArray<{
             {SITE.availability.lo}
           </span>
           <h1>
-            <span data-lo="ວິດີໂອ ແລະ ແບຣນ" data-en="Video &amp; Brand">ວິດີໂອ ແລະ ແບຣນ</span>
+            <span data-lo="ວິດີໂອ ແລະ ພາບລັກແບຣນ" data-en="Video &amp; Brand Identity">ວິດີໂອ ແລະ ພາບລັກແບຣນ</span>
             <br />
-            <span data-lo="ທີ່ເຮັດໃຫ້ຄົນ" data-en="That Makes People ">ທີ່ເຮັດໃຫ້ຄົນ</span><em data-lo="ຢຸດເບິ່ງ" data-en="Stop Scrolling">ຢຸດເບິ່ງ</em>
+            <span data-lo="ທີ່" data-en="Crafted to ">ທີ່</span><em data-lo="ດຶງດູດທຸກສາຍຕາ" data-en="Command Attention">ດຶງດູດທຸກສາຍຕາ</em>
           </h1>
           <p
             class="l3d-lead"
-            data-lo="Vanhnasook Chanthamith, ນັກຕັດຕໍ່ວິດີໂອ & ນັກອອກແບບກຣາຟິກ ປະສົບການ 10+ ປີ ໃນນະຄອນຫຼວງວຽງຈັນ."
-            data-en="Vanhnasook Chanthamith, Video Editor & Graphic Designer with 10+ years of experience in Vientiane, Laos."
+            data-lo="Vanhnasook Chanthamith — ຜູ້ຊ່ຽວຊານດ້ານການຕັດຕໍ່ວິດີໂອ ແລະ ອອກແບບກຣາຟິກ ປະສົບການຫຼາຍກວ່າ 10 ປີ ໃນນະຄອນຫຼວງວຽງຈັນ."
+            data-en="Vanhnasook Chanthamith — Video Editor & Graphic Designer with over 10 years of broadcast, branding, and print experience in Vientiane, Laos."
           >
-            Vanhnasook Chanthamith, ນັກຕັດຕໍ່ວິດີໂອ &amp; ນັກອອກແບບກຣາຟິກ ປະສົບການ 10+ ປີ ໃນນະຄອນຫຼວງວຽງຈັນ.
+            Vanhnasook Chanthamith — ຜູ້ຊ່ຽວຊານດ້ານການຕັດຕໍ່ວິດີໂອ ແລະ ອອກແບບກຣາຟິກ ປະສົບການຫຼາຍກວ່າ 10 ປີ ໃນນະຄອນຫຼວງວຽງຈັນ.
           </p>
           <div class="l3d-actions">
             <a
               class="l3d-btn l3d-btn-primary"
               href="#contact"
-              data-lo="ເລີ່ມໂປຣເຈັກ →"
-              data-en="Start a project →"
+              data-lo="ປຶກສາໂຄງການ →"
+              data-en="Discuss a project →"
             >
-              ເລີ່ມໂປຣເຈັກ →
+              ປຶກສາໂຄງການ →
             </a>
             <a
               class="l3d-btn l3d-btn-ghost"
               href="#works"
-              data-lo="ເບິ່ງຜົນງານ"
-              data-en="View works"
+              data-lo="ຮັບຊົມຜົນງານ"
+              data-en="View portfolio"
             >
-              ເບິ່ງຜົນງານ
+              ຮັບຊົມຜົນງານ
             </a>
           </div>
         </div>
@@ -278,27 +278,27 @@ const SERVICES: ReadonlyArray<{
       >
         <div class="l3d-col">
           <div class="l3d-sec-head">
-            <span class="l3d-num" data-lo="02 · ບໍລິການ" data-en="02 · SERVICES">02 · ບໍລິການ</span>
+            <span class="l3d-num" data-lo="02 · ບໍລິການ" data-en="02 · CAPABILITIES">02 · ບໍລິການ</span>
             <h2>
-              <span data-lo="ໜຶ່ງຄົນ, " data-en="One person, ">ໜຶ່ງຄົນ, </span><em data-lo="3 ທັກສະ" data-en="3 disciplines">3 ທັກສະ</em>
+              <span data-lo="ບໍລິການຄົບວົງຈອນ " data-en="Integrated craft, ">ບໍລິການຄົບວົງຈອນ </span><em data-lo="3 ຂະແໜງຫຼັກ" data-en="3 core disciplines">3 ຂະແໜງຫຼັກ</em>
             </h2>
           </div>
           <div class="l3d-stats">
             <div class="l3d-stat">
               <b>10+</b>
-              <span data-lo="ປີ ປະສົບການ" data-en="Years experience">ປີ ປະສົບການ</span>
+              <span data-lo="ປີປະສົບການວິຊາຊີບ" data-en="Years of experience">ປີປະສົບການວິຊາຊີບ</span>
             </div>
             <div class="l3d-stat">
               <b>{allArtworks.length}</b>
-              <span data-lo="ຜົນງານຈິງ" data-en="Real artworks">ຜົນງານຈິງ</span>
+              <span data-lo="ຜົນງານອອກແບບ" data-en="Commissioned artworks">ຜົນງານອອກແບບ</span>
             </div>
             <div class="l3d-stat">
               <b>{clients.length}</b>
-              <span data-lo="ແບຣນລູກຄ້າ" data-en="Client brands">ແບຣນລູກຄ້າ</span>
+              <span data-lo="ອົງກອນ ແລະ ແບຣນ" data-en="Client organizations">ອົງກອນ ແລະ ແບຣນ</span>
             </div>
             <div class="l3d-stat">
               <b>{allVideos.length}</b>
-              <span data-lo="ວິດີໂອ & Reels" data-en="Videos & Reels">ວິດີໂອ &amp; Reels</span>
+              <span data-lo="ຜົນງານວິດີໂອ" data-en="Video productions">ຜົນງານວິດີໂອ</span>
             </div>
           </div>
           <div class="l3d-svc-list">
@@ -315,7 +315,7 @@ const SERVICES: ReadonlyArray<{
                     {service.description.lo}
                   </p>
                 </div>
-                <span class="l3d-svc-cta" data-lo="ສອບຖາມ →" data-en="Inquire →">ສອບຖາມ →</span>
+                <span class="l3d-svc-cta" data-lo="ປຶກສາວຽກ →" data-en="Inquire →">ປຶກສາວຽກ →</span>
               </button>
             ))}
           </div>
@@ -351,9 +351,9 @@ const SERVICES: ReadonlyArray<{
       >
         <div class="l3d-col">
           <div class="l3d-sec-head">
-            <span class="l3d-num" data-lo="03 · ຜົນງານ" data-en="03 · SELECTED WORKS">03 · ຜົນງານ</span>
+            <span class="l3d-num" data-lo="03 · ຜົນງານຄັດສັນ" data-en="03 · SELECTED PORTFOLIO">03 · ຜົນງານຄັດສັນ</span>
             <h2>
-              <span data-lo="ຜົນງານ" data-en="Selected ">ຜົນງານ</span><em data-lo="ເດັ່ນ" data-en="Works">ເດັ່ນ</em>
+              <span data-lo="ຜົນງານ" data-en="Selected ">ຜົນງານ</span><em data-lo="ທີ່ໂດດເດັ່ນ" data-en="Commissions">ທີ່ໂດດເດັ່ນ</em>
             </h2>
           </div>
           <div class="l3d-works">
@@ -393,18 +393,18 @@ const SERVICES: ReadonlyArray<{
             <a
               class="l3d-link-arrow"
               href={withBase('/#works')}
-              data-lo={`ເບິ່ງທັງໝົດ ${allArtworks.length} ຊິ້ນ →`}
-              data-en={`View all ${allArtworks.length} artworks →`}
+              data-lo={`ເບິ່ງຜົນງານອອກແບບທັງໝົດ ${allArtworks.length} ລາຍການ →`}
+              data-en={`Explore all ${allArtworks.length} artworks →`}
             >
-              ເບິ່ງທັງໝົດ {allArtworks.length} ຊິ້ນ →
+              ເບິ່ງຜົນງານອອກແບບທັງໝົດ {allArtworks.length} ລາຍການ →
             </a>
             <a
               class="l3d-link-arrow"
               href={withBase('/#video-reels')}
-              data-lo={`ເບິ່ງວິດີໂອ ${allVideos.length} ຣີລ →`}
-              data-en={`Watch ${allVideos.length} video reels →`}
+              data-lo={`ຮັບຊົມຜົນງານວິດີໂອທັງໝົດ ${allVideos.length} ລາຍການ →`}
+              data-en={`Watch all ${allVideos.length} video productions →`}
             >
-              ເບິ່ງວິດີໂອ {allVideos.length} ຣີລ →
+              ຮັບຊົມຜົນງານວິດີໂອທັງໝົດ {allVideos.length} ລາຍການ →
             </a>
           </div>
         </div>
@@ -419,9 +419,9 @@ const SERVICES: ReadonlyArray<{
       >
         <div class="l3d-col">
           <div class="l3d-sec-head">
-            <span class="l3d-num" data-lo="04 · ຕິດຕໍ່" data-en="04 · CONTACT">04 · ຕິດຕໍ່</span>
+            <span class="l3d-num" data-lo="04 · ຕິດຕໍ່ພົວພັນ" data-en="04 · INQUIRIES">04 · ຕິດຕໍ່ພົວພັນ</span>
             <h2>
-              <span data-lo="ມີໂປຣເຈັກໃນໃຈແລ້ວບໍ? " data-en="Have a project in mind? ">ມີໂປຣເຈັກໃນໃຈແລ້ວບໍ? </span><em data-lo="ມາລົມກັນ" data-en="Let's talk">ມາລົມກັນ</em>
+              <span data-lo="ຕ້ອງການຍົກລະດັບພາບລັກແບຣນ? " data-en="Planning a new campaign? ">ຕ້ອງການຍົກລະດັບພາບລັກແບຣນ? </span><em data-lo="ຍິນດີໃຫ້ຄຳປຶກສາ" data-en="Let's collaborate">ຍິນດີໃຫ້ຄຳປຶກສາ</em>
             </h2>
           </div>
           <p
@@ -461,8 +461,8 @@ const SERVICES: ReadonlyArray<{
 
               <div class="l3d-form-grid">
                 <div class="l3d-field">
-                  <label for="landing-contact-name" data-lo="ຊື່ຂອງທ່ານ *" data-en="YOUR NAME *">
-                    ຊື່ຂອງທ່ານ *
+                  <label for="landing-contact-name" data-lo="ຊື່ ແລະ ນາມສະກຸນ / ອົງກອນ *" data-en="FULL NAME OR ORGANIZATION *">
+                    ຊື່ ແລະ ນາມສະກຸນ / ອົງກອນ *
                   </label>
                   <input
                     id="landing-contact-name"
@@ -472,15 +472,15 @@ const SERVICES: ReadonlyArray<{
                     minlength="2"
                     maxlength="100"
                     autocomplete="name"
-                    placeholder="ຊື່-ນາມສະກຸນ ຫຼື ຊື່ບໍລິສັດ"
-                    data-placeholder-lo="ຊື່-ນາມສະກຸນ ຫຼື ຊື່ບໍລິສັດ"
-                    data-placeholder-en="Your name or company"
+                    placeholder="ລະບຸຊື່ທ່ານ ຫຼື ຊື່ບໍລິສັດ / ອົງກອນ"
+                    data-placeholder-lo="ລະບຸຊື່ທ່ານ ຫຼື ຊື່ບໍລິສັດ / ອົງກອນ"
+                    data-placeholder-en="Your name or organization"
                   />
                 </div>
 
                 <div class="l3d-field">
-                  <label for="landing-contact-email" data-lo="ອີເມວຕິດຕໍ່ກັບ *" data-en="EMAIL ADDRESS *">
-                    ອີເມວຕິດຕໍ່ກັບ *
+                  <label for="landing-contact-email" data-lo="ອີເມວສຳລັບຕິດຕໍ່ *" data-en="EMAIL ADDRESS *">
+                    ອີເມວສຳລັບຕິດຕໍ່ *
                   </label>
                   <input
                     id="landing-contact-email"
@@ -489,14 +489,14 @@ const SERVICES: ReadonlyArray<{
                     required
                     maxlength="200"
                     autocomplete="email"
-                    placeholder="you@company.com"
+                    placeholder="name@organization.com"
                   />
                 </div>
               </div>
 
               <div class="l3d-field">
-                <label for="landing-contact-type" data-lo="ປະເພດໂປຣເຈັກ" data-en="PROJECT TYPE">
-                  ປະເພດໂປຣເຈັກ
+                <label for="landing-contact-type" data-lo="ປະເພດບໍລິການທີ່ສົນໃຈ" data-en="SERVICE CATEGORY">
+                  ປະເພດບໍລິການທີ່ສົນໃຈ
                 </label>
                 <select id="landing-contact-type" name="projectType">
                   {PROJECT_TYPES.map((typeKey) => (
@@ -514,10 +514,10 @@ const SERVICES: ReadonlyArray<{
               <div class="l3d-field">
                 <label
                   for="landing-contact-message"
-                  data-lo="ລາຍລະອຽດໂປຣເຈັກ *" 
-                  data-en="PROJECT DETAILS *"
+                  data-lo="ລາຍລະອຽດໂຄງການ *" 
+                  data-en="PROJECT OVERVIEW *"
                 >
-                  ລາຍລະອຽດໂປຣເຈັກ *
+                  ລາຍລະອຽດໂຄງການ *
                 </label>
                 <textarea
                   id="landing-contact-message"
@@ -526,9 +526,9 @@ const SERVICES: ReadonlyArray<{
                   required
                   minlength="10"
                   maxlength="5000"
-                  placeholder="ຕົວຢ່າງ: ຕ້ອງການວິດີໂອໂຄສະນາ 60 ວິນາທີ + ຊຸດໂປສເຕີ..."
-                  data-placeholder-lo="ຕົວຢ່າງ: ຕ້ອງການວິດີໂອໂຄສະນາ 60 ວິນາທີ + ຊຸດໂປສເຕີ..."
-                  data-placeholder-en="Example: Need a 60s launch video + brand poster pack..."
+                  placeholder="ຕົວຢ່າງ: ຕ້ອງການຜະລິດວິດີໂອປະຊາສຳພັນ 60 ວິນາທີ ພ້ອມຊຸດໂປສເຕີສຳລັບແຄມເປນໃໝ່..."
+                  data-placeholder-lo="ຕົວຢ່າງ: ຕ້ອງການຜະລິດວິດີໂອປະຊາສຳພັນ 60 ວິນາທີ ພ້ອມຊຸດໂປສເຕີສຳລັບແຄມເປນໃໝ່..."
+                  data-placeholder-en="Example: 60-second launch film with matching campaign posters and target timeline..."
                 ></textarea>
               </div>
 
@@ -547,10 +547,10 @@ const SERVICES: ReadonlyArray<{
               >
                 <span
                   id="landing-contact-submit-label"
-                  data-lo="ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ ↗"
-                  data-en="Send message ↗"
+                  data-lo="ສົ່ງຂໍ້ມູນຕິດຕໍ່ ↗"
+                  data-en="Send inquiry ↗"
                 >
-                  ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ ↗
+                  ສົ່ງຂໍ້ມູນຕິດຕໍ່ ↗
                 </span>
               </button>
             </form>
@@ -561,13 +561,13 @@ const SERVICES: ReadonlyArray<{
 
     <footer class="l3d-footer" role="contentinfo">
       <span
-        data-lo="© 2026 Vanhnasook Chanthamith · ເມືອງໄຊທານີ, ນະຄອນຫຼວງວຽງຈັນ · "
-        data-en="© 2026 Vanhnasook Chanthamith · Xaythany, Vientiane Capital · "
+        data-lo="© 2026 Vanhnasook Chanthamith · ເມືອງໄຊທານີ, ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ · "
+        data-en="© 2026 Vanhnasook Chanthamith · Xaythany, Vientiane Capital, Laos · "
       >
-        © 2026 Vanhnasook Chanthamith · ເມືອງໄຊທານີ, ນະຄອນຫຼວງວຽງຈັນ · 
+        © 2026 Vanhnasook Chanthamith · ເມືອງໄຊທານີ, ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ · 
       </span>
-      <a href={withBase('/')} data-lo="ເບິ່ງເລື່ອງລາວ 7 ສະໄລ" data-en="Open 7-Slide Story">
-        ເບິ່ງເລື່ອງລາວ 7 ສະໄລ
+      <a href={withBase('/')} data-lo="ເປີດແຟ້ມຜົນງານສະບັບເຕັມ" data-en="Open Full Portfolio">
+        ເປີດແຟ້ມຜົນງານສະບັບເຕັມ
       </a>
     </footer>
   </div>

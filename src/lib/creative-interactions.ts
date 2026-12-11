@@ -256,8 +256,8 @@ export function initCreativeInteractions(getLocale: () => Locale): CreativeInter
     const locale = getLocale();
 
     if (tagEl) {
-      tagEl.dataset.lo = `ກຳລັງຕອບ: ${tagLo}`;
-      tagEl.dataset.en = `ANSWERING: ${tagEn}`;
+      tagEl.dataset.lo = `ຫົວຂໍ້: ${tagLo}`;
+      tagEl.dataset.en = `TOPIC: ${tagEn}`;
       tagEl.textContent = locale === 'lo' ? tagEl.dataset.lo : tagEl.dataset.en;
     }
     if (bubbleEl && (qLo || qEn)) {
@@ -281,8 +281,8 @@ export function initCreativeInteractions(getLocale: () => Locale): CreativeInter
     pulseElement(stampCard);
 
     if (bubbleEl) {
-      bubbleEl.dataset.lo = '“ໄດ້ຮັບຂໍ້ຄວາມຂອງທ່ານແລ້ວ! ຂອບໃຈຫຼາຍໆ, ຈະຕິດຕໍ່ກັບໄວໆນີ້!”';
-      bubbleEl.dataset.en = '“Got your brief! Thank you — I’ll reply personally very soon!”';
+      bubbleEl.dataset.lo = '“ຂອບໃຈສຳລັບຂໍ້ມູນໂຄງການ — ຂ້າພະເຈົ້າຈະກວດສອບ ແລະ ຕິດຕໍ່ກັບໂດຍໄວ.”';
+      bubbleEl.dataset.en = '“Thank you for sharing your project details — I will review and respond shortly.”';
       bubbleEl.textContent = getLocale() === 'lo' ? bubbleEl.dataset.lo : bubbleEl.dataset.en;
     }
   };

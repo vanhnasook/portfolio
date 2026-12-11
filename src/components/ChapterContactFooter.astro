@@ -207,10 +207,10 @@ const { chapter, clients, certificates } = Astro.props;
           <p
             id="contact-portrait-bubble"
             class="text-xs sm:text-sm font-semibold text-espresso m-0 leading-relaxed"
-            data-lo="“ສົ່ງໄອເດຍ ຫຼື ໂຈດສັ້ນໆມາເລີຍ — ຂ້ອຍອ່ານ ແລະ ຕອບກັບດ້ວຍຕົວເອງທຸກຂໍ້ຄວາມ!”"
-            data-en="“Send me your idea or brief — I personally read and reply to every message!”"
+            data-lo="“ກະລຸນາສົ່ງລາຍລະອຽດໂຄງການ ຫຼື ແນວຄວາມຄິດຂອງທ່ານ — ຂ້າພະເຈົ້າຍິນດີອ່ານ ແລະ ຕອບກັບດ້ວຍຕົນເອງທຸກຂໍ້ຄວາມ.”"
+            data-en="“Share your project overview or brief — I personally review and respond to every inquiry.”"
           >
-            “ສົ່ງໄອເດຍ ຫຼື ໂຈດສັ້ນໆມາເລີຍ — ຂ້ອຍອ່ານ ແລະ ຕອບກັບດ້ວຍຕົວເອງທຸກຂໍ້ຄວາມ!”
+            “ກະລຸນາສົ່ງລາຍລະອຽດໂຄງການ ຫຼື ແນວຄວາມຄິດຂອງທ່ານ — ຂ້າພະເຈົ້າຍິນດີອ່ານ ແລະ ຕອບກັບດ້ວຍຕົນເອງທຸກຂໍ້ຄວາມ.”
           </p>
         </div>
       </div>
@@ -287,7 +287,7 @@ const { chapter, clients, certificates } = Astro.props;
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
             <label for="contact-name" class="block text-xs font-mono font-bold uppercase tracking-wider text-espresso">
-              <span data-lo="ຊື່ຂອງທ່ານ *" data-en="YOUR NAME *">ຊື່ຂອງທ່ານ *</span>
+              <span data-lo="ຊື່ ແລະ ນາມສະກຸນ / ອົງກອນ *" data-en="FULL NAME OR ORGANIZATION *">ຊື່ ແລະ ນາມສະກຸນ / ອົງກອນ *</span>
             </label>
             <input
               id="contact-name"
@@ -297,16 +297,16 @@ const { chapter, clients, certificates } = Astro.props;
               minlength="2"
               maxlength="100"
               autocomplete="name"
-              placeholder="ຊື່-ນາມສະກຸນ ຫຼື ຊື່ບໍລິສັດ"
-              data-placeholder-lo="ຊື່-ນາມສະກຸນ ຫຼື ຊື່ບໍລິສັດ"
-              data-placeholder-en="Your name or company"
+              placeholder="ລະບຸຊື່ທ່ານ ຫຼື ຊື່ບໍລິສັດ / ອົງກອນ"
+              data-placeholder-lo="ລະບຸຊື່ທ່ານ ຫຼື ຊື່ບໍລິສັດ / ອົງກອນ"
+              data-placeholder-en="Your name or organization"
               class="w-full rounded-xl border border-vermilion bg-cream px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 focus:border-espresso focus:ring-2 focus:ring-marigold"
             />
           </div>
 
           <div class="space-y-1.5">
             <label for="contact-email" class="block text-xs font-mono font-bold uppercase tracking-wider text-espresso">
-              <span data-lo="ອີເມວຕິດຕໍ່ກັບ *" data-en="EMAIL ADDRESS *">ອີເມວຕິດຕໍ່ກັບ *</span>
+              <span data-lo="ອີເມວສຳລັບຕິດຕໍ່ *" data-en="EMAIL ADDRESS *">ອີເມວສຳລັບຕິດຕໍ່ *</span>
             </label>
             <input
               id="contact-email"
@@ -315,7 +315,7 @@ const { chapter, clients, certificates } = Astro.props;
               required
               maxlength="200"
               autocomplete="email"
-              placeholder="you@company.com"
+              placeholder="name@organization.com"
               class="w-full rounded-xl border border-vermilion bg-cream px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 focus:border-espresso focus:ring-2 focus:ring-marigold"
             />
           </div>
@@ -323,7 +323,7 @@ const { chapter, clients, certificates } = Astro.props;
 
         <div class="space-y-1.5">
           <label for="contact-type" class="block text-xs font-mono font-bold uppercase tracking-wider text-espresso">
-            <span data-lo="ປະເພດໂປຣເຈັກ" data-en="PROJECT TYPE">ປະເພດໂປຣເຈັກ</span>
+            <span data-lo="ປະເພດບໍລິການທີ່ສົນໃຈ" data-en="SERVICE CATEGORY">ປະເພດບໍລິການທີ່ສົນໃຈ</span>
           </label>
           <select
             id="contact-type"
@@ -377,8 +377,8 @@ const { chapter, clients, certificates } = Astro.props;
             type="submit"
             class="pill-cta px-7 py-3.5 text-sm sm:text-base w-full sm:w-auto disabled:opacity-60 disabled:cursor-wait"
           >
-            <span id="contact-submit-label" data-lo="ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ ↗" data-en="Send message ↗">
-              ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ ↗
+            <span id="contact-submit-label" data-lo="ສົ່ງຂໍ້ມູນຕິດຕໍ່ ↗" data-en="Send inquiry ↗">
+              ສົ່ງຂໍ້ມູນຕິດຕໍ່ ↗
             </span>
           </button>
 
@@ -398,15 +398,15 @@ const { chapter, clients, certificates } = Astro.props;
   <footer class="relative bg-cream halftone-paper pt-10 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden" role="contentinfo">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-vermilion/40 pb-6">
       <div>
-        <p class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion-ink m-0" data-lo="ຈົບສະໄລ 07 / 07 — ຂອບໃຈທີ່ຊົມຈົນຈົບ" data-en="END OF SLIDE 07 / 07 — THANKS FOR SCROLLING">
-          ຈົບສະໄລ 07 / 07 — ຂອບໃຈທີ່ຊົມຈົນຈົບ
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion-ink m-0" data-lo="ສິ້ນສຸດບົດທີ 07 / 07 — ຂໍຂອບໃຈທີ່ຮັບຊົມ" data-en="END OF CHAPTER 07 / 07 — THANK YOU FOR VISITING">
+          ສິ້ນສຸດບົດທີ 07 / 07 — ຂໍຂອບໃຈທີ່ຮັບຊົມ
         </p>
         <p class="font-display text-lg font-extrabold text-espresso m-0 mt-0.5">{SITE.fullName}</p>
       </div>
 
       <a href="#hero" class="pill-cta px-6 py-3 text-xs sm:text-sm">
-        <span data-lo="ກັບໄປເລີ່ມສະໄລ 01 ↑" data-en="Replay from Slide 01 ↑">
-          ກັບໄປເລີ່ມສະໄລ 01 ↑
+        <span data-lo="ກັບຄືນສູ່ໜ້າທຳອິດ ↑" data-en="Return to top ↑">
+          ກັບຄືນສູ່ໜ້າທຳອິດ ↑
         </span>
       </a>
     </div>
@@ -415,10 +415,10 @@ const { chapter, clients, certificates } = Astro.props;
     <div class="relative pt-10 sm:pt-14 pb-2 flex flex-col items-center justify-end">
       <span
         class="sticker-badge sticker-yellow text-xs mb-3 -rotate-2 z-20"
-        data-lo="★ ພົບກັນໃນໂປຣເຈັກໜ້າ!"
-        data-en="★ SEE YOU ON THE NEXT LAUNCH!"
+        data-lo="★ ຍິນດີຮ່ວມງານໃນໂຄງການຕໍ່ໄປ"
+        data-en="★ READY FOR YOUR NEXT LAUNCH"
       >
-        ★ ພົບກັນໃນໂປຣເຈັກໜ້າ!
+        ★ ຍິນດີຮ່ວມງານໃນໂຄງການຕໍ່ໄປ
       </span>
 
       <figure id="footer-loop-portrait" class="relative z-20 m-0 w-36 sm:w-44 lg:w-52 -mb-8 sm:-mb-12 will-change-transform">

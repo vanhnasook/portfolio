@@ -110,8 +110,8 @@ export const server = {
           ok: true,
           mode: 'live' as const,
           recipient,
-          messageEn: 'Thank you! Your message has been sent. I usually reply within 2 working days.',
-          messageLo: 'ຂອບໃຈ! ສົ່ງຂໍ້ຄວາມຂອງທ່ານສຳເລັດແລ້ວ. ປົກກະຕິຂ້ອຍຈະຕອບກັບພາຍໃນ 2 ວັນເຮັດວຽກ.',
+          messageEn: 'Thank you for reaching out. Your inquiry has been received, and I will respond within 1–2 business days.',
+          messageLo: 'ຂອບໃຈສຳລັບການຕິດຕໍ່. ໄດ້ຮັບຂໍ້ມູນໂຄງການຂອງທ່ານຮຽບຮ້ອຍແລ້ວ ແລະ ຈະຕິດຕໍ່ກັບພາຍໃນ 1–2 ວັນເຮັດວຽກ.',
         };
       } catch (error) {
         if (error instanceof ActionError) {

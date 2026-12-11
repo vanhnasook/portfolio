@@ -64,7 +64,7 @@
       { "lo": "ໂປສເຕີ & ແຄມເປນປະກັນໄພ", "en": "Campaign posters" },
       { "lo": "ບັນຈຸພັນ & ສະຫຼາກສິນຄ້າ", "en": "Packaging & labels" },
       { "lo": "ສິ່ງພິມ CMYK ພ້ອມພິມ", "en": "Print collateral" },
-      { "lo": "ກຣາຟິກໃນແອັບ & ໂຊຊຽວ", "en": "In-app & social kits" }
+      { "lo": "ກຣາຟິກໃນແອັບ ແລະ ສື່ອອນລາຍ", "en": "In-app & social kits" }
     ],
     "tools": [
       { "name": "Canva", "score": 96 },
@@ -76,9 +76,9 @@
     "id": "motion-3d-ai",
     "number": "04",
     "title": { "lo": "Motion Graphics, 3D & AI Workflow", "en": "Motion Graphics, 3D & AI Workflow" },
-    "tagline": { "lo": "ໂມຊັນຣີລ, ບູດ 3D & ລະບົບ AI", "en": "Kinetic reels, exhibition booths & fast pipelines" },
+    "tagline": { "lo": "ວິດີໂອໂມຊັນກຣາຟິກ, ບູດ 3D & ລະບົບ AI", "en": "Kinetic reels, exhibition booths & fast pipelines" },
     "description": {
-      "lo": "ໂມຊັນກຣາຟິກອະທິບາຍຄວາມຮູ້, ຄຳບັນຍາຍພາສາລາວແບບເຄື່ອນໄຫວ, ມາສຄອດ/ບູດ 3D ແລະ ການນຳໃຊ້ AI ຊ່ວຍເລັ່ງຂະບວນການຜະລິດໃຫ້ທີມງານ.",
+      "lo": "ວິດີໂອໂມຊັນກຣາຟິກໃຫ້ຄວາມຮູ້, ຄຳບັນຍາຍພາສາລາວແບບເຄື່ອນໄຫວ, ມາສຄອດ/ບູດ 3D ແລະ ການນຳໃຊ້ AI ຊ່ວຍເພີ່ມປະສິດທິພາບຂະບວນການຜະລິດໃຫ້ທີມງານ.",
       "en": "Educational 3D motion reels, kinetic Lao captions, mascots & exhibition booths, plus practical AI image workflows certified by Google for Education."
     },
     "level": 4,

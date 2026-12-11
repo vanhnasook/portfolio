@@ -67,7 +67,7 @@
     "organization": { "lo": "ຫຼັກການຕັດຕໍ່", "en": "Editing Craft" },
     "title": { "lo": "ເໝາະກັບແຕ່ລະຊ່ອງທາງ", "en": "Cut for the platform" },
     "description": {
-      "lo": "ລາຍການໂທລະທັດ 30 ວິນາທີ, ຣີລແນວຕັ້ງ ແລະ ວິດີໂອເປີດຕົວແອັບ 60 ວິນາທີ ລ້ວນມີຈັງຫວະຫາຍໃຈຕ່າງກັນ. ຂ້ອຍຕັດຕໍ່ໃຫ້ກົງກັບໜ້າຈໍທີ່ຜູ້ຊົມເບິ່ງຈິງ.",
+      "lo": "ລາຍການໂທລະທັດ 30 ວິນາທີ, ວິດີໂອແນວຕັ້ງ ແລະ ວິດີໂອເປີດຕົວແອັບ 60 ວິນາທີ ລ້ວນມີຈັງຫວະການເລົ່າເລື່ອງທີ່ແຕກຕ່າງກັນ. ຈຶ່ງຕ້ອງຕັດຕໍ່ໃຫ້ເໝາະສົມກັບແຕ່ລະຊ່ອງທາງຮັບຊົມ.",
       "en": "A 30-second TV segment, a vertical reel, and a 60-second app promo all breathe differently. I cut for where it will actually be watched."
     }
   },
@@ -91,7 +91,7 @@
     "organization": { "lo": "ຫຼັກການ AI", "en": "Taste First" },
     "title": { "lo": "AI ແມ່ນເຄື່ອງມື, ບໍ່ແມ່ນສະໄຕລ໌", "en": "AI as a tool, not a style" },
     "description": {
-      "lo": "ຂ້ອຍໃຊ້ AI ຊ່ວຍຄິດແນວທາງ ແລະ ຫຼຸດວຽກຊ້ຳຊ້ອນທຸກມື້ — ແຕ່ການຄັດເລືອກ, ລົດນິຍົມ ແລະ ຄຸນນະພາບສຸດທ້າຍແມ່ນສາຍຕາຂອງຄົນສະເໝີ.",
+      "lo": "ນຳໃຊ້ AI ເປັນເຄື່ອງມືຊ່ວຍວາງແນວຄິດ ແລະ ຫຼຸດຂັ້ນຕອນທີ່ຊ້ຳຊ້ອນ — ແຕ່ການຄັດເລືອກ, ລົດນິຍົມ ແລະ ຄຸນນະພາບສຸດທ້າຍຍັງຜ່ານການກວດສອບດ້ວຍສາຍຕານັກອອກແບບສະເໝີ.",
       "en": "I use AI daily for ideation, batching, and asset generation — but the final call is always taste. The tool is fast; the eye is mine."
     }
   },
@@ -103,7 +103,7 @@
     "organization": { "lo": "ທີມຈັດງານ THE MOVE", "en": "THE MOVE Organizing Team" },
     "title": { "lo": "ວິດີໂອ & ໂປສເຕີ ໃນອາທິດດຽວ", "en": "Recap film & posters in one week" },
     "description": {
-      "lo": "“Vanhnasook ຈັດວາງງານອອກແບບໄດ້ດີ ແລະ ເຮັດວຽກໄດ້ຢ່າງຮອບຄອບ ເຖິງແມ່ນຈະມີເວລາຈຳກັດ. ລາວຕັດຕໍ່ວິດີໂອບັນຍາກາດງານ ແລະ ອອກແບບໂປສເຕີໃຫ້ພວກເຮົາພາຍໃນອາທິດດຽວ ໂດຍທັງສອງຜົນງານເຂົ້າກັນໄດ້ດີ.”",
+      "lo": "“ທ່ານ Vanhnasook ຈັດວາງອົງປະກອບການອອກແບບໄດ້ດີ ແລະ ປະຕິບັດວຽກຢ່າງຮອບຄອບ ເຖິງແມ່ນຈະຢູ່ພາຍໃຕ້ໄລຍະເວລາຈຳກັດ. ເພິ່ນໄດ້ຕັດຕໍ່ວິດີໂອບັນຍາກາດງານ ແລະ ອອກແບບໂປສເຕີໃຫ້ພວກເຮົາພາຍໃນອາທິດດຽວ ໂດຍທັງສອງຜົນງານມີຄວາມສອດຄ່ອງກັນເປັນຢ່າງດີ.”",
       "en": "“Vanhnasook has a sharp eye for layout and a calm hand under deadline. He cut our event recap and designed the posters in the same week — both felt like they belonged together.”"
     }
   },
@@ -115,7 +115,7 @@
     "organization": { "lo": "Wayha Sokxay Technology", "en": "Wayha Sokxay Technology" },
     "title": { "lo": "12+ ແຄມເປນ & ປະຢັດເວລາດ້ວຍ AI", "en": "12+ launches shipped fast" },
     "description": {
-      "lo": "“ພວກເຮົາຮ່ວມເຮັດສື່ໂຄສະນາອອນລາຍກັບ Vanhnasook ຢູ່ Wayha Sokxay ມາຫຼາຍກວ່າ 12 ໂຄງການແລ້ວ. ລາວເຮັດວຽກໄວ ແລະ ໄວ້ໃຈໄດ້. ການນຳ AI ມາໃຊ້ຍັງຊ່ວຍໃຫ້ທີມປະຢັດເວລາໄດ້ຫຼາຍມື້ໃນແຕ່ລະງານເປີດຕົວ.”",
+      "lo": "“ພວກເຮົາໄດ້ຮ່ວມພັດທະນາສື່ໂຄສະນາອອນລາຍກັບທ່ານ Vanhnasook ຢູ່ Wayha Sokxay ມາຫຼາຍກວ່າ 12 ໂຄງການແລ້ວ. ເພິ່ນເຮັດວຽກໄດ້ວ່ອງໄວ ແລະ ໄວ້ວາງໃຈໄດ້. ການນຳໃຊ້ AI Workflow ຍັງຊ່ວຍໃຫ້ທີມງານປະຢັດເວລາໄດ້ຫຼາຍວັນໃນແຕ່ລະການເປີດຕົວສິນຄ້າ.”",
       "en": "“We've shipped over a dozen social campaigns with Vanhnasook at Wayha Sokxay. He's fast, he's reliable, and his AI workflow saves us days per launch.”"
     }
   },
@@ -127,7 +127,7 @@
     "organization": { "lo": "ເຄື່ອງປະດັບ Qdiamond", "en": "Qdiamond Jewelry" },
     "title": { "lo": "ແບຣນທີ່ຂະຫຍາຍຕໍ່ໄດ້ເອງ", "en": "An identity built to scale" },
     "description": {
-      "lo": "“ຮູບແບບແບຣນ Qdiamond ທີ່ລາວອອກແບບໃຫ້ ຍັງນຳມາໃຊ້ໄດ້ດີ ເຖິງວ່າພວກເຮົາຈະເພີ່ມສິນຄ້າໃໝ່ອີກສອງກຸ່ມແລ້ວ. ຮູບແບບລຽບງ່າຍ ເບິ່ງມີລະດັບ ແລະ ທີມງານນ້ອຍໆ ຂອງພວກເຮົາກໍນຳໄປໃຊ້ຕໍ່ໄດ້ເອງ.”",
+      "lo": "“ອັດຕະລັກແບຣນ Qdiamond ທີ່ທ່ານ Vanhnasook ອອກແບບໃຫ້ ຍັງສາມາດນຳມາໃຊ້ໄດ້ຢ່າງລົງຕົວ ເຖິງແມ່ນວ່າພວກເຮົາຈະຂະຫຍາຍສິນຄ້າໃໝ່ອີກສອງກຸ່ມແລ້ວ. ຮູບແບບມີຄວາມທັນສະໄໝ, ໜ້າເຊື່ອຖື ແລະ ທີມງານຂອງພວກເຮົາສາມາດນຳໄປຂະຫຍາຍຕໍ່ໄດ້ສະດວກ.”",
       "en": "“The Qdiamond identity he built still feels right two product lines later. Clean, premium, and easy for our small team to extend without him.”"
     }
   }

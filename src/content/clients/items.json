@@ -6,7 +6,7 @@
   { "id": "qdiamond", "name": { "lo": "Qdiamond Jewelry", "en": "Qdiamond Jewelry" }, "sector": { "lo": "ເຄື່ອງປະດັບ", "en": "Jewelry" }, "featured": true },
   { "id": "taycraft", "name": { "lo": "TayCraft", "en": "TayCraft" }, "sector": { "lo": "ສ້າງສັນ & ແບຣນ", "en": "Craft & Brand" }, "featured": true },
   { "id": "khaopiak", "name": { "lo": "ເຂົ້າປຽກຫຼັງວັດ", "en": "Khao Piak Lang Wat" }, "sector": { "lo": "ອາຫານ & ແບຣນ", "en": "Food & Heritage" }, "featured": true },
-  { "id": "wayha", "name": { "lo": "Wayha Sokxay", "en": "Wayha Sokxay Technology" }, "sector": { "lo": "ເທັກໂນໂລຊີ", "en": "Technology" }, "featured": true },
+  { "id": "wayha", "name": { "lo": "Wayha Sokxay", "en": "Wayha Sokxay Technology" }, "sector": { "lo": "ເຕັກໂນໂລຊີ", "en": "Technology" }, "featured": true },
   { "id": "themove", "name": { "lo": "THE MOVE", "en": "THE MOVE" }, "sector": { "lo": "ອີເວັນ & ແຄມເປນ", "en": "Events" }, "featured": true },
   { "id": "vbody", "name": { "lo": "VBody", "en": "VBody" }, "sector": { "lo": "ຄວາມງາມ", "en": "Beauty" }, "featured": true },
   { "id": "lap", "name": { "lo": "LAP (Lao Asia Pacific)", "en": "LAP (Lao Asia Pacific)" }, "sector": { "lo": "ເວັບແອັບ", "en": "Digital App" }, "featured": true },

@@ -13,11 +13,11 @@ export const PROJECT_TYPES = [
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 
 export const PROJECT_TYPE_LABELS: Record<ProjectType, { lo: string; en: string }> = {
-  'video-editing': { lo: 'ຕັດຕໍ່ວິດີໂອ & ໂມຊັນ', en: 'Video Editing & Motion' },
-  'graphic-design': { lo: 'ອອກແບບກຣາຟິກ & ບັນຈຸພັນ', en: 'Graphic Design & Packaging' },
-  'brand-identity': { lo: 'ອອກແບບໂລໂກ້ & ເອກະລັກແບຣນ', en: 'Brand Identity & Logo' },
-  'ai-workflow': { lo: 'ນຳໃຊ້ AI ໃນງານອອກແບບ', en: 'AI & Creative Workflow' },
-  other: { lo: 'ສອບຖາມທົ່ວໄປ / ອື່ນໆ', en: 'General Creative Inquiry' },
+  'video-editing': { lo: 'ຕັດຕໍ່ວິດີໂອ ແລະ ໂມຊັນກຣາຟິກ', en: 'Video Editing & Motion Graphics' },
+  'graphic-design': { lo: 'ອອກແບບສື່ສິ່ງພິມ, ບັນຈຸພັນ ແລະ ບູດ 3D', en: 'Print, Packaging & 3D Exhibition' },
+  'brand-identity': { lo: 'ອອກແບບໂລໂກ້ ແລະ ອັດຕະລັກແບຣນ', en: 'Brand Identity & Logo System' },
+  'ai-workflow': { lo: 'ວາງລະບົບ AI ສຳລັບວຽກອອກແບບ', en: 'AI Creative Workflow & Training' },
+  other: { lo: 'ປຶກສາໂຄງການທົ່ວໄປ / ອື່ນໆ', en: 'General Project Consultation' },
 };
 
 export const contactPayloadSchema = z.object({

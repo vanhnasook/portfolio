@@ -46,8 +46,8 @@ export function initContactForm(
   const submitLabel = document.getElementById(ids.submitLabelId);
   if (!form || !statusEl || !submitBtn || !submitLabel) return;
 
-  const idleLabelLo = submitLabel.dataset.lo ?? 'ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ ↗';
-  const idleLabelEn = submitLabel.dataset.en ?? 'Send message ↗';
+  const idleLabelLo = submitLabel.dataset.lo ?? 'ສົ່ງຂໍ້ມູນຕິດຕໍ່ ↗';
+  const idleLabelEn = submitLabel.dataset.en ?? 'Send inquiry ↗';
 
   const setStatus = (tone: 'success' | 'error', text: string) => {
     statusEl.hidden = false;
@@ -73,8 +73,8 @@ export function initContactForm(
       setStatus(
         'error',
         locale === 'lo'
-          ? 'ກະລຸນາປ້ອນຊື່ຂອງທ່ານຢ່າງໜ້ອຍ 2 ຕົວອັກສອນ.'
-          : 'Please enter your name (at least 2 characters).'
+          ? 'ກະລຸນາລະບຸຊື່ ຫຼື ຊື່ອົງກອນຢ່າງໜ້ອຍ 2 ຕົວອັກສອນ.'
+          : 'Please enter your name or organization (at least 2 characters).'
       );
       document.getElementById(ids.nameInputId)?.focus();
       return;
@@ -84,7 +84,7 @@ export function initContactForm(
       setStatus(
         'error',
         locale === 'lo'
-          ? 'ກະລຸນາປ້ອນອີເມວທີ່ຖືກຕ້ອງ.'
+          ? 'ກະລຸນາລະບຸທີ່ຢູ່ອີເມວໃຫ້ຖືກຕ້ອງ.'
           : 'Please enter a valid email address.'
       );
       document.getElementById(ids.emailInputId)?.focus();
@@ -95,7 +95,7 @@ export function initContactForm(
       setStatus(
         'error',
         locale === 'lo'
-          ? 'ກະລຸນາຂຽນລາຍລະອຽດໂປຣເຈັກຢ່າງໜ້ອຍ 10 ຕົວອັກສອນ.'
+          ? 'ກະລຸນາລະບຸລາຍລະອຽດໂຄງການຢ່າງໜ້ອຍ 10 ຕົວອັກສອນ.'
           : 'Please share at least 10 characters about your project.'
       );
       document.getElementById(ids.messageInputId)?.focus();
@@ -120,8 +120,8 @@ export function initContactForm(
       setStatus(
         'success',
         locale === 'lo'
-          ? 'ກຳລັງເປີດ WhatsApp ພ້ອມຂໍ້ຄວາມໂປຣເຈັກຂອງທ່ານ — ຫຼື ສົ່ງອີເມວຫາ vanhnasook@gmail.com ໂດຍກົງ!'
-          : 'Opening WhatsApp with your project brief — or email vanhnasook@gmail.com directly!'
+          ? 'ກຳລັງເປີດ WhatsApp ພ້ອມລາຍລະອຽດໂຄງການຂອງທ່ານ — ຫຼື ສາມາດສົ່ງອີເມວໂດຍກົງຫາ vanhnasook@gmail.com'
+          : 'Opening WhatsApp with your project inquiry — or email vanhnasook@gmail.com directly.'
       );
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       form.reset();
@@ -130,7 +130,7 @@ export function initContactForm(
     }
 
     submitBtn.disabled = true;
-    submitLabel.textContent = locale === 'lo' ? 'ກຳລັງສົ່ງຂໍ້ຄວາມ…' : 'Sending message…';
+    submitLabel.textContent = locale === 'lo' ? 'ກຳລັງສົ່ງຂໍ້ມູນ…' : 'Sending inquiry…';
     statusEl.hidden = true;
 
     try {
