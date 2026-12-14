@@ -77,7 +77,10 @@ const certificates = certificatesRaw.map((entry) => entry.data);
   <StickyNav />
 
   <main id="main-content" class="editorial-frame">
-    <ChapterHero chapter={heroChapter} />
+    <ChapterHero
+      chapter={heroChapter}
+      previews={artworks.filter((item) => item.featured).slice(0, 3)}
+    />
 
     <ChapterStory chapter={storyChapter} career={career} principles={principles} />
 

@@ -190,6 +190,15 @@ export function bootStoryPortfolio(): void {
     renderArtworkGrid(true);
   });
 
+  // Keep cover previews independent of the gallery's current filter and page.
+  const highlights = artworkEntries.filter((entry) => entry.featured).map((entry) => entry.lightbox);
+  document.querySelectorAll<HTMLButtonElement>('[data-cover-art]').forEach((button) => {
+    const index = highlights.findIndex((item) => item.id === button.dataset.coverArt);
+    if (index >= 0) {
+      button.addEventListener('click', () => modal.openImageList(highlights, index, button));
+    }
+  });
+
   artworkEntries.forEach((entry) => {
     entry.el.addEventListener('click', () => {
       const list = activeMatches.map((m) => m.lightbox);
