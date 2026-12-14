@@ -38,7 +38,7 @@ import PortraitPicture from './PortraitPicture.astro';
 
     <!-- Desktop Direct Jump Navigation -->
     <nav
-      class="hidden md:flex items-center gap-1"
+      class="hidden lg:flex items-center gap-1"
       aria-label="Primary navigation"
       data-aria-lo="ເມນູນຳທາງຫຼັກ"
       data-aria-en="Primary navigation"
@@ -108,7 +108,7 @@ import PortraitPicture from './PortraitPicture.astro';
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="md:hidden inline-flex shrink-0 items-center justify-center h-11 w-11 rounded-full border border-vermilion bg-cream text-espresso hover:bg-cream-soft cursor-pointer"
+        class="lg:hidden inline-flex shrink-0 items-center justify-center h-11 w-11 rounded-full border border-vermilion bg-cream text-espresso hover:bg-cream-soft cursor-pointer"
         aria-controls="mobile-nav-drawer"
         aria-expanded="false"
         aria-label="ເປີດເມນູ"
@@ -136,7 +136,7 @@ import PortraitPicture from './PortraitPicture.astro';
   <div
     id="mobile-nav-drawer"
     hidden
-    class="md:hidden bg-cream hairline-t px-4 py-5 space-y-3 shadow-lg"
+    class="lg:hidden bg-cream hairline-t px-4 py-5 space-y-3 shadow-lg"
   >
     <div class="grid grid-cols-2 gap-2">
       {SITE.navItems.map((item) => (
