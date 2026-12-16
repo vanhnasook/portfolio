@@ -57,7 +57,7 @@
     },
     "stickers": [
       { "text": { "lo": "6 ປີ Broadcast", "en": "6 YRS BROADCAST" }, "tone": "yellow", "tilt": -4 },
-      { "text": { "lo": "44 Artworks", "en": "44 ARTWORKS" }, "tone": "orange", "tilt": 3 },
+      { "text": { "lo": "48 Artworks", "en": "48 ARTWORKS" }, "tone": "orange", "tilt": 3 },
       { "text": { "lo": "ລາວ · ໄທ · ອັງກິດ", "en": "LAO · THAI · EN" }, "tone": "cream", "tilt": -2 }
     ],
     "highlights": [
@@ -92,8 +92,8 @@
     "label": { "lo": "ຜົນງານຈິງ", "en": "Selected Works" },
     "eyebrow": { "lo": "ບົດທີ 04 · SELECTED WORKS & REELS", "en": "CHAPTER 04 · SELECTED WORKS & REELS" },
     "heading": {
-      "lo": "44 ຜົນງານອອກແບບ ແລະ 12 ຜົນງານວິດີໂອ — ສາມາດຄລິກຮັບຊົມໄດ້ທັນທີ.",
-      "en": "44 commissioned artworks & 12 films — click any piece to inspect or play."
+      "lo": "48 ຜົນງານອອກແບບ ແລະ 12 ຜົນງານວິດີໂອ — ສາມາດຄລິກຮັບຊົມໄດ້ທັນທີ.",
+      "en": "48 commissioned artworks & 12 films — click any piece to inspect or play."
     },
     "body": {
       "lo": "ເລືອກກັ່ນຕອງຕາມໝວດໝູ່ ຕັ້ງແຕ່ສື່ໂຄສະນາປະກັນໄພ, ແບຣນອົງກອນ, ສື່ສິນຄ້າ, ບູດ 3D ໄປຈົນເຖິງວິດີໂອໂມຊັນຣີລ MP4 ທີ່ຮັບຊົມໄດ້ໃນໜ້ານີ້ທັນທີ ໂດຍບໍ່ເສຍຕຳແໜ່ງການເລື່ອນ.",

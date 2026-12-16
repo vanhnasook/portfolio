@@ -11,17 +11,17 @@ import {
 
 const artworks = artworksData as FilterableArtwork[];
 
-describe('portfolio-filter with real 44-artwork dataset', () => {
-  it('verifies all 44 real artworks are loaded and counted consistently', () => {
+describe('portfolio-filter with real 48-artwork dataset', () => {
+  it('verifies all 48 real artworks are loaded and counted consistently', () => {
     const counts = countArtworkCategories(artworks);
-    expect(counts.all).toBe(44);
-    expect(counts.featured).toBe(10);
-    expect(counts.insurance + counts.corporate + counts.product + counts.spatial).toBe(44);
+    expect(counts.all).toBe(48);
+    expect(counts.featured).toBe(14);
+    expect(counts.insurance + counts.corporate + counts.product + counts.spatial).toBe(48);
   });
 
   it('filters featured highlights and individual categories accurately', () => {
     const featured = filterArtworks(artworks, 'featured');
-    expect(featured.length).toBe(10);
+    expect(featured.length).toBe(14);
     expect(featured.every((item) => item.featured)).toBe(true);
 
     const spatial = filterArtworks(artworks, 'spatial');
@@ -29,7 +29,7 @@ describe('portfolio-filter with real 44-artwork dataset', () => {
     expect(spatial.every((item) => item.category === 'spatial')).toBe(true);
 
     const all = filterArtworks(artworks, 'all');
-    expect(all.length).toBe(44);
+    expect(all.length).toBe(48);
   });
 
   it('validates allowed filter keys strictly', () => {
@@ -43,15 +43,15 @@ describe('portfolio-filter with real 44-artwork dataset', () => {
   it('paginates cleanly and clamps out-of-range page numbers', () => {
     const p1 = paginateItems(artworks, 1, 9);
     expect(p1.slice.length).toBe(9);
-    expect(p1.totalPages).toBe(5);
+    expect(p1.totalPages).toBe(6);
     expect(p1.startIndex).toBe(1);
     expect(p1.endIndex).toBe(9);
 
     const pLast = paginateItems(artworks, 99, 9);
-    expect(pLast.page).toBe(5);
-    expect(pLast.slice.length).toBe(8);
-    expect(pLast.startIndex).toBe(37);
-    expect(pLast.endIndex).toBe(44);
+    expect(pLast.page).toBe(6);
+    expect(pLast.slice.length).toBe(3);
+    expect(pLast.startIndex).toBe(46);
+    expect(pLast.endIndex).toBe(48);
 
     const empty = paginateItems([], 1, 9);
     expect(empty.totalPages).toBe(1);

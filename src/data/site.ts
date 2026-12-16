@@ -102,10 +102,10 @@ export const STORY_SLIDE_META: readonly SlideMeta[] = [
     id: 'works',
     number: '04',
     code: 'SLIDE 04',
-    label: { lo: 'ຫໍສະແດງ 44 ຜົນງານ', en: '44 Curated Works' },
+    label: { lo: 'ຫໍສະແດງ 48 ຜົນງານ', en: '48 Curated Works' },
     quip: {
-      lo: 'ລວບລວມ 44 ຜົນງານຕົວຈິງຈາກລູກຄ້າ — ສາມາດກັ່ນຕອງຕາມໝວດ ຫຼື ຄລິກເພື່ອຂະຫຍາຍ.',
-      en: '44 commissioned client artworks — filter by category or click any piece to inspect.',
+      lo: 'ລວບລວມ 48 ຜົນງານຕົວຈິງຈາກລູກຄ້າ — ສາມາດກັ່ນຕອງຕາມໝວດ ຫຼື ຄລິກເພື່ອຂະຫຍາຍ.',
+      en: '48 commissioned client artworks — filter by category or click any piece to inspect.',
     },
     portraitVariant: 'halftone',
     theme: 'cream',
@@ -150,8 +150,8 @@ export const STORY_SLIDE_META: readonly SlideMeta[] = [
 
 export const FILTER_DIRECTOR_QUIPS: Record<string, BilingualText> = {
   featured: {
-    lo: '“ຜົນງານຄັດສັນ 10 ລາຍການເດັ່ນ — ຄອບຄຸມທັງວຽກປະກັນໄພ, ອັດຕະລັກແບຣນ ແລະ ງານ 3D.”',
-    en: '“Ten signature commissions spanning insurance campaigns, brand identity, and 3D space.”',
+    lo: '“ຜົນງານຄັດສັນ 14 ລາຍການເດັ່ນ — ຄອບຄຸມທັງວຽກປະກັນໄພ, ອັດຕະລັກແບຣນ ແລະ ງານ 3D.”',
+    en: '“Fourteen signature commissions spanning insurance campaigns, brand identity, and 3D space.”',
   },
   insurance: {
     lo: '“ສື່ປະກັນໄພຕ້ອງສື່ສານຂໍ້ມູນທີ່ຊັບຊ້ອນໃຫ້ເຂົ້າໃຈງ່າຍ ແລະ ໜ້າເຊື່ອຖືພາຍໃນ 3 ວິນາທີ.”',
@@ -170,8 +170,8 @@ export const FILTER_DIRECTOR_QUIPS: Record<string, BilingualText> = {
     en: '“From 2D concept to 3D space — exhibition booths engineered to stand out across the hall.”',
   },
   all: {
-    lo: '“ລວບລວມຄົບທັງ 44 ຜົນງານຕົວຈິງ — ສາມາດປ່ຽນໜ້າ ຫຼື ຄລິກຂະຫຍາຍເພື່ອກວດກາລາຍລະອຽດ.”',
-    en: '“All 44 commissioned artworks — paginate or click any piece for full-resolution inspection.”',
+    lo: '“ລວບລວມຄົບທັງ 48 ຜົນງານຕົວຈິງ — ສາມາດປ່ຽນໜ້າ ຫຼື ຄລິກຂະຫຍາຍເພື່ອກວດກາລາຍລະອຽດ.”',
+    en: '“All 48 commissioned artworks — paginate or click any piece for full-resolution inspection.”',
   },
 };
 

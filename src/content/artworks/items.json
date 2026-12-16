@@ -1,5 +1,57 @@
 [
   {
+    "id": "lanexang-perfect-drive-20261216",
+    "category": "insurance",
+    "categoryLabel": {"lo": "ສື່ໂຄສະນາປະກັນໄພ", "en": "Insurance campaigns"},
+    "title": {"lo": "ປະກັນໄພລ້ານຊ້າງ — ປະກັນໄພລົດສົມບູນແບບ Perfect Drive", "en": "Lanexang — Perfect Drive motor insurance"},
+    "client": {"lo": "ປະກັນໄພລ້ານຊ້າງ", "en": "Lanexang Assurance"},
+    "featured": true,
+    "thumbSrc": "/media/artwork/thumbs/lanexang-perfect-drive-20261216.webp",
+    "fullSrc": "/media/artwork/full/lanexang-perfect-drive-20261216.webp",
+    "width": 1080,
+    "height": 1350,
+    "year": 2026
+  },
+  {
+    "id": "lanexang-eco-plus-20261216",
+    "category": "insurance",
+    "categoryLabel": {"lo": "ສື່ໂຄສະນາປະກັນໄພ", "en": "Insurance campaigns"},
+    "title": {"lo": "ປະກັນໄພລ້ານຊ້າງ — ປະກັນໄພລົດ ອີໂຄພລັສ", "en": "Lanexang — Eco Plus motor insurance"},
+    "client": {"lo": "ປະກັນໄພລ້ານຊ້າງ", "en": "Lanexang Assurance"},
+    "featured": true,
+    "thumbSrc": "/media/artwork/thumbs/lanexang-eco-plus-20261216.webp",
+    "fullSrc": "/media/artwork/full/lanexang-eco-plus-20261216.webp",
+    "width": 1080,
+    "height": 1350,
+    "year": 2026
+  },
+  {
+    "id": "lanexang-health-20261216",
+    "category": "insurance",
+    "categoryLabel": {"lo": "ສື່ໂຄສະນາປະກັນໄພ", "en": "Insurance campaigns"},
+    "title": {"lo": "ປະກັນໄພລ້ານຊ້າງ — ປະກັນໄພສຸຂະພາບ (ຊຸດເຫຼືອງ)", "en": "Lanexang — Health insurance (yellow series)"},
+    "client": {"lo": "ປະກັນໄພລ້ານຊ້າງ", "en": "Lanexang Assurance"},
+    "featured": true,
+    "thumbSrc": "/media/artwork/thumbs/lanexang-health-20261216.webp",
+    "fullSrc": "/media/artwork/full/lanexang-health-20261216.webp",
+    "width": 1080,
+    "height": 1350,
+    "year": 2026
+  },
+  {
+    "id": "lanexang-travel-20261216",
+    "category": "insurance",
+    "categoryLabel": {"lo": "ສື່ໂຄສະນາປະກັນໄພ", "en": "Insurance campaigns"},
+    "title": {"lo": "ປະກັນໄພລ້ານຊ້າງ — ປະກັນໄພການເດີນທາງ (ຊຸດເຫຼືອງ)", "en": "Lanexang — Travel insurance (yellow series)"},
+    "client": {"lo": "ປະກັນໄພລ້ານຊ້າງ", "en": "Lanexang Assurance"},
+    "featured": true,
+    "thumbSrc": "/media/artwork/thumbs/lanexang-travel-20261216.webp",
+    "fullSrc": "/media/artwork/full/lanexang-travel-20261216.webp",
+    "width": 1080,
+    "height": 1350,
+    "year": 2026
+  },
+  {
     "id": "taycraft-logo-tips",
     "category": "corporate",
     "categoryLabel": { "lo": "ແບຣນ & ອົງກອນ", "en": "Brand & corporate" },
